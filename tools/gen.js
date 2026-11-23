@@ -168,6 +168,12 @@ window.GEN = async function (opts = {}) {
     const w4 = sim(me, om, rest, 3000, bMe, bOpp); const pm = proj(me, rest, bMe), po = proj(om, rest, bOpp);
     const nowMe = fmt9(bMe), nowOpp = fmt9(bOpp);
     const matchup = CAT.map((c, i) => ({ category: c, order: i + 1, plan: plan(w4.cats[i], punts.includes(c)), you_now: nowMe[i], opp_now: nowOpp[i], you_proj: pm[i], opp_proj: po[i], win_pct: w4.cats[i] }));
+    // Predicted stats for the rest of the week, per player: expected starts (best 10 each day, weighted by availability) × per-game line
+    const predRows = (Rr) => { const tot = {}; for (const x of Rr) tot[x.n] = { g: 0, s: {} };
+      for (const sp of rest) { const on = Rr.filter((x) => g[x.pt]?.[sp] && x.p > 0).sort((a, b) => b.v - a.v).slice(0, 10); for (const x of on) { const t = tot[x.n]; t.g += x.p; for (const k of [0, 6, 3, 2, 1, 17, 11, 13, 14, 15, 16]) t.s[k] = (t.s[k] || 0) + x.s[k] * x.p; } }
+      return Rr.filter((x) => tot[x.n].g > 0).map((x) => { const t = tot[x.n]; return { player: x.n, pid: x.raw.id, nba: abbr[x.pt], games: +t.g.toFixed(1), pts: Math.round(t.s[0]), reb: Math.round(t.s[6]), ast: Math.round(t.s[3]), stl: +t.s[2].toFixed(1), blk: +t.s[1].toFixed(1), tpm: Math.round(t.s[17]), to: Math.round(t.s[11]), fg: t.s[14] ? +(t.s[13] / t.s[14]).toFixed(3) : null, ft: t.s[16] ? +(t.s[15] / t.s[16]).toFixed(3) : null }; })
+        .sort((a, b) => b.pts - a.pts).map((r, i) => ({ ...r, order: i + 1 })); };
+    const predicted = { you: predRows(me), opp: predRows(om), days_left: rest.length };
     const scoreTxt = (bMe.w + bMe.l + bMe.t) && (bMe[0] || bMe[6] || bMe[3]) ?` Score so far: ${bMe.w}–${bMe.l}–${bMe.t}.` : '';
     const cnt = s4.map((sp) => me.filter((x) => g[x.pt]?.[sp] && x.p > 0).length), ocnt = s4.map((sp) => om.filter((x) => g[x.pt]?.[sp] && x.p > 0).length);
     const daygrid = s4.map((sp, i) => ({ order: i + 1, day: DAYS[i], lock_myt: sp < FROM ? "Played" : lockTxt(sp), you_games: cnt[i], you_open: Math.max(0, 10 - cnt[i]), opp_games: ocnt[i], opp_open: Math.max(0, 10 - ocnt[i]), edge: Math.min(10, cnt[i]) - Math.min(10, ocnt[i]) }));
@@ -292,7 +298,7 @@ window.GEN = async function (opts = {}) {
       o5Out.length ? `${names[o5]} is missing ${list(o5Out)}.` : ''].filter(Boolean).join(' ');
     const logo = d.teams.find((t) => t.id === id).logo || '';
     return { team: tn, slug: slug(tn), logo, why_now, why_next, record: rec(id), punts, nextweek_title: `Forecast: week ${WEEK + 1} vs ${names[o5]} (${DATES[WEEK + 1] || ''}): about ${nw.win_pct ?? '—'}%`, nextweek_note: `Early forecast with the current roster. Likely wins: ${nextweek.filter((x) => x.plan === 'Likely').map((x) => x.category).join(', ') || 'none'}; likely losses: ${nextweek.filter((x) => x.plan === 'Unlikely').map((x) => x.category).join(', ') || 'none'}. Rosters will change; this refreshes each update.`,
-      today, moves, injuries, matchnotes, matchup, daygrid, lineup, opponent, strategy, outlook, nextweek, roster, waivers: wv, profiles, news };
+      today, moves, injuries, matchnotes, matchup, predicted, daygrid, lineup, opponent, strategy, outlook, nextweek, roster, waivers: wv, profiles, news };
   };
 
   const files = { 'league/ranks': ranks, 'league/teamstats': teamstats, 'league/standings': standings, 'league/txns': txns, 'league/perminute': perminute };
