@@ -149,6 +149,7 @@
   body.is-home .sh-tabs button[data-desc]:hover, body.is-home .sh-tabs button[data-desc]:focus-visible, body.is-home .sh-tabs button.sh-peek { color: var(--fg); border-color: var(--ball); border-style: solid; }
   .sh-tabdesc { display: none; margin: -20px 0 0; padding: 0 4px; color: var(--muted); font-size: 0.85rem; min-height: 1.3em; }
   body.is-home .sh-tabdesc { display: block; }
+  body.on-hz .sh-tabdesc { display: none; }
   .sh-tabdesc b { color: var(--fg); }
   .sh-pick-hint { margin: 8px 0 0; font-size: 0.85rem; color: #ffd2ae; min-height: 0; }
   .sh-pick-hint:empty { display: none; }
@@ -195,6 +196,49 @@
   .sh-seg-btn { font: inherit; font-size: 0.85rem; border: 0; background: none; color: var(--muted); padding: 5px 14px; border-radius: 999px; cursor: pointer; }
   .sh-seg-btn[aria-selected="true"] { background: var(--team); color: var(--team-ink); font-weight: 600; }
   .sh-seg-btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+  /* Heroes & Zeroes */
+  .sh-tabs button.sh-tab-hz { border-color: #6b4fd8; }
+  .sh-tabs button.sh-tab-hz[aria-selected="true"] { background: linear-gradient(90deg, #4b34b8, #5d6b26); border-color: #4b34b8; color: #fff; }
+  .sh-hz-head { position: relative; overflow: hidden; border-radius: 18px; padding: 22px 22px 20px; color: #f1efff;
+    background: radial-gradient(2px 2px at 12% 22%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 30% 60%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 22% 85%, #fff 50%, transparent 51%),
+      linear-gradient(100deg, #2d1f7a 0%, #261a63 45%, #2a2f14 70%, #181a0c 100%); box-shadow: 0 10px 28px rgba(16, 10, 46, 0.35); }
+  .sh-hz-head::before { content: "🚀"; position: absolute; left: 52%; top: -18px; font-size: 90px; opacity: 0.14; transform: rotate(10deg); }
+  .sh-hz-head::after { content: "🗑️"; position: absolute; right: -8px; bottom: -26px; font-size: 120px; opacity: 0.14; transform: rotate(-12deg); }
+  .sh-hz-kicker { margin: 0; color: #d9cfff; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+  .sh-hz-title { margin: 6px 0 0; font-family: var(--display); font-weight: 600; font-size: clamp(2rem, 7vw, 3rem); line-height: 1.02; letter-spacing: 0.02em; text-transform: uppercase; border: 0; padding: 0; }
+  .sh-hz-title span { color: #e8b33a; }
+  .sh-hz-sub { margin: 10px 0 0; max-width: 40rem; color: #e2dcf7; }
+  .sh-spot { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 12px; }
+  .sh-spot-card { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; color: #fff; }
+  .sh-spot-card.is-hero { background: linear-gradient(120deg, #4b34b8, #2a1d73); box-shadow: inset 0 0 0 2px #e8b33a; }
+  .sh-spot-card.is-zero { background: linear-gradient(120deg, #4b5520, #23280f); box-shadow: inset 0 0 0 2px #8a9a3c; }
+  .sh-spot-face { width: 84px; height: 61px; object-fit: cover; object-position: top; border-radius: 12px; background: rgba(255, 255, 255, 0.12); flex: none; }
+  .sh-spot-card.is-zero .sh-spot-face { filter: grayscale(0.6) sepia(0.3); }
+  .sh-spot-label { margin: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; }
+  .sh-spot-name { margin: 2px 0 0; font-family: var(--display); font-weight: 600; font-size: 1.4rem; line-height: 1.1; }
+  .sh-spot-line { margin: 4px 0 0; font-size: 0.8rem; opacity: 0.85; }
+  .sh-hz-controls { display: flex; flex-wrap: wrap; gap: 10px; }
+  .sh-hz-controls .sh-seg { margin: 0; }
+  .sh-hz-controls .sh-seg-btn[aria-selected="true"] { background: #4b34b8; color: #fff; }
+  .sh-hz-controls .sh-seg-btn[data-hz-side="zeroes"][aria-selected="true"] { background: #5d6b26; }
+  .sh-hz-intro .sh-h3 { font-size: 1.05rem; }
+  .sh-hz-intro .sh-note { margin: 2px 0 0; }
+  .sh-hz-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .sh-hz-card { display: grid; grid-template-columns: auto auto 1fr; gap: 14px; align-items: start; background: var(--card); border: 1px solid var(--line); border-left: 5px solid #6b4fd8; border-radius: 16px; padding: 14px 16px; }
+  .sh-hz-card.is-zero { border-left-color: #7a8a3a; }
+  .sh-hz-card.is-hero:nth-child(-n+3) { border-left-color: #e8b33a; }
+  .sh-hz-card.is-zero:nth-child(-n+3) { border-left-color: #b3261e; }
+  .sh-hz-rank { font-family: var(--display); font-weight: 600; font-size: 2rem; line-height: 1; min-width: 2.2rem; color: #6b4fd8; }
+  .sh-hz-card.is-zero .sh-hz-rank { color: #7a8a3a; }
+  .sh-hz-card.is-hero:nth-child(-n+3) .sh-hz-rank { color: #d49a12; }
+  .sh-hz-card.is-zero:nth-child(-n+3) .sh-hz-rank { color: #b3261e; }
+  .sh-hz-face { width: 64px; height: 47px; object-fit: cover; object-position: top; border-radius: 10px; background: var(--panel); }
+  .sh-hz-card.is-zero .sh-hz-face { filter: grayscale(0.55) sepia(0.25); }
+  .sh-hz-team { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #6b4fd8; }
+  .sh-hz-card.is-zero .sh-hz-team { color: #5d6b26; }
+  .tk-steal { color: #d49a12; } .tk-gem { color: #1f7a4d; }
+  @media (prefers-color-scheme: dark) { .sh-hz-team, .sh-hz-rank { color: #a996ff; } .sh-hz-card.is-zero .sh-hz-team, .sh-hz-card.is-zero .sh-hz-rank { color: #b7c45a; } .tk-steal { color: #f0c463; } .tk-gem { color: #5cc28f; } }
+  @media (max-width: 30rem) { .sh-hz-card { grid-template-columns: auto 1fr; } .sh-hz-face { grid-row: 1; grid-column: 2; justify-self: end; width: 72px; height: 52px; } .sh-hz-card .sh-trash-body { grid-column: 1 / -1; } }
   /* To The Moon */
   .sh-tabs button.sh-tab-moon { border-color: #6b4fd8; }
   .sh-tabs button.sh-tab-moon[aria-selected="true"] { background: #4b34b8; border-color: #4b34b8; color: #fff; }
@@ -340,8 +384,7 @@
     <button type="button" data-page="roster" aria-selected="false" data-desc="every player with photos, stats, injuries and games per week">Roster</button>
     <button type="button" data-page="waivers" aria-selected="false" data-desc="the best free agents and which moves to make, with lock times">Waivers</button>
     <button type="button" data-page="trades" aria-selected="false" data-desc="trade ideas with other teams, each with a full breakdown">Trades</button>
-    <button type="button" data-page="sampah" aria-selected="false" class="sh-tab-sampah">🗑️ Tong Sampah</button>
-    <button type="button" data-page="moon" aria-selected="false" class="sh-tab-moon">🚀 To The Moon</button>
+    <button type="button" data-page="hz" aria-selected="false" class="sh-tab-hz">🦸 Heroes &amp; Zeroes</button>
   </nav>
   <p class="sh-tabdesc" id="tab-desc"></p>
 
@@ -360,23 +403,25 @@
       </div></div>
   </section>
 
-  <section class="sh-page" id="p-moon" hidden>
-    <div class="sh-moon-head">
-      <p class="sh-moon-kicker" id="moon-week">Players of the week</p>
-      <h2 class="sh-moon-title">🚀 To The Moon</h2>
-      <p class="sh-moon-sub">The 20 players who carried their fantasy teams last week, ranked by total value across all 9 categories in games their managers actually started. Bench points don't count. Neither do excuses.</p>
+  <section class="sh-page" id="p-hz" hidden>
+    <div class="sh-hz-head">
+      <p class="sh-hz-kicker" id="hz-kicker">League-wide · updated each week</p>
+      <h2 class="sh-hz-title">🦸 Heroes <span>&amp;</span> Zeroes</h2>
+      <p class="sh-hz-sub">Who carried, who sank, and who should be fined by the group chat. Built from real ESPN numbers. Feelings were not considered.</p>
     </div>
-    <ol class="sh-moon-list" id="moon-list"></ol>
-    <p class="sh-note">Built from ESPN's day-by-day stats for every rostered player. Refreshed each week.</p>
-  </section>
-
-  <section class="sh-page" id="p-sampah" hidden>
-    <div class="sh-sampah-head">
-      <p class="sh-sampah-kicker">League-wide hall of shame · updated with each refresh</p>
-      <h2 class="sh-sampah-title">🗑️ Tong Sampah</h2>
-      <p class="sh-sampah-sub">The 20 smelliest draft picks, waiver adds and trades of the season so far, ranked from "throw it out" to "throw it out faster". Built from real ESPN numbers: games played, minutes, and per-game value across all 9 categories, ranked against all 168 drafted players. Feelings were not considered.</p>
+    <div class="sh-spot" id="hz-spot"></div>
+    <div class="sh-hz-controls">
+      <div class="sh-seg" role="tablist" aria-label="Time frame">
+        <button type="button" class="sh-seg-btn" data-hz-when="week" aria-selected="true">This week</button>
+        <button type="button" class="sh-seg-btn" data-hz-when="season" aria-selected="false">Season so far</button>
+      </div>
+      <div class="sh-seg" role="tablist" aria-label="Heroes or zeroes">
+        <button type="button" class="sh-seg-btn" data-hz-side="heroes" aria-selected="true">🚀 Heroes</button>
+        <button type="button" class="sh-seg-btn" data-hz-side="zeroes" aria-selected="false">🗑️ Zeroes</button>
+      </div>
     </div>
-    <ol class="sh-sampah-list" id="sampah-list"></ol>
+    <div class="sh-hz-intro"><h3 class="sh-h3" id="hz-title"></h3><p class="sh-note" id="hz-desc"></p></div>
+    <ol class="sh-hz-list" id="hz-list"></ol>
     <p class="sh-note">All in good fun. If your team is on here, the group chat is the place to cope.</p>
   </section>
 
@@ -538,32 +583,43 @@
   const INFO = (L.info || [])[0];
   const LOGOS = Object.fromEntries(((INFO && INFO.teams) || []).map((t) => [t.slug, t.logo]));
 
-  // Tong Sampah: league-wide hall of shame, one card per entry
-  const KIND_CLASS = { 'Draft bust': 'tk-draft', 'Injury ward': 'tk-inj', 'Waiver trash': 'tk-waiver', 'Trade': 'tk-trade', 'Self-own': 'tk-self' };
-  fill('sampah-list', sortRows(L.trash).map((x) => {
-    const li = el('li', undefined, 'sh-trash-card');
-    const rank = el('div', String(x.order), 'sh-trash-rank');
-    const face = document.createElement('img'); face.className = 'sh-trash-face'; face.alt = ''; face.loading = 'lazy';
-    if (x.pid) face.src = 'https://a.espncdn.com/i/headshots/nba/players/full/' + x.pid + '.png'; face.onerror = () => face.removeAttribute('src');
-    const body = el('div', undefined, 'sh-trash-body');
-    const top = el('div', undefined, 'sh-trash-top'); top.append(el('span', x.kind, 'sh-trash-kind ' + (KIND_CLASS[x.kind] || '')), el('span', x.pick, 'sh-trash-pick'));
-    body.append(top, el('h3', x.player, 'sh-trash-name'), el('p', x.team, 'sh-trash-team'), el('p', x.stat, 'sh-trash-stat'), el('p', x.roast, 'sh-trash-roast'));
-    li.append(rank, face, body); return li;
-  }), 'The bin is empty. Suspicious.');
-
-  // To The Moon: last week's top 20 players, one card each
-  const MOON = sortRows(L.moon);
-  if (MOON[0] && MOON[0].week) $('moon-week').textContent = 'Players of the week · ' + MOON[0].week;
-  fill('moon-list', MOON.map((x) => {
-    const li = el('li', undefined, 'sh-moon-card');
-    const rank = el('div', String(x.order), 'sh-moon-rank');
-    const face = document.createElement('img'); face.className = 'sh-moon-face'; face.alt = ''; face.loading = 'lazy';
-    if (x.pid) face.src = 'https://a.espncdn.com/i/headshots/nba/players/full/' + x.pid + '.png'; face.onerror = () => face.removeAttribute('src');
-    const body = el('div', undefined, 'sh-trash-body');
-    const top = el('div', undefined, 'sh-trash-top'); top.append(el('span', x.team, 'sh-moon-team'), el('span', x.result + ' · ' + x.games + ' games', 'sh-trash-pick'));
-    body.append(top, el('h3', x.player, 'sh-trash-name'), el('p', x.line, 'sh-moon-line'), el('p', x.hype, 'sh-trash-roast'));
-    li.append(rank, face, body); return li;
-  }), 'No launches this week.');
+  // Heroes & Zeroes: four lists of 20 (this week / season × heroes / zeroes) plus a spotlight
+  const KIND_CLASS = { 'Draft bust': 'tk-draft', 'Injury ward': 'tk-inj', 'Waiver trash': 'tk-waiver', 'Trade': 'tk-trade', 'Self-own': 'tk-self', 'Draft steal': 'tk-steal', 'Waiver gem': 'tk-gem', 'Trade win': 'tk-trade' };
+  const HZ = {
+    'week/heroes': { rows: sortRows(L.moon), title: '🚀 Top 20 players of the week', desc: 'Ranked by total value across all 9 categories in games their managers actually started. Bench points don’t count. Neither do excuses.' },
+    'week/zeroes': { rows: sortRows(L.zeroes), title: '🗑️ The 20 worst starters of the week', desc: 'The lowest 9-category value among players who were actually started at least twice. Their managers chose this.' },
+    'season/heroes': { rows: sortRows(L.heroes), title: '🏆 The 20 best picks, pickups and trades of the season', desc: 'Late draft picks, free-agent gems and trade wins that are outplaying where they were picked. Value rank is per game across all 9 categories, among 188 players with 5+ games.' },
+    'season/zeroes': { rows: sortRows(L.trash), title: '🗑️ Tong Sampah: the 20 worst picks, moves and trades', desc: 'Ranked from “throw it out” to “throw it out faster”. Games played, minutes and per-game value across all 9 categories, ranked against all 168 drafted players.' },
+  };
+  const weekLabel = (L.moon && L.moon[0] && L.moon[0].week) || (L.zeroes && L.zeroes[0] && L.zeroes[0].week) || '';
+  let hzWhen = 'week', hzSide = 'heroes';
+  const face = (pid, cls) => { const i = document.createElement('img'); i.className = cls; i.alt = ''; i.loading = 'lazy'; if (pid) i.src = 'https://a.espncdn.com/i/headshots/nba/players/full/' + pid + '.png'; i.onerror = () => i.removeAttribute('src'); return i; };
+  const hzCard = (x, hero) => {
+    const li = el('li', undefined, 'sh-hz-card ' + (hero ? 'is-hero' : 'is-zero'));
+    const body = el('div', undefined, 'sh-trash-body'); const top = el('div', undefined, 'sh-trash-top');
+    if (x.kind) top.append(el('span', x.kind, 'sh-trash-kind ' + (KIND_CLASS[x.kind] || '')), el('span', x.pick || '', 'sh-trash-pick'));
+    else top.append(el('span', x.team, 'sh-hz-team'), el('span', (x.result || '') + (x.games ? ' · ' + x.games + ' games' : ''), 'sh-trash-pick'));
+    body.append(top, el('h3', x.player, 'sh-trash-name'));
+    if (x.kind) body.append(el('p', x.team, 'sh-trash-team'));
+    body.append(el('p', x.line || x.stat, 'sh-trash-stat'), el('p', x.hype || x.roast, 'sh-trash-roast'));
+    li.append(el('div', String(x.order), 'sh-hz-rank'), face(x.pid, 'sh-hz-face'), body); return li;
+  };
+  const drawHZ = () => {
+    const k = hzWhen + '/' + hzSide, H = HZ[k];
+    for (const b of document.querySelectorAll('[data-hz-when]')) b.setAttribute('aria-selected', String(b.dataset.hzWhen === hzWhen));
+    for (const b of document.querySelectorAll('[data-hz-side]')) b.setAttribute('aria-selected', String(b.dataset.hzSide === hzSide));
+    $('hz-title').textContent = H.title + (hzWhen === 'week' && weekLabel ? ' · ' + weekLabel : '');
+    $('hz-desc').textContent = H.desc;
+    fill('hz-list', H.rows.map((x) => hzCard(x, hzSide === 'heroes')), 'Nothing here yet.');
+  };
+  // Spotlight: hero and zero of the week
+  const spot = (x, hero) => { if (!x) return el('div'); const c = el('div', undefined, 'sh-spot-card ' + (hero ? 'is-hero' : 'is-zero'));
+    const txt = el('div'); txt.append(el('p', hero ? '🚀 Hero of the week' : '🗑️ Zero of the week', 'sh-spot-label'), el('p', x.player, 'sh-spot-name'), el('p', x.team + ' · ' + (x.line || ''), 'sh-spot-line'));
+    const fi = face(x.pid, 'sh-spot-face'); fi.loading = 'eager'; c.append(fi, txt); return c; };
+  fill('hz-spot', [spot(sortRows(L.moon)[0], true), spot(sortRows(L.zeroes)[0], false)]);
+  if (weekLabel) $('hz-kicker').textContent = 'League-wide · ' + weekLabel;
+  for (const b of document.querySelectorAll('[data-hz-when]')) b.addEventListener('click', () => { hzWhen = b.dataset.hzWhen; drawHZ(); writeUrl(); });
+  for (const b of document.querySelectorAll('[data-hz-side]')) b.addEventListener('click', () => { hzSide = b.dataset.hzSide; drawHZ(); writeUrl(); });
   if (INFO) {
     fill('hero-logos', (INFO.teams || []).filter((t) => t.logo).map((t) => { const im = document.createElement('img'); im.src = t.logo; im.alt = ''; im.title = t.team; im.referrerPolicy = 'no-referrer'; im.onerror = () => im.remove(); return im; }));
     const facts = [
@@ -650,10 +706,10 @@
     const PR = T.predicted || { you: [], opp: [] };
     $('pred-note').textContent = 'Where each category should end up by Sunday' + (PR.days_left != null ? ' (' + PR.days_left + ' game days left)' : '') + '. The bar is your share; win % comes from simulating the rest of the week.';
     const drawPred = (side) => {
-      for (const b of document.querySelectorAll('.sh-seg-btn')) b.setAttribute('aria-selected', String(b.dataset.pred === side));
+      for (const b of document.querySelectorAll('.sh-seg-btn[data-pred]')) b.setAttribute('aria-selected', String(b.dataset.pred === side));
       fill('pred-players', (PR[side] || []).map((p) => { const tr = el('tr'); tr.append(playerCell(p.pid, p.player, p.nba), td(p.games), td(p.pts), td(p.reb), td(p.ast), td(p.stl), td(p.tpm), td(f3(p.fg)), td(f3(p.ft))); return tr; }), 'Nobody left to play this week.');
     };
-    for (const b of document.querySelectorAll('.sh-seg-btn')) b.onclick = () => drawPred(b.dataset.pred);
+    for (const b of document.querySelectorAll('.sh-seg-btn[data-pred]')) b.onclick = () => drawPred(b.dataset.pred);
     drawPred('you');
     fill('lineup', sortRows(T.lineup).map((r) => { const tr = el('tr'); const played = r.lock_myt === 'Played'; if (played) tr.className = 'sh-punt'; const dc = td(String(r.day).replace(/^(\w{3}) \w{3} (\d+)$/, '$1 $2')); if (!played) dc.append(el('div', 'locks ' + r.lock_myt, 'sh-lock')); tr.append(dc, td(played ? 'Played' : (r.lineup + (Number(r.open_slots) ? ' · ' + r.open_slots + ' open' : '')), 'sh-l sh-wrap')); return tr; }));
     fill('daygrid', sortRows(T.daygrid).map((r) => { const tr = el('tr'); tr.append(td(r.day), td(r.you_games), td(r.you_open, Number(r.you_open) >= 4 ? 'sh-up' : ''), td(r.opp_games), td(r.opp_open)); return tr; }));
@@ -688,16 +744,21 @@
   };
 
   // Page (hash) and team (?team=) live in the URL, so any view can be linked; old page names still work
-  const PAGES = ['home', 'sampah', 'moon', 'overview', 'matchup', 'roster', 'waivers', 'trades'];
-  const OLD = { today: 'overview', news: 'overview', league: 'overview', week: 'matchup', ahead: 'matchup' };
-  const pageFrom = (h) => PAGES.includes(h) ? h : OLD[h] || 'home';
+  const PAGES = ['home', 'hz', 'overview', 'matchup', 'roster', 'waivers', 'trades'];
+  const OLD = { today: 'overview', news: 'overview', league: 'overview', week: 'matchup', ahead: 'matchup', sampah: 'hz', moon: 'hz' };
+  // Hash like "hz/week/zeroes" also sets which Heroes & Zeroes list shows; old #sampah and #moon links map to their lists
+  const pageFrom = (h) => { const [p, a, b] = String(h || '').split('/');
+    if (p === 'sampah') { hzWhen = 'season'; hzSide = 'zeroes'; } else if (p === 'moon') { hzWhen = 'week'; hzSide = 'heroes'; }
+    else if (p === 'hz') { if (a === 'week' || a === 'season') hzWhen = a; if (b === 'heroes' || b === 'zeroes') hzSide = b; }
+    return PAGES.includes(p) ? p : OLD[p] || 'home'; };
   let page = pageFrom(location.hash.slice(1));
   let team = new URLSearchParams(location.search).get('team');
   // "League mode" = no team chosen (Home, or Tong Sampah opened from Home). Tong Sampah keeps whatever mode you were in.
   if (!TEAMS[team] || page === 'home') document.body.classList.add('is-home');
   if (!TEAMS[team]) team = TEAMS[DEFAULT] ? DEFAULT : order[0];
   const isLeague = () => document.body.classList.contains('is-home');
-  const writeUrl = () => history.replaceState(null, '', isLeague() ? location.pathname + (page === 'sampah' || page === 'moon' ? '#' + page : '') : '?team=' + encodeURIComponent(team) + '#' + page);
+  const pageHash = () => page === 'hz' ? 'hz/' + hzWhen + '/' + hzSide : page;
+  const writeUrl = () => history.replaceState(null, '', isLeague() ? location.pathname + (page === 'hz' ? '#' + pageHash() : '') : '?team=' + encodeURIComponent(team) + '#' + pageHash());
   const LEAGUE = 'All Things Athletic (ATA) Season 6';
   // Home: the same header as a team page, but for the whole league, and no team selected
   const BALL = '<svg class="sh-ball" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e8833a"/><g fill="none" stroke="#462211" stroke-width="1.1"><circle cx="12" cy="12" r="11"/><path d="M1 12h22M12 1v22M4.2 4.2c3.2 3 3.2 12.6 0 15.6M19.8 4.2c-3.2 3-3.2 12.6 0 15.6"/></g></svg>';
@@ -709,11 +770,13 @@
   const show = (id) => {
     page = pageFrom(id);
     const wasHome = isLeague();
-    const nowHome = page === 'home' || ((page === 'sampah' || page === 'moon') && wasHome);
+    const nowHome = page === 'home' || (page === 'hz' && wasHome);
     document.body.classList.toggle('is-home', nowHome);
     if (nowHome) leagueHeader(); else if (wasHome) render(team);
-    document.title = (page === 'sampah' ? 'Tong Sampah · ' : page === 'moon' ? 'To The Moon · ' : nowHome ? '' : TEAMS[team].team + ' · ') + LEAGUE;
+    document.title = (page === 'hz' ? 'Heroes & Zeroes · ' : nowHome ? '' : TEAMS[team].team + ' · ') + LEAGUE;
     for (const s of document.querySelectorAll('section.sh-page')) s.hidden = s.id !== 'p-' + page;
+    document.body.classList.toggle('on-hz', page === 'hz');
+    if (page === 'hz') drawHZ();
     for (const b of document.querySelectorAll('.sh-tabs button')) { const on = b.dataset.page === page; b.setAttribute('aria-selected', String(on)); if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
   };
   const nav = document.querySelector('.sh-tabs');
