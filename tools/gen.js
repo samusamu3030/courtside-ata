@@ -168,7 +168,7 @@ window.GEN = async function (opts = {}) {
     const w4 = sim(me, om, rest, 3000, bMe, bOpp); const pm = proj(me, rest, bMe), po = proj(om, rest, bOpp);
     const nowMe = fmt9(bMe), nowOpp = fmt9(bOpp);
     const matchup = CAT.map((c, i) => ({ category: c, order: i + 1, plan: plan(w4.cats[i], punts.includes(c)), you_now: nowMe[i], opp_now: nowOpp[i], you_proj: pm[i], opp_proj: po[i], win_pct: w4.cats[i] }));
-    const scoreTxt = (bMe.w + bMe.l + bMe.t) ? ` Score so far: ${bMe.w}–${bMe.l}–${bMe.t}.` : '';
+    const scoreTxt = (bMe.w + bMe.l + bMe.t) && (bMe[0] || bMe[6] || bMe[3]) ?` Score so far: ${bMe.w}–${bMe.l}–${bMe.t}.` : '';
     const cnt = s4.map((sp) => me.filter((x) => g[x.pt]?.[sp] && x.p > 0).length), ocnt = s4.map((sp) => om.filter((x) => g[x.pt]?.[sp] && x.p > 0).length);
     const daygrid = s4.map((sp, i) => ({ order: i + 1, day: DAYS[i], lock_myt: sp < FROM ? "Played" : lockTxt(sp), you_games: cnt[i], you_open: Math.max(0, 10 - cnt[i]), opp_games: ocnt[i], opp_open: Math.max(0, 10 - ocnt[i]), edge: Math.min(10, cnt[i]) - Math.min(10, ocnt[i]) }));
     const lineup = s4.map((sp, i) => { const pl = me.filter((x) => g[x.pt]?.[sp] && x.p > 0).sort((a, b) => b.v - a.v); const st = pl.slice(0, 10), bn = pl.slice(10); return { day: DAYS[i], order: i + 1, lock_myt: sp < FROM ? "Played" : lockTxt(sp), open_slots: Math.max(0, 10 - pl.length), lineup: st.map((x) => short(x.n)).join(', ') || 'Nobody plays', sit: bn.length ? 'Bench ' + bn.map((x) => short(x.n)).join(', ') : (pl.length === 10 ? 'Exactly 10' : '') }; });

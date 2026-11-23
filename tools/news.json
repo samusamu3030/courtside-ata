@@ -1,64 +1,438 @@
 {
-"news": [
-{"p":["Cade Cunningham","Austin Reaves","Andrew Nembhard","Deni Avdija"],"source":"ESPN injury report (Nov 22)","headline":"Cade, Avdija and Nembhard are back; Reaves still out","verdict":"FYI","detail":"Cunningham (knee) returned Friday and is listed day-to-day. Avdija (foot) and Nembhard (hip) are active again. Reaves (heel) still has no return date.","take":"Start them all. Sunday's games lock Mon 23 Nov, 4:30 AM MYT."},
-{"p":["Tyrese Haliburton","Kawhi Leonard"],"source":"Locked On (Nov 20)","headline":"Haliburton out a few more weeks; Kawhi's return still weeks away","verdict":"Agree","detail":"Neither has a firm return date. Josh Lloyd says he's glad he avoided both in drafts.","take":"Keep both on IR and stream their roster spots."},
-{"p":["Trey Murphy III","Saddiq Bey"],"source":"Locked On (Nov 20)","headline":"Trey Murphy III is close to returning; Saddiq Bey's role gets shaky","verdict":"Agree","detail":"Murphy's return should squeeze Bey's minutes and usage.","take":"Sell or drop Bey before it happens; Murphy is a must-start when back."},
-{"p":["Domantas Sabonis"],"source":"Locked On (Nov 20)","headline":"Sabonis' minutes swing wildly with coaching decisions","verdict":"Mixed","detail":"His usage changes night to night, which makes him hard to project.","take":"Still a strong rebounds and FG% source; hold, but don't pay full price in trades."},
-{"p":["Tyler Herro","Jaime Jaquez Jr.","Andrew Nembhard","Myles Turner","Kyle Kuzma"],"source":"Locked On Wednesday recap (Nov 19)","headline":"Milwaukee and Indiana rotations are unpredictable","verdict":"Agree","detail":"Josh Lloyd warns against chasing hot shooting nights from Bucks and Pacers players: their minutes depend on absences and odd coaching decisions.","take":"Our data agrees: Herro and Jaquez are down to about 23 minutes over the last week. Hold, but don't add more Bucks."},
-{"p":["Jaren Jackson Jr."],"source":"ESPN injury report","headline":"Jaren Jackson Jr. has a torn MCL, out 6–8 weeks","verdict":"FYI","detail":"He tore the MCL in his right knee in late October. The expected return is mid-December at the earliest.","take":"IR stash only. Don't count on him before the new year."},
-{"p":["Anthony Edwards"],"source":"ESPN, Nov 19","headline":"Anthony Edwards has 'no clue' when he'll return from knee surgery","verdict":"FYI","detail":"Edwards says he's optimistic about the long term but has no timeline after knee surgery a few weeks ago.","take":"Keep him on IR. Insurance Agent should plan as if he's out for weeks."},
-{"p":["Ivica Zubac","Joel Embiid"],"source":"Locked On Wednesday recap (Nov 19)","headline":"Zubac is a hold, not a drop; sell Embiid for a top-25 player if you can","verdict":"Mixed","detail":"Zubac has fallen outside the top 150 but his role should recover. Embiid's shooting hasn't been elite; a top-25 return would be a win, though unlikely right now.","take":"Fair on both. Zubac is a patience play; Embiid's injury history makes selling sensible."},
-{"p":["Alperen Sengun"],"source":"ESPN injury report (Nov 19)","headline":"Alperen Sengun (eye) questionable Friday","verdict":"FYI","detail":"He was hurt in Wednesday's win over Indiana and is questionable against Denver.","take":"Check before the Sat 8:00 AM MYT lock."},
-{"p":["Rui Hachimura","Isaiah Jackson"],"source":"Locked On recap (Nov 15)","headline":"Rui Hachimura and Isaiah Jackson are trending out of favor","verdict":"Mixed","detail":"Josh Lloyd says neither needs to be held in standard leagues: Hachimura is shooting poorly from the field and Jackson has lost minutes.","take":"Fair for deep benches. Hachimura still plays about 27 minutes, so he works as a short-term fill-in, not a long hold."},
-{"p":["Wendell Carter Jr.","Jalen Smith","Coby White"],"source":"Locked On waiver show (Nov 18)","headline":"Wendell Carter Jr., Jalen Smith and Coby White are must-roster players","verdict":"Mixed","detail":"All three are still unowned in too many leagues according to the show. Carter brings rebounds and efficient shooting; Jalen Smith has a steady role; White adds scoring and threes.","take":"Agree on the roles, but Carter has cooled over the last week. Hold, don’t chase at a premium."},
-{"p":["Anthony Black"],"source":"Locked On sell list (Nov 17)","headline":"Sell Anthony Black before his minutes fade","verdict":"Agree","detail":"Black’s minutes, usage and steals have jumped while Orlando is short-handed. The show expects them to drop once the roster is healthy and suggests selling for any top-70 player.","take":"His steals rate is unlikely to last. Sell if a fair offer comes."},
-{"p":["Pascal Siakam","Norman Powell","Kevin Huerter","Saddiq Bey"],"source":"Locked On sell list (Nov 17)","headline":"Sell high: Siakam, Norman Powell, Huerter and Saddiq Bey","verdict":"Mixed","detail":"Siakam’s usage should fall when Haliburton returns; Powell’s surge comes from injuries around him and hot two-point shooting; Huerter and Bey are riding unusual block and shooting numbers.","take":"Siakam and Powell are still useful starters, so only sell for clear value. Huerter and Bey are fine to move."},
-{"p":["Brandon Miller","Trae Young"],"source":"Locked On recap (Nov 15)","headline":"Brandon Miller and Trae Young: slow starts, buy low","verdict":"Mixed","detail":"Both are shooting far below their career levels. The show expects the percentages to recover and lists them as buy-low targets from frustrated managers.","take":"Reasonable, but Miller is still ramping up after injury. Buy only at a real discount."},
-{"p":["Miles Bridges","Josh Hart","Daniel Gafford"],"source":"Locked On recap (Nov 15)","headline":"Bridges, Josh Hart and Gafford are losing minutes","verdict":"Agree","detail":"All three have seen their minutes drop without an injury to explain it. The show says to act decisively when minutes and production fall together.","take":"Bridges is down to about 21 minutes over the last week. Don’t trade a lot for him until his role steadies."},
-{"p":["Ivica Zubac","Cameron Boozer","Ajay Mitchell","Rudy Gobert"],"source":"Locked On buy-low (Nov 16)","headline":"Buy low: Zubac, Boozer, Ajay Mitchell and Gobert","verdict":"Mixed","detail":"Their efficiency and minutes have dipped, but the underlying roles look stable. The show expects Boozer to finish as a top 30–40 player and Zubac back in the top 80–95.","take":"Good targets if a manager is fed up. Don’t overpay; the bounce-back may take weeks."},
-{"p":["Jalen Smith","Ace Bailey","Jeremiah Fears","Moussa Diabate"],"source":"Locked On waiver show (Nov 15)","headline":"Jalen Smith, Ace Bailey, Jeremiah Fears and Moussa Diabate are must-roster","verdict":"Agree","detail":"All four have steady minutes and production that should last. Fears in particular is getting more usage with Dejounte Murray away from the team.","take":"If any is on waivers in this league, he’s worth a claim."},
-{"p":["Jalen Green","Obi Toppin"],"source":"Locked On recap (Nov 15)","headline":"Jalen Green and Obi Toppin have lost 12-team value","verdict":"Agree","detail":"Both have reduced minutes and poor production. The show says to move on without waiting for a trade or role change.","take":"Fine to drop for a steady free agent."},
-{"p":["Dylan Harper","Julian Champagnie"],"source":"ESPN (Nov 19) and Locked On","headline":"Dylan Harper out 1–3 weeks with a hip strain; Julian Champagnie gains","verdict":"FYI","detail":"Tests showed a left hip rotator strain, which avoids a major injury. Champagnie moves into a bigger role in San Antonio meanwhile.","take":"Hold Harper. Champagnie is a fair short-term add for threes and steals."},
-{"p":["Evan Mobley"],"source":"ESPN injury report (Nov 16)","headline":"Evan Mobley out 7–10 days (toe sprain)","verdict":"FYI","detail":"Cleveland will re-evaluate him in 7–10 days. Meleek Thomas and Tyrese Proctor get extra minutes meanwhile.","take":"Managers with Mobley should bench him and stream a big for a week."},
-{"p":["Kawhi Leonard"],"source":"ESPN injury report (Nov 17)","headline":"Kawhi Leonard (knee) out at least another week","verdict":"FYI","detail":"Leonard has progressed in strength and conditioning but will miss at least one more week.","take":"Hold him on IR if a slot is free; he’s a high-end player when healthy."}
-],
-"general": [
-{"source":"Locked On week 6 preview (Nov 21)","headline":"Thanksgiving week is balanced: only Atlanta, Dallas and Washington play twice","verdict":"Agree","detail":"No overloaded or dead days this week. Early-week teams worth streaming: Brooklyn, Memphis, Milwaukee, Minnesota, Philadelphia, Phoenix, Portland, San Antonio and the Clippers.","take":"Two-game players are less of a problem than usual; load up on three-in-five stretches."},
-{"source":"Locked On week 5 preview (Nov 14)","headline":"Best week 5 schedules: Timberwolves, Trail Blazers, Knicks; Hornets play only twice","verdict":"Agree","detail":"Minnesota, Portland and New York play all their games on lighter days, which makes their players easier to fit into lineups. Charlotte plays only twice.","take":"Matches the NBA schedule. Spurs and Clippers players are good streams too."},
-{"source":"Locked On waiver show (Nov 18)","headline":"Brice Sensabaugh and Quentin Grimes are hot adds, but only while starters are out","verdict":"Agree","detail":"Sensabaugh is near 30 minutes with Utah short-handed; Grimes is starting while Lakers guards are out. Both should lose minutes when teams get healthy.","take":"Short-term streams, not holds."},
-{"source":"Locked On Saturday preview (Nov 13)","headline":"Dejounte Murray requests a trade","verdict":"FYI","detail":"Murray has been away from the team. If he is traded, players on both teams could gain or lose roles; the show advises waiting for the deal before making big moves.","take":"Jeremiah Fears is the clear winner for now."},
-{"source":"Locked On Monday recap (Nov 16)","headline":"Zach Edey is back: 23 points and 10 rebounds","verdict":"Mixed","detail":"Edey had a big game in limited minutes, but his role could shrink as Memphis gets players back.","take":"Hold if you have him; don’t trade a lot for one game."},
-{"source":"Locked On Thursday streaming (Nov 18)","headline":"Thursday streams: Julian Champagnie, Kyle Kuzma, Trey Lyles","verdict":"FYI","detail":"Every Thursday game starts at 8 PM Eastern, so there’s no late-game window to react to news. Lyles becomes a strong option if Jonathan Kuminga sits.","take":"Make streaming moves before the Friday morning lock (MYT)."}
-],
-"home": {
-"nba": [
-{"headline":"Jazz snap the Lakers' 9-game winning streak; Luka calls his night 'unacceptable'","detail":"Keyonte George scored 30 as Utah won 109–97. Doncic shot 10-of-28 with nine turnovers, and ESPN asks whether his record usage could hurt the Lakers' title hopes.","source":"ESPN, Nov 19","link":"https://www.espn.com/nba/story/_/id/50529118/luka-doncic-struggles-jazz-end-lakers-winning-streak-9"},
-{"headline":"Anthony Edwards has 'no clue' when he'll be back from knee surgery","detail":"The Timberwolves star is upbeat about the long term but has no return date.","source":"ESPN, Nov 19","link":"https://www.espn.com/nba/story/_/id/50532808/timberwolves-edwards-no-clue-return"},
-{"headline":"Giannis beats his old team as the Heat edge the Bucks 137–130","detail":"In his first game against Milwaukee since the trade to Miami, Antetokounmpo and the Heat held on late. Bam Adebayo said he has moved past his issues with Tyler Herro, and the Bucks fell to 1–14.","source":"ESPN, Nov 18","link":"https://www.espn.com/nba/story/_/id/50528238/giannis-bam-adebayo-put-drama-aside-heat-hold-bucks"},
-{"headline":"Lillard says he warned Giannis the grass isn't always greener","detail":"Damian Lillard, now in Portland, reflected on advising Antetokounmpo before his move to the Heat.","source":"ESPN, Nov 18","link":"https://www.espn.com/nba/story/_/id/50527047/lillard-told-giannis-grass-greener-heat-trade"},
-{"headline":"Nuggets erase a 17-point deficit to beat the Celtics 105–101","detail":"Nikola Jokic had 24 points, nine assists and eight rebounds, and Jamal Murray added 21 points and four steals.","source":"ESPN recap, Nov 18","link":"http://www.espn.com/nba/recap?gameId=401910015"},
-{"headline":"76ers come back on the Magic and stay perfect in clutch games (11–0)","detail":"Philadelphia overcame another 17-point deficit, with Embiid, VJ Edgecombe and LeBron James leading a 121–116 win.","source":"ESPN, Nov 18","link":"https://www.espn.com/nba/story/_/id/50528417/76ers-rally-vs-magic-improve-11-0-clutch-games"},
-{"headline":"Cooper Flagg scores 33; the Warriors are still winless since Curry's injury","detail":"Dallas beat Golden State 116–94 to end a three-game skid. P.J. Washington added 21.","source":"ESPN recap, Nov 18","link":"http://www.espn.com/nba/recap?gameId=401910016"},
-{"headline":"Grizzlies set a franchise record with an 8th straight road win","detail":"Memphis beat Cleveland 124–121 and is 11–4, fifth in the West.","source":"ESPN recap, Nov 18","link":"http://www.espn.com/nba/recap?gameId=401910007"},
-{"headline":"Rockets beat the Pacers but lose Alperen Sengun to an injury","detail":"Kevin Durant scored 21 in a 119–104 win. Watch Sengun's status: Houston is 12–4, third in the West.","source":"ESPN recap, Nov 18","link":"http://www.espn.com/nba/recap?gameId=401910008"},
-{"headline":"Randle calls the Nets' 30-point loss to the Bulls 'embarrassing'","detail":"Chicago won 137–107, its easiest win of the season, and Julius Randle publicly questioned Brooklyn's effort and pride.","source":"ESPN, Nov 18","link":"https://www.espn.com/nba/story/_/id/50527820/randle-sounds-bulls-rout-nets-was-embarrassing"},
-{"headline":"Kings lose a 7th straight as Booker and Brooks score 29 each","detail":"Phoenix won 128–107. Sacramento is 1–13, last in the West.","source":"ESPN recap, Nov 18","link":"http://www.espn.com/nba/recap?gameId=401910018"},
-{"headline":"Wizards snap an eight-game skid behind Anthony Davis and AJ Dybantsa","detail":"Davis had 25 points and 14 rebounds; the rookie Dybantsa added 23 and 12 in a 103–99 win over Toronto.","source":"ESPN recap, Nov 18","link":"http://www.espn.com/nba/recap?gameId=401910012"}
-],
-"fantasy": [
-{"headline":"Week 6 (Thanksgiving): only Hawks, Mavericks and Wizards play twice","detail":"A balanced week with no dead days. Best early-week streams: Brooklyn, Memphis, Milwaukee, Minnesota, Philadelphia, Phoenix, Portland, San Antonio and the Clippers.","source":"Locked On week 6 preview, Nov 21"},
-{"headline":"Haliburton and Kawhi are still weeks away","detail":"No firm dates for either. Keep them on IR and stream their roster spots.","source":"Locked On, Nov 20"},
-{"headline":"Dylan Harper out 1–3 weeks (hip strain); Julian Champagnie gains","detail":"Tests avoided a major injury. Champagnie moves into a bigger role and is a 12-team add for threes and steals.","source":"ESPN, Nov 19","link":"https://www.espn.com/nba/story/_/id/50533303/sources-spurs-dylan-harper-1-3-weeks-hip-strain"},
-{"headline":"Don't chase Bucks and Pacers hot nights: their rotations are a mess","detail":"Locked On warns that Milwaukee and Indiana minutes swing with absences and odd coaching calls. Herro and Jaquez are down to about 23 minutes lately.","source":"Locked On Wednesday recap, Nov 19"},
-{"headline":"Evan Mobley out 7–10 days (toe sprain)","detail":"Cleveland will re-evaluate him around Nov 26–29. Meleek Thomas and Tyrese Proctor get extra minutes meanwhile.","source":"ESPN injury report, Nov 16"},
-{"headline":"Kawhi Leonard (knee) out at least another week","detail":"He has progressed in strength and conditioning but won't return before late November.","source":"ESPN injury report, Nov 17"},
-{"headline":"Must-roster: Jalen Smith, Ace Bailey, Jeremiah Fears, Moussa Diabate, Wendell Carter Jr.","detail":"Locked On says these players have steady roles and are still unowned in too many leagues. Fears gains most while Dejounte Murray is away from the Pelicans.","source":"Locked On waiver shows, Nov 15 and 18"},
-{"headline":"Sell high: Anthony Black, Pascal Siakam, Norman Powell, Kevin Huerter, Saddiq Bey","detail":"Their numbers are boosted by injuries around them or unusual shooting. Locked On suggests cashing in before they fall back.","source":"Locked On sell list, Nov 17"},
-{"headline":"Buy low: Brandon Miller, Trae Young, Cameron Boozer, Ivica Zubac, Ajay Mitchell","detail":"All are shooting well below their usual levels. Expect a rebound; target them from frustrated managers.","source":"Locked On, Nov 15–16"},
-{"headline":"Hot adds Brice Sensabaugh and Quentin Grimes are short-term streams","detail":"Both are playing big minutes only because starters are out in Utah and Los Angeles. Expect their roles to shrink.","source":"Locked On waiver show, Nov 18"},
-{"headline":"Dejounte Murray requests a trade","detail":"Wait for the actual deal before making big moves; for now, Jeremiah Fears is the clear winner.","source":"Locked On, Nov 13"},
-{"headline":"Bridges, Josh Hart and Daniel Gafford are losing minutes","detail":"Their minutes have dropped without an injury to explain it. Be ready to move on if it continues.","source":"Locked On recap, Nov 15"},
-{"headline":"Week 5 schedule: Timberwolves, Trail Blazers and Knicks are the best to stream","detail":"Their games fall on lighter days, so their players fit into lineups more easily. Hornets players only play twice.","source":"Locked On week 5 preview, Nov 14"}
-]
-}
+    "news":  [
+                 {
+                     "p":  [
+                               "Cade Cunningham",
+                               "Austin Reaves",
+                               "Andrew Nembhard",
+                               "Deni Avdija"
+                           ],
+                     "source":  "ESPN injury report (Nov 22)",
+                     "headline":  "Cade, Avdija and Nembhard are back; Reaves still out",
+                     "verdict":  "FYI",
+                     "detail":  "Cunningham (knee) returned Friday and is listed day-to-day. Avdija (foot) and Nembhard (hip) are active again. Reaves (heel) still has no return date.",
+                     "take":  "Start them all. Sunday\u0027s games lock Mon 23 Nov, 4:30 AM MYT."
+                 },
+                 {
+                     "p":  [
+                               "Tyrese Haliburton",
+                               "Kawhi Leonard"
+                           ],
+                     "source":  "Locked On (Nov 20)",
+                     "headline":  "Haliburton out a few more weeks; Kawhi\u0027s return still weeks away",
+                     "verdict":  "Agree",
+                     "detail":  "Neither has a firm return date. Josh Lloyd says he\u0027s glad he avoided both in drafts.",
+                     "take":  "Keep both on IR and stream their roster spots."
+                 },
+                 {
+                     "p":  [
+                               "Trey Murphy III",
+                               "Saddiq Bey"
+                           ],
+                     "source":  "Locked On (Nov 20)",
+                     "headline":  "Trey Murphy III is close to returning; Saddiq Bey\u0027s role gets shaky",
+                     "verdict":  "Agree",
+                     "detail":  "Murphy\u0027s return should squeeze Bey\u0027s minutes and usage.",
+                     "take":  "Sell or drop Bey before it happens; Murphy is a must-start when back."
+                 },
+                 {
+                     "p":  [
+                               "Domantas Sabonis"
+                           ],
+                     "source":  "Locked On (Nov 20)",
+                     "headline":  "Sabonis\u0027 minutes swing wildly with coaching decisions",
+                     "verdict":  "Mixed",
+                     "detail":  "His usage changes night to night, which makes him hard to project.",
+                     "take":  "Still a strong rebounds and FG% source; hold, but don\u0027t pay full price in trades."
+                 },
+                 {
+                     "p":  [
+                               "Tyler Herro",
+                               "Jaime Jaquez Jr.",
+                               "Andrew Nembhard",
+                               "Myles Turner",
+                               "Kyle Kuzma"
+                           ],
+                     "source":  "Locked On Wednesday recap (Nov 19)",
+                     "headline":  "Milwaukee and Indiana rotations are unpredictable",
+                     "verdict":  "Agree",
+                     "detail":  "Josh Lloyd warns against chasing hot shooting nights from Bucks and Pacers players: their minutes depend on absences and odd coaching decisions.",
+                     "take":  "Our data agrees: Herro and Jaquez are down to about 23 minutes over the last week. Hold, but don\u0027t add more Bucks."
+                 },
+                 {
+                     "p":  [
+                               "Jaren Jackson Jr."
+                           ],
+                     "source":  "ESPN injury report",
+                     "headline":  "Jaren Jackson Jr. has a torn MCL, out 6–8 weeks",
+                     "verdict":  "FYI",
+                     "detail":  "He tore the MCL in his right knee in late October. The expected return is mid-December at the earliest.",
+                     "take":  "IR stash only. Don\u0027t count on him before the new year."
+                 },
+                 {
+                     "p":  [
+                               "Anthony Edwards"
+                           ],
+                     "source":  "ESPN, Nov 19",
+                     "headline":  "Anthony Edwards has \u0027no clue\u0027 when he\u0027ll return from knee surgery",
+                     "verdict":  "FYI",
+                     "detail":  "Edwards says he\u0027s optimistic about the long term but has no timeline after knee surgery a few weeks ago.",
+                     "take":  "Keep him on IR. Insurance Agent should plan as if he\u0027s out for weeks."
+                 },
+                 {
+                     "p":  [
+                               "Ivica Zubac",
+                               "Joel Embiid"
+                           ],
+                     "source":  "Locked On Wednesday recap (Nov 19)",
+                     "headline":  "Zubac is a hold, not a drop; sell Embiid for a top-25 player if you can",
+                     "verdict":  "Mixed",
+                     "detail":  "Zubac has fallen outside the top 150 but his role should recover. Embiid\u0027s shooting hasn\u0027t been elite; a top-25 return would be a win, though unlikely right now.",
+                     "take":  "Fair on both. Zubac is a patience play; Embiid\u0027s injury history makes selling sensible."
+                 },
+                 {
+                     "p":  [
+                               "Alperen Sengun"
+                           ],
+                     "source":  "ESPN injury report (Nov 19)",
+                     "headline":  "Alperen Sengun (eye) questionable Friday",
+                     "verdict":  "FYI",
+                     "detail":  "He was hurt in Wednesday\u0027s win over Indiana and is questionable against Denver.",
+                     "take":  "Check before the Sat 8:00 AM MYT lock."
+                 },
+                 {
+                     "p":  [
+                               "Rui Hachimura",
+                               "Isaiah Jackson"
+                           ],
+                     "source":  "Locked On recap (Nov 15)",
+                     "headline":  "Rui Hachimura and Isaiah Jackson are trending out of favor",
+                     "verdict":  "Mixed",
+                     "detail":  "Josh Lloyd says neither needs to be held in standard leagues: Hachimura is shooting poorly from the field and Jackson has lost minutes.",
+                     "take":  "Fair for deep benches. Hachimura still plays about 27 minutes, so he works as a short-term fill-in, not a long hold."
+                 },
+                 {
+                     "p":  [
+                               "Wendell Carter Jr.",
+                               "Jalen Smith",
+                               "Coby White"
+                           ],
+                     "source":  "Locked On waiver show (Nov 18)",
+                     "headline":  "Wendell Carter Jr., Jalen Smith and Coby White are must-roster players",
+                     "verdict":  "Mixed",
+                     "detail":  "All three are still unowned in too many leagues according to the show. Carter brings rebounds and efficient shooting; Jalen Smith has a steady role; White adds scoring and threes.",
+                     "take":  "Agree on the roles, but Carter has cooled over the last week. Hold, don’t chase at a premium."
+                 },
+                 {
+                     "p":  [
+                               "Anthony Black"
+                           ],
+                     "source":  "Locked On sell list (Nov 17)",
+                     "headline":  "Sell Anthony Black before his minutes fade",
+                     "verdict":  "Agree",
+                     "detail":  "Black’s minutes, usage and steals have jumped while Orlando is short-handed. The show expects them to drop once the roster is healthy and suggests selling for any top-70 player.",
+                     "take":  "His steals rate is unlikely to last. Sell if a fair offer comes."
+                 },
+                 {
+                     "p":  [
+                               "Pascal Siakam",
+                               "Norman Powell",
+                               "Kevin Huerter",
+                               "Saddiq Bey"
+                           ],
+                     "source":  "Locked On sell list (Nov 17)",
+                     "headline":  "Sell high: Siakam, Norman Powell, Huerter and Saddiq Bey",
+                     "verdict":  "Mixed",
+                     "detail":  "Siakam’s usage should fall when Haliburton returns; Powell’s surge comes from injuries around him and hot two-point shooting; Huerter and Bey are riding unusual block and shooting numbers.",
+                     "take":  "Siakam and Powell are still useful starters, so only sell for clear value. Huerter and Bey are fine to move."
+                 },
+                 {
+                     "p":  [
+                               "Brandon Miller",
+                               "Trae Young"
+                           ],
+                     "source":  "Locked On recap (Nov 15)",
+                     "headline":  "Brandon Miller and Trae Young: slow starts, buy low",
+                     "verdict":  "Mixed",
+                     "detail":  "Both are shooting far below their career levels. The show expects the percentages to recover and lists them as buy-low targets from frustrated managers.",
+                     "take":  "Reasonable, but Miller is still ramping up after injury. Buy only at a real discount."
+                 },
+                 {
+                     "p":  [
+                               "Miles Bridges",
+                               "Josh Hart",
+                               "Daniel Gafford"
+                           ],
+                     "source":  "Locked On recap (Nov 15)",
+                     "headline":  "Bridges, Josh Hart and Gafford are losing minutes",
+                     "verdict":  "Agree",
+                     "detail":  "All three have seen their minutes drop without an injury to explain it. The show says to act decisively when minutes and production fall together.",
+                     "take":  "Bridges is down to about 21 minutes over the last week. Don’t trade a lot for him until his role steadies."
+                 },
+                 {
+                     "p":  [
+                               "Ivica Zubac",
+                               "Cameron Boozer",
+                               "Ajay Mitchell",
+                               "Rudy Gobert"
+                           ],
+                     "source":  "Locked On buy-low (Nov 16)",
+                     "headline":  "Buy low: Zubac, Boozer, Ajay Mitchell and Gobert",
+                     "verdict":  "Mixed",
+                     "detail":  "Their efficiency and minutes have dipped, but the underlying roles look stable. The show expects Boozer to finish as a top 30–40 player and Zubac back in the top 80–95.",
+                     "take":  "Good targets if a manager is fed up. Don’t overpay; the bounce-back may take weeks."
+                 },
+                 {
+                     "p":  [
+                               "Jalen Smith",
+                               "Ace Bailey",
+                               "Jeremiah Fears",
+                               "Moussa Diabate"
+                           ],
+                     "source":  "Locked On waiver show (Nov 15)",
+                     "headline":  "Jalen Smith, Ace Bailey, Jeremiah Fears and Moussa Diabate are must-roster",
+                     "verdict":  "Agree",
+                     "detail":  "All four have steady minutes and production that should last. Fears in particular is getting more usage with Dejounte Murray away from the team.",
+                     "take":  "If any is on waivers in this league, he’s worth a claim."
+                 },
+                 {
+                     "p":  [
+                               "Jalen Green",
+                               "Obi Toppin"
+                           ],
+                     "source":  "Locked On recap (Nov 15)",
+                     "headline":  "Jalen Green and Obi Toppin have lost 12-team value",
+                     "verdict":  "Agree",
+                     "detail":  "Both have reduced minutes and poor production. The show says to move on without waiting for a trade or role change.",
+                     "take":  "Fine to drop for a steady free agent."
+                 },
+                 {
+                     "p":  [
+                               "Dylan Harper",
+                               "Julian Champagnie"
+                           ],
+                     "source":  "ESPN (Nov 19) and Locked On",
+                     "headline":  "Dylan Harper out 1–3 weeks with a hip strain; Julian Champagnie gains",
+                     "verdict":  "FYI",
+                     "detail":  "Tests showed a left hip rotator strain, which avoids a major injury. Champagnie moves into a bigger role in San Antonio meanwhile.",
+                     "take":  "Hold Harper. Champagnie is a fair short-term add for threes and steals."
+                 },
+                 {
+                     "p":  [
+                               "Evan Mobley"
+                           ],
+                     "source":  "ESPN injury report (Nov 16)",
+                     "headline":  "Evan Mobley out 7–10 days (toe sprain)",
+                     "verdict":  "FYI",
+                     "detail":  "Cleveland will re-evaluate him in 7–10 days. Meleek Thomas and Tyrese Proctor get extra minutes meanwhile.",
+                     "take":  "Managers with Mobley should bench him and stream a big for a week."
+                 },
+                 {
+                     "p":  [
+                               "Kawhi Leonard"
+                           ],
+                     "source":  "ESPN injury report (Nov 17)",
+                     "headline":  "Kawhi Leonard (knee) out at least another week",
+                     "verdict":  "FYI",
+                     "detail":  "Leonard has progressed in strength and conditioning but will miss at least one more week.",
+                     "take":  "Hold him on IR if a slot is free; he’s a high-end player when healthy."
+                 }
+             ],
+    "general":  [
+                    {
+                        "source":  "Locked On week 6 preview (Nov 21)",
+                        "headline":  "Thanksgiving week is balanced: only Atlanta, Dallas and Washington play twice",
+                        "verdict":  "Agree",
+                        "detail":  "No overloaded or dead days this week. Early-week teams worth streaming: Brooklyn, Memphis, Milwaukee, Minnesota, Philadelphia, Phoenix, Portland, San Antonio and the Clippers.",
+                        "take":  "Two-game players are less of a problem than usual; load up on three-in-five stretches."
+                    },
+                    {
+                        "source":  "Locked On week 5 preview (Nov 14)",
+                        "headline":  "Best week 5 schedules: Timberwolves, Trail Blazers, Knicks; Hornets play only twice",
+                        "verdict":  "Agree",
+                        "detail":  "Minnesota, Portland and New York play all their games on lighter days, which makes their players easier to fit into lineups. Charlotte plays only twice.",
+                        "take":  "Matches the NBA schedule. Spurs and Clippers players are good streams too."
+                    },
+                    {
+                        "source":  "Locked On waiver show (Nov 18)",
+                        "headline":  "Brice Sensabaugh and Quentin Grimes are hot adds, but only while starters are out",
+                        "verdict":  "Agree",
+                        "detail":  "Sensabaugh is near 30 minutes with Utah short-handed; Grimes is starting while Lakers guards are out. Both should lose minutes when teams get healthy.",
+                        "take":  "Short-term streams, not holds."
+                    },
+                    {
+                        "source":  "Locked On Saturday preview (Nov 13)",
+                        "headline":  "Dejounte Murray requests a trade",
+                        "verdict":  "FYI",
+                        "detail":  "Murray has been away from the team. If he is traded, players on both teams could gain or lose roles; the show advises waiting for the deal before making big moves.",
+                        "take":  "Jeremiah Fears is the clear winner for now."
+                    },
+                    {
+                        "source":  "Locked On Monday recap (Nov 16)",
+                        "headline":  "Zach Edey is back: 23 points and 10 rebounds",
+                        "verdict":  "Mixed",
+                        "detail":  "Edey had a big game in limited minutes, but his role could shrink as Memphis gets players back.",
+                        "take":  "Hold if you have him; don’t trade a lot for one game."
+                    },
+                    {
+                        "source":  "Locked On Thursday streaming (Nov 18)",
+                        "headline":  "Thursday streams: Julian Champagnie, Kyle Kuzma, Trey Lyles",
+                        "verdict":  "FYI",
+                        "detail":  "Every Thursday game starts at 8 PM Eastern, so there’s no late-game window to react to news. Lyles becomes a strong option if Jonathan Kuminga sits.",
+                        "take":  "Make streaming moves before the Friday morning lock (MYT)."
+                    }
+                ],
+    "home":  {
+                 "nba":  [
+                             {
+                                 "detail":  "His third career 50-point game, 32 of them in the first half, as the Spurs rolled past the Pelicans 114–91.",
+                                 "link":  "https://www.espn.com/nba/story/_/id/50559763/victor-wembanyama-shows-50-point-5-block-performance",
+                                 "headline":  "Wembanyama drops 50 with 19 rebounds, 5 blocks and 4 steals",
+                                 "source":  "ESPN, Nov 21"
+                             },
+                             {
+                                 "detail":  "Jokic had 37 points, 18 rebounds and 11 assists; Murray scored 8 of his season-high 45 in overtime against the Bulls.",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401910032",
+                                 "headline":  "Jamal Murray scores 45 and Jokic posts triple-double No. 202 in a 151–145 OT win",
+                                 "source":  "ESPN recap, Nov 22"
+                             },
+                             {
+                                 "detail":  "Bam scored 24 with a triple-double as Miami (without Giannis) beat Oklahoma City (without SGA) 123–113.",
+                                 "link":  "https://www.espn.com/nba/story/_/id/50568682/adebayo-triple-double-sparks-shorthanded-heat-victory",
+                                 "headline":  "Bam Adebayo triple-double: Heat win a 7th straight",
+                                 "source":  "ESPN, Nov 22"
+                             },
+                             {
+                                 "detail":  "His 3 at the horn saved the Knicks 97–96 against Portland after they blew a 26-point lead.",
+                                 "link":  "https://www.espn.com/nba/story/_/id/50559927/knicks-mikal-bridges-shakes-slump-3-buzzer-tops-blazers",
+                                 "headline":  "Mikal Bridges breaks his slump with a buzzer-beater",
+                                 "source":  "ESPN, Nov 21"
+                             },
+                             {
+                                 "detail":  "ESPN picks its locks and the position battles to watch in both conferences.",
+                                 "link":  "https://www.espn.com/nba/story/_/id/50558987/all-star-selections-wembanyama-giannis-maxey",
+                                 "headline":  "Too-early All-Star picks: the 24 most deserving players right now",
+                                 "source":  "ESPN, Nov 23"
+                             },
+                             {
+                                 "detail":  "Golden State held off Boston 88–87, with Brandin Podziemski scoring 18 and Draymond making the final defensive stop.",
+                                 "link":  "https://www.espn.com/nba/story/_/id/50570668/vocal-green-defensive-stop-buzzer-fuels-warriors-win",
+                                 "headline":  "Draymond answers his critics as the Warriors end a 5-game skid",
+                                 "source":  "ESPN, Nov 22"
+                             },
+                             {
+                                 "detail":  "Flagg scored 28 and hit the winning free throws with 3.7 seconds left in a 116–114 win.",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401910033",
+                                 "headline":  "Cooper Flagg wins it at the line as Dallas holds off Utah",
+                                 "source":  "ESPN recap, Nov 22"
+                             },
+                             {
+                                 "detail":  "Jalen Brunson added 22 in a 113–106 win.",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401910034",
+                                 "headline":  "Towns posts 30 and 13 as the Knicks beat the Pacers",
+                                 "source":  "ESPN recap, Nov 22"
+                             },
+                             {
+                                 "detail":  "Murray scored over three defenders with 5 seconds left for a 97–96 win over Boston.",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401910028",
+                                 "headline":  "Kings end an 8-game skid on Keegan Murray\u0027s late putback",
+                                 "source":  "ESPN recap, Nov 21"
+                             },
+                             {
+                                 "detail":  "Kyshawn George scored 24 and Anthony Davis 22 in a 116–96 rout of Orlando.",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401910031",
+                                 "headline":  "Wizards win a 3rd straight after an 8-game skid",
+                                 "source":  "ESPN recap, Nov 22"
+                             }
+                         ],
+                 "fantasy":  [
+                                 {
+                                     "detail":  "Locked On says holding them is more likely to hurt than help. John Collins is droppable too once Jalen Duren returns.",
+                                     "headline":  "Droppable now: Tristan da Silva, Jaime Jaquez Jr., Aaron Wiggins, Dillon Brooks, Mo Bamba",
+                                     "source":  "Locked On waiver show, Nov 22"
+                                 },
+                                 {
+                                     "detail":  "Huge minutes and top-25 production over the last two weeks.",
+                                     "headline":  "Ausar Thompson is a must-roster until further notice",
+                                     "source":  "Locked On Sunday recap, Nov 22"
+                                 },
+                                 {
+                                     "detail":  "All three are playing big minutes; their roles could shift once teams get healthy.",
+                                     "headline":  "Must-roster short-term: Jalen Smith, Collin Murray-Boyles, Moussa Diabate",
+                                     "source":  "Locked On waiver show, Nov 22"
+                                 },
+                                 {
+                                     "detail":  "The Bulls will re-evaluate him later this week. Buddy Hield (33 points, 7 threes) is a stream while he is out.",
+                                     "link":  "https://www.espn.com/nba/story/_/id/50564049/bulls-g-norman-powell-sidelined-mild-hamstring-injury",
+                                     "headline":  "Norman Powell out with a mild hamstring strain",
+                                     "source":  "ESPN, Nov 22"
+                                 },
+                                 {
+                                     "headline":  "Week 6 (Thanksgiving): only Hawks, Mavericks and Wizards play twice",
+                                     "detail":  "A balanced week with no dead days. Best early-week streams: Brooklyn, Memphis, Milwaukee, Minnesota, Philadelphia, Phoenix, Portland, San Antonio and the Clippers.",
+                                     "source":  "Locked On week 6 preview, Nov 21"
+                                 },
+                                 {
+                                     "headline":  "Haliburton and Kawhi are still weeks away",
+                                     "detail":  "No firm dates for either. Keep them on IR and stream their roster spots.",
+                                     "source":  "Locked On, Nov 20"
+                                 },
+                                 {
+                                     "headline":  "Dylan Harper out 1–3 weeks (hip strain); Julian Champagnie gains",
+                                     "detail":  "Tests avoided a major injury. Champagnie moves into a bigger role and is a 12-team add for threes and steals.",
+                                     "source":  "ESPN, Nov 19",
+                                     "link":  "https://www.espn.com/nba/story/_/id/50533303/sources-spurs-dylan-harper-1-3-weeks-hip-strain"
+                                 },
+                                 {
+                                     "headline":  "Don\u0027t chase Bucks and Pacers hot nights: their rotations are a mess",
+                                     "detail":  "Locked On warns that Milwaukee and Indiana minutes swing with absences and odd coaching calls. Herro and Jaquez are down to about 23 minutes lately.",
+                                     "source":  "Locked On Wednesday recap, Nov 19"
+                                 },
+                                 {
+                                     "headline":  "Evan Mobley out 7–10 days (toe sprain)",
+                                     "detail":  "Cleveland will re-evaluate him around Nov 26–29. Meleek Thomas and Tyrese Proctor get extra minutes meanwhile.",
+                                     "source":  "ESPN injury report, Nov 16"
+                                 },
+                                 {
+                                     "headline":  "Kawhi Leonard (knee) out at least another week",
+                                     "detail":  "He has progressed in strength and conditioning but won\u0027t return before late November.",
+                                     "source":  "ESPN injury report, Nov 17"
+                                 },
+                                 {
+                                     "headline":  "Must-roster: Jalen Smith, Ace Bailey, Jeremiah Fears, Moussa Diabate, Wendell Carter Jr.",
+                                     "detail":  "Locked On says these players have steady roles and are still unowned in too many leagues. Fears gains most while Dejounte Murray is away from the Pelicans.",
+                                     "source":  "Locked On waiver shows, Nov 15 and 18"
+                                 },
+                                 {
+                                     "headline":  "Sell high: Anthony Black, Pascal Siakam, Norman Powell, Kevin Huerter, Saddiq Bey",
+                                     "detail":  "Their numbers are boosted by injuries around them or unusual shooting. Locked On suggests cashing in before they fall back.",
+                                     "source":  "Locked On sell list, Nov 17"
+                                 },
+                                 {
+                                     "headline":  "Buy low: Brandon Miller, Trae Young, Cameron Boozer, Ivica Zubac, Ajay Mitchell",
+                                     "detail":  "All are shooting well below their usual levels. Expect a rebound; target them from frustrated managers.",
+                                     "source":  "Locked On, Nov 15–16"
+                                 },
+                                 {
+                                     "headline":  "Hot adds Brice Sensabaugh and Quentin Grimes are short-term streams",
+                                     "detail":  "Both are playing big minutes only because starters are out in Utah and Los Angeles. Expect their roles to shrink.",
+                                     "source":  "Locked On waiver show, Nov 18"
+                                 },
+                                 {
+                                     "headline":  "Dejounte Murray requests a trade",
+                                     "detail":  "Wait for the actual deal before making big moves; for now, Jeremiah Fears is the clear winner.",
+                                     "source":  "Locked On, Nov 13"
+                                 },
+                                 {
+                                     "headline":  "Bridges, Josh Hart and Daniel Gafford are losing minutes",
+                                     "detail":  "Their minutes have dropped without an injury to explain it. Be ready to move on if it continues.",
+                                     "source":  "Locked On recap, Nov 15"
+                                 },
+                                 {
+                                     "headline":  "Week 5 schedule: Timberwolves, Trail Blazers and Knicks are the best to stream",
+                                     "detail":  "Their games fall on lighter days, so their players fit into lineups more easily. Hornets players only play twice.",
+                                     "source":  "Locked On week 5 preview, Nov 14"
+                                 }
+                             ]
+             }
 }
