@@ -3,15 +3,101 @@
                  {
                      "p":  [
                                "Cade Cunningham",
-                               "Austin Reaves",
-                               "Andrew Nembhard",
-                               "Deni Avdija"
+                               "Austin Reaves"
                            ],
-                     "source":  "ESPN injury report (Nov 22)",
-                     "headline":  "Cade, Avdija and Nembhard are back; Reaves still out",
+                     "source":  "ESPN injury report (Nov 25)",
+                     "headline":  "Cade (knee) day-to-day; Reaves back at full practice",
                      "verdict":  "FYI",
-                     "detail":  "Cunningham (knee) returned Friday and is listed day-to-day. Avdija (foot) and Nembhard (hip) are active again. Reaves (heel) still has no return date.",
-                     "take":  "Start them all. Sunday\u0027s games lock Mon 23 Nov, 4:30 AM MYT."
+                     "detail":  "Cunningham missed Tuesday with a knee issue and is expected back around Friday. Reaves (heel) practised fully on Wednesday; Friday vs the Spurs is uncertain.",
+                     "take":  "Get both off IR as soon as they\u0027re cleared. Friday\u0027s games lock Sat 28 Nov, 8:00 AM MYT."
+                 },
+                 {
+                     "p":  [
+                               "LaMelo Ball",
+                               "Ayo Dosunmu",
+                               "Terrence Shannon Jr.",
+                               "Bones Hyland"
+                           ],
+                     "source":  "Locked On Wednesday recap (Nov 25)",
+                     "headline":  "LaMelo Ball hurts his ankle; Ayo Dosunmu gains",
+                     "verdict":  "Agree",
+                     "detail":  "Ball limped off late in Minnesota\u0027s win over Oklahoma City. It looks less serious than feared, but he should miss some games. Dosunmu, and possibly Terrence Shannon Jr. or Bones Hyland, get more work.",
+                     "take":  "Dosunmu is the main winner. Ball managers should plan for a few missed games."
+                 },
+                 {
+                     "p":  [
+                               "Tyler Herro",
+                               "Donovan Clingan"
+                           ],
+                     "source":  "Locked On Monday recap (Nov 23)",
+                     "headline":  "Herro and Clingan are on big hot streaks",
+                     "verdict":  "Agree",
+                     "detail":  "Both are well above their season levels over the last week.",
+                     "take":  "Herro is +12.5 over the last 7 days on 36 minutes: a sell-high window if a steady top-40 player is offered."
+                 },
+                 {
+                     "p":  [
+                               "Jaden McDaniels",
+                               "James Harden",
+                               "Klay Thompson",
+                               "Matisse Thybulle",
+                               "Stephon Castle",
+                               "Cedric Coward"
+                           ],
+                     "source":  "Locked On sell-high shows (Nov 23–25)",
+                     "headline":  "Sell high: McDaniels, Harden, Klay, Thybulle, Castle, Coward",
+                     "verdict":  "Mixed",
+                     "detail":  "Their numbers are propped up by hot shooting, unusual steals or blocks, or extra usage from injuries. Josh Lloyd would sell McDaniels for a top-20 player and Harden for top-20 to top-30 value.",
+                     "take":  "Fair on the shooting luck. Only sell for a clear upgrade; don\u0027t dump them for less."
+                 },
+                 {
+                     "p":  [
+                               "Kevin Durant",
+                               "Brandin Podziemski",
+                               "Derrick White"
+                           ],
+                     "source":  "Locked On buy-low (Nov 23–24)",
+                     "headline":  "Buy low: Kevin Durant, Brandin Podziemski, Derrick White",
+                     "verdict":  "Mixed",
+                     "detail":  "Durant\u0027s steals, blocks and efficiency should bounce back; Podziemski\u0027s shooting slump looks temporary; White is a buy at the right price.",
+                     "take":  "Good targets from frustrated managers, but only at a discount."
+                 },
+                 {
+                     "p":  [
+                               "Jaime Jaquez Jr.",
+                               "Jalen Green",
+                               "Dillon Brooks",
+                               "Rui Hachimura",
+                               "Yves Missi",
+                               "John Collins"
+                           ],
+                     "source":  "Locked On waiver show (Nov 25)",
+                     "headline":  "Droppable now: Jaquez, Jalen Green, Dillon Brooks, Hachimura, Missi, John Collins",
+                     "verdict":  "Agree",
+                     "detail":  "Their roles or production don\u0027t measure up in standard leagues.",
+                     "take":  "Use these spots for players with minutes."
+                 },
+                 {
+                     "p":  [
+                               "Mikel Brown Jr.",
+                               "Danny Wolf"
+                           ],
+                     "source":  "Locked On streaming (Nov 23–24)",
+                     "headline":  "Mikel Brown Jr. is a priority add; Danny Wolf is a hot streamer",
+                     "verdict":  "Mixed",
+                     "detail":  "Brown is starting for Brooklyn with Nolan Traore hurt. Wolf\u0027s minutes are up for now.",
+                     "take":  "Brown looks like a real add; Wolf is a short-term stream only."
+                 },
+                 {
+                     "p":  [
+                               "Jaylen Brown",
+                               "Joel Embiid"
+                           ],
+                     "source":  "ESPN (Nov 25)",
+                     "headline":  "Jaylen Brown\u0027s hamstring flares up again; Embiid misses a second game (illness)",
+                     "verdict":  "FYI",
+                     "detail":  "Brown left the 76ers\u0027 win over Miami with hamstring tightness. Embiid sat again with an illness.",
+                     "take":  "Expect more missed time from Brown; check Embiid daily."
                  },
                  {
                      "p":  [
@@ -285,67 +371,87 @@
     "home":  {
                  "nba":  [
                              {
-                                 "detail":  "His third career 50-point game, 32 of them in the first half, as the Spurs rolled past the Pelicans 114–91.",
-                                 "link":  "https://www.espn.com/nba/story/_/id/50559763/victor-wembanyama-shows-50-point-5-block-performance",
-                                 "headline":  "Wembanyama drops 50 with 19 rebounds, 5 blocks and 4 steals",
-                                 "source":  "ESPN, Nov 21"
+                                 "headline":  "Avdija scores 33 as Portland beats the Spurs in NBA Cup play",
+                                 "detail":  "Deni Avdija led the Trail Blazers to a 116–111 win, with Damian Lillard adding support.",
+                                 "source":  "ESPN recap, Nov 25",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401909325"
                              },
                              {
-                                 "detail":  "Jokic had 37 points, 18 rebounds and 11 assists; Murray scored 8 of his season-high 45 in overtime against the Bulls.",
-                                 "link":  "http://www.espn.com/nba/recap?gameId=401910032",
-                                 "headline":  "Jamal Murray scores 45 and Jokic posts triple-double No. 202 in a 151–145 OT win",
-                                 "source":  "ESPN recap, Nov 22"
+                                 "headline":  "LeBron\u0027s first triple-double for the 76ers",
+                                 "detail":  "The soon-to-be 42-year-old had 25 points, 12 assists and 10 rebounds as Philadelphia beat Miami; Tyrese Maxey scored 30.",
+                                 "source":  "ESPN, Nov 25",
+                                 "link":  "https://www.espn.com/nba/story/_/id/50601303/lebron-dusts-cape-save-76ers-triple-double"
                              },
                              {
-                                 "detail":  "Bam scored 24 with a triple-double as Miami (without Giannis) beat Oklahoma City (without SGA) 123–113.",
-                                 "link":  "https://www.espn.com/nba/story/_/id/50568682/adebayo-triple-double-sparks-shorthanded-heat-victory",
-                                 "headline":  "Bam Adebayo triple-double: Heat win a 7th straight",
-                                 "source":  "ESPN, Nov 22"
+                                 "headline":  "Kevin Durant reaches 33,000 career points",
+                                 "detail":  "He became the fifth player in NBA history to get there, in Houston\u0027s win over Phoenix.",
+                                 "source":  "ESPN recap, Nov 25",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401909323"
                              },
                              {
-                                 "detail":  "His 3 at the horn saved the Knicks 97–96 against Portland after they blew a 26-point lead.",
-                                 "link":  "https://www.espn.com/nba/story/_/id/50559927/knicks-mikal-bridges-shakes-slump-3-buzzer-tops-blazers",
-                                 "headline":  "Mikal Bridges breaks his slump with a buzzer-beater",
-                                 "source":  "ESPN, Nov 21"
+                                 "headline":  "LaMelo Ball limps off with an ankle injury as Minnesota beats OKC",
+                                 "detail":  "Jaden McDaniels had 32 and 10 as the Timberwolves moved to 3–0 in NBA Cup play; no update yet on Ball.",
+                                 "source":  "ESPN, Nov 25",
+                                 "link":  "https://www.espn.com/nba/story/_/id/50601570/timberwolves-lamelo-ball-limps-hurting-left-ankle"
                              },
                              {
-                                 "detail":  "ESPN picks its locks and the position battles to watch in both conferences.",
-                                 "link":  "https://www.espn.com/nba/story/_/id/50558987/all-star-selections-wembanyama-giannis-maxey",
-                                 "headline":  "Too-early All-Star picks: the 24 most deserving players right now",
-                                 "source":  "ESPN, Nov 23"
+                                 "headline":  "De\u0027Anthony Melton ties his career high with eight 3s",
+                                 "detail":  "He scored 24 as the Warriors hit 20 threes in a 129–110 win over Sacramento.",
+                                 "source":  "ESPN recap, Nov 25",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401909324"
                              },
                              {
-                                 "detail":  "Golden State held off Boston 88–87, with Brandin Podziemski scoring 18 and Draymond making the final defensive stop.",
-                                 "link":  "https://www.espn.com/nba/story/_/id/50570668/vocal-green-defensive-stop-buzzer-fuels-warriors-win",
-                                 "headline":  "Draymond answers his critics as the Warriors end a 5-game skid",
-                                 "source":  "ESPN, Nov 22"
+                                 "headline":  "Knicks win a sixth straight behind their bench",
+                                 "detail":  "Jose Alvarado scored a season-high 21 and Mikal Bridges a season-best 19 in a 121–102 win over Cleveland.",
+                                 "source":  "ESPN recap, Nov 25",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401909319"
                              },
                              {
-                                 "detail":  "Flagg scored 28 and hit the winning free throws with 3.7 seconds left in a 116–114 win.",
-                                 "link":  "http://www.espn.com/nba/recap?gameId=401910033",
-                                 "headline":  "Cooper Flagg wins it at the line as Dallas holds off Utah",
-                                 "source":  "ESPN recap, Nov 22"
+                                 "headline":  "Randle\u0027s 28 snaps Brooklyn\u0027s five-game skid",
+                                 "detail":  "The Nets beat the Bucks 104–97 in NBA Cup play.",
+                                 "source":  "ESPN recap, Nov 25",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401909322"
                              },
                              {
-                                 "detail":  "Jalen Brunson added 22 in a 113–106 win.",
-                                 "link":  "http://www.espn.com/nba/recap?gameId=401910034",
-                                 "headline":  "Towns posts 30 and 13 as the Knicks beat the Pacers",
-                                 "source":  "ESPN recap, Nov 22"
+                                 "headline":  "Jaylen Brown leaves with another hamstring problem",
+                                 "detail":  "He exited Philadelphia\u0027s win over Miami with left hamstring tightness and was ruled out.",
+                                 "source":  "ESPN, Nov 25",
+                                 "link":  "https://www.espn.com/nba/story/_/id/50599296/76ers-jaylen-brown-exits-recurrence-hamstring-issue"
                              },
                              {
-                                 "detail":  "Murray scored over three defenders with 5 seconds left for a 97–96 win over Boston.",
-                                 "link":  "http://www.espn.com/nba/recap?gameId=401910028",
-                                 "headline":  "Kings end an 8-game skid on Keegan Murray\u0027s late putback",
-                                 "source":  "ESPN recap, Nov 21"
+                                 "headline":  "Austin Reaves returns to full practice",
+                                 "detail":  "His first full practice since the heel bruise; his status for Friday against the Spurs is still uncertain.",
+                                 "source":  "ESPN, Nov 25",
+                                 "link":  "https://www.espn.com/nba/story/_/id/50597465/austin-reaves-rejoins-lakers-full-practice-tbd-face-spurs"
                              },
                              {
-                                 "detail":  "Kyshawn George scored 24 and Anthony Davis 22 in a 116–96 rout of Orlando.",
-                                 "link":  "http://www.espn.com/nba/recap?gameId=401910031",
-                                 "headline":  "Wizards win a 3rd straight after an 8-game skid",
-                                 "source":  "ESPN recap, Nov 22"
+                                 "headline":  "Matas Buzelis scores 24 as the Bulls edge the Hornets",
+                                 "detail":  "Josh Giddey added 12 points, 11 rebounds and 7 assists in a 107–105 win.",
+                                 "source":  "ESPN recap, Nov 25",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401909318"
                              }
                          ],
                  "fantasy":  [
+                                 {
+                                     "headline":  "LaMelo Ball (ankle) hurt: Ayo Dosunmu gains in Minnesota",
+                                     "detail":  "Ball should miss some games. Dosunmu, Terrence Shannon Jr. and Bones Hyland pick up minutes.",
+                                     "source":  "Locked On, Nov 25"
+                                 },
+                                 {
+                                     "headline":  "Sell high: Jaden McDaniels, James Harden, Klay Thompson, Matisse Thybulle",
+                                     "detail":  "Hot shooting and unusual steals or blocks are propping up their ranks. Sell for a clear upgrade.",
+                                     "source":  "Locked On, Nov 23–24"
+                                 },
+                                 {
+                                     "headline":  "Buy low: Kevin Durant and Brandin Podziemski",
+                                     "detail":  "Their efficiency and defensive stats should bounce back. Target them from frustrated managers.",
+                                     "source":  "Locked On, Nov 23"
+                                 },
+                                 {
+                                     "headline":  "Mikel Brown Jr. is a priority add everywhere",
+                                     "detail":  "He\u0027s starting for Brooklyn with Nolan Traore out, and Brooklyn\u0027s upcoming schedule is favourable.",
+                                     "source":  "Locked On, Nov 23–24"
+                                 },
                                  {
                                      "detail":  "Locked On says holding them is more likely to hurt than help. John Collins is droppable too once Jalen Duren returns.",
                                      "headline":  "Droppable now: Tristan da Silva, Jaime Jaquez Jr., Aaron Wiggins, Dillon Brooks, Mo Bamba",
