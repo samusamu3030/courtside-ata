@@ -196,6 +196,30 @@
   .sh-seg-btn { font: inherit; font-size: 0.85rem; border: 0; background: none; color: var(--muted); padding: 5px 14px; border-radius: 999px; cursor: pointer; }
   .sh-seg-btn[aria-selected="true"] { background: var(--team); color: var(--team-ink); font-weight: 600; }
   .sh-seg-btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+  /* Free Throw Challenge */
+  .sh-tabs button.sh-tab-ft { border-color: var(--ball); }
+  .sh-tabs button.sh-tab-ft[aria-selected="true"] { background: var(--ball); border-color: var(--ball); color: #fff; }
+  .sh-ft-head { border-radius: 18px; padding: 20px 22px; color: #fff3e8; background: radial-gradient(120% 140% at 100% 0%, #e8833a 0%, #9a3f12 50%, #3a1606 100%); box-shadow: 0 10px 28px rgba(58, 22, 6, 0.35); }
+  .sh-ft-kicker { margin: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #ffd9b8; }
+  .sh-ft-title { margin: 6px 0 0; font-family: var(--display); font-weight: 600; font-size: clamp(1.9rem, 6.5vw, 2.8rem); line-height: 1.02; text-transform: uppercase; letter-spacing: 0.02em; border: 0; padding: 0; }
+  .sh-ft-title::before { display: none; }
+  .sh-ft-sub { margin: 8px 0 0; max-width: 38rem; color: #ffe8d6; }
+  .sh-ft-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .sh-ft-stat { background: linear-gradient(180deg, #172235, var(--score)); color: var(--score-fg); border-radius: 12px; padding: 8px 10px; text-align: center; border-top: 3px solid var(--ball); }
+  .sh-ft-stat span { display: block; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--score-muted); }
+  .sh-ft-stat b { font-family: var(--display); font-size: 1.6rem; font-weight: 600; line-height: 1.1; }
+  .sh-ft-dots { display: flex; gap: 6px; justify-content: center; }
+  .sh-ft-dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--line); display: block; }
+  .sh-ft-dots i.made { background: var(--ok); } .sh-ft-dots i.swish { background: #e8b33a; box-shadow: 0 0 0 2px rgba(232, 179, 58, 0.35); } .sh-ft-dots i.miss { background: var(--bad); }
+  .sh-ft-stage, .sh-ft-actions { width: 100%; max-width: 640px; margin-inline: auto; }
+  .sh-ft-stage { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(15, 23, 36, 0.25); background: #0f1724; touch-action: manipulation; }
+  #ft-canvas { display: block; width: 100%; height: auto; cursor: pointer; }
+  .sh-ft-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .sh-ft-btn { flex: 1 1 12rem; font: inherit; font-family: var(--display); font-size: 1.3rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; background: var(--ball); border: 0; border-radius: 14px; padding: 14px 18px; cursor: pointer; box-shadow: 0 4px 0 #9a3f12; }
+  .sh-ft-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #9a3f12; }
+  .sh-ft-btn:focus-visible, .sh-ft-share:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+  .sh-ft-share { font: inherit; font-weight: 600; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .sh-ft-btn:active { transform: none; } }
   /* Heroes & Zeroes */
   .sh-tabs button.sh-tab-hz { border-color: #6b4fd8; }
   .sh-tabs button.sh-tab-hz[aria-selected="true"] { background: linear-gradient(90deg, #4b34b8, #5d6b26); border-color: #4b34b8; color: #fff; }
@@ -385,6 +409,7 @@
     <button type="button" data-page="waivers" aria-selected="false" data-desc="the best free agents and which moves to make, with lock times">Waivers</button>
     <button type="button" data-page="trades" aria-selected="false" data-desc="trade ideas with other teams, each with a full breakdown">Trades</button>
     <button type="button" data-page="hz" aria-selected="false" class="sh-tab-hz">🦸 Heroes &amp; Zeroes</button>
+    <button type="button" data-page="ft" aria-selected="false" class="sh-tab-ft">🎯 Free Throws</button>
   </nav>
   <p class="sh-tabdesc" id="tab-desc"></p>
 
@@ -401,6 +426,29 @@
         <div><h3 class="sh-h3">Around the NBA</h3><div class="sh-moves" id="home-news-nba"></div></div>
         <div><h3 class="sh-h3">Fantasy basketball</h3><div class="sh-moves" id="home-news-fantasy"></div></div>
       </div></div>
+  </section>
+
+  <section class="sh-page" id="p-ft" hidden>
+    <div class="sh-ft-head">
+      <p class="sh-ft-kicker">Mini game · 10 shots</p>
+      <h2 class="sh-ft-title">🎯 Free Throw Challenge</h2>
+      <p class="sh-ft-sub">Lock your aim, then your power. Swishes earn a bonus point. It speeds up with every shot. Brick it and the whole league finds out.</p>
+    </div>
+    <div class="sh-ft-board">
+      <div class="sh-ft-stat"><span>Score</span><b id="ft-score">0</b></div>
+      <div class="sh-ft-stat"><span>Made</span><b id="ft-made">0/0</b></div>
+      <div class="sh-ft-stat"><span>Swishes</span><b id="ft-swish">0</b></div>
+      <div class="sh-ft-stat"><span>Best</span><b id="ft-best">—</b></div>
+    </div>
+    <div class="sh-ft-dots" id="ft-dots" aria-hidden="true"></div>
+    <div class="sh-ft-stage">
+      <canvas id="ft-canvas" aria-label="Free throw game court"></canvas>
+    </div>
+    <div class="sh-ft-actions">
+      <button type="button" class="sh-ft-btn" id="ft-btn">Start</button>
+      <button type="button" class="sh-ft-share" id="ft-share" hidden>Share my score</button>
+    </div>
+    <p class="sh-note" id="ft-help">Tap the button (or press Space) to lock the aim marker near the middle, then again to stop the power bar in the green zone.</p>
   </section>
 
   <section class="sh-page" id="p-hz" hidden>
@@ -744,7 +792,7 @@
   };
 
   // Page (hash) and team (?team=) live in the URL, so any view can be linked; old page names still work
-  const PAGES = ['home', 'hz', 'overview', 'matchup', 'roster', 'waivers', 'trades'];
+  const PAGES = ['home', 'hz', 'ft', 'overview', 'matchup', 'roster', 'waivers', 'trades'];
   const OLD = { today: 'overview', news: 'overview', league: 'overview', week: 'matchup', ahead: 'matchup', sampah: 'hz', moon: 'hz' };
   // Hash like "hz/week/zeroes" also sets which Heroes & Zeroes list shows; old #sampah and #moon links map to their lists
   const pageFrom = (h) => { const [p, a, b] = String(h || '').split('/');
@@ -758,7 +806,7 @@
   if (!TEAMS[team]) team = TEAMS[DEFAULT] ? DEFAULT : order[0];
   const isLeague = () => document.body.classList.contains('is-home');
   const pageHash = () => page === 'hz' ? 'hz/' + hzWhen + '/' + hzSide : page;
-  const writeUrl = () => history.replaceState(null, '', isLeague() ? location.pathname + (page === 'hz' ? '#' + pageHash() : '') : '?team=' + encodeURIComponent(team) + '#' + pageHash());
+  const writeUrl = () => history.replaceState(null, '', isLeague() ? location.pathname + (page === 'hz' || page === 'ft' ? '#' + pageHash() : '') : '?team=' + encodeURIComponent(team) + '#' + pageHash());
   const LEAGUE = 'All Things Athletic (ATA) Season 6';
   // Home: the same header as a team page, but for the whole league, and no team selected
   const BALL = '<svg class="sh-ball" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e8833a"/><g fill="none" stroke="#462211" stroke-width="1.1"><circle cx="12" cy="12" r="11"/><path d="M1 12h22M12 1v22M4.2 4.2c3.2 3 3.2 12.6 0 15.6M19.8 4.2c-3.2 3-3.2 12.6 0 15.6"/></g></svg>';
@@ -770,13 +818,14 @@
   const show = (id) => {
     page = pageFrom(id);
     const wasHome = isLeague();
-    const nowHome = page === 'home' || (page === 'hz' && wasHome);
+    const nowHome = page === 'home' || ((page === 'hz' || page === 'ft') && wasHome);
     document.body.classList.toggle('is-home', nowHome);
     if (nowHome) leagueHeader(); else if (wasHome) render(team);
-    document.title = (page === 'hz' ? 'Heroes & Zeroes · ' : nowHome ? '' : TEAMS[team].team + ' · ') + LEAGUE;
+    document.title = (page === 'hz' ? 'Heroes & Zeroes · ' : page === 'ft' ? 'Free Throw Challenge · ' : nowHome ? '' : TEAMS[team].team + ' · ') + LEAGUE;
     for (const s of document.querySelectorAll('section.sh-page')) s.hidden = s.id !== 'p-' + page;
     document.body.classList.toggle('on-hz', page === 'hz');
     if (page === 'hz') drawHZ();
+    window.dispatchEvent(new CustomEvent('sh-page', { detail: page }));
     for (const b of document.querySelectorAll('.sh-tabs button')) { const on = b.dataset.page === page; b.setAttribute('aria-selected', String(on)); if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
   };
   const nav = document.querySelector('.sh-tabs');
@@ -813,6 +862,263 @@
   writeUrl();
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.addEventListener('load', () => window.scrollTo(0, 0));
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const sec = document.getElementById('p-ft');
+  const cv = document.getElementById('ft-canvas');
+  if (!sec || !cv) return;
+  const ctx = cv.getContext('2d');
+  const btn = document.getElementById('ft-btn');
+  const shareBtn = document.getElementById('ft-share');
+  const el = id => document.getElementById(id);
+  const W = 600, H = 450, SHOTS = 10, TARGET = 0.72;
+  const BEST_KEY = 'ata-ft-best';
+  const RIM = { x: 300, y: 168, rx: 34, ry: 8 };
+  const START = { x: 300, y: 372, r: 24 };
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const LINES = {
+    swish: ['Nothing but net', 'Wet. Absolutely wet.', 'Cash money', 'Splash. Mute the haters.'],
+    make: ['Rattled in. Ugly counts.', 'Kissed the rim, still counts', 'In. Don’t ask how.'],
+    short: ['Short. Leg day missed.', 'Front iron. Brick.', 'Airball adjacent'],
+    long: ['Off the back iron', 'Too much sauce. Long.', 'Hit the back of the rim'],
+    left: ['Clanked left', 'Pulled it left. Yikes.'],
+    right: ['Clanked right', 'Pushed it right. Brick.']
+  };
+  let best = null;
+  try { const b = parseInt(localStorage.getItem(BEST_KEY), 10); if (!isNaN(b)) best = b; } catch (e) {}
+
+  let state = 'ready', t0 = 0, aim = 0, pow = 0, shot = 0, score = 0, made = 0, swishes = 0;
+  let results = [], flight = null, msg = '', msgSub = '', running = false;
+
+  function fit() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const w = Math.max(280, Math.round(cv.clientWidth || 600));
+    cv.width = Math.round(w * dpr); cv.height = Math.round(w * 0.75 * dpr);
+    ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+  }
+  function team() {
+    const v = getComputedStyle(document.body).getPropertyValue('--team').trim();
+    return v || '#e8833a';
+  }
+  function speed() { return 1 + shot * 0.08; }
+
+  function board() {
+    el('ft-score').textContent = score;
+    el('ft-made').textContent = made + '/' + results.length;
+    el('ft-swish').textContent = swishes;
+    el('ft-best').textContent = best == null ? '—' : best + '/20';
+    const dots = el('ft-dots');
+    dots.innerHTML = '';
+    for (let i = 0; i < SHOTS; i++) { const d = document.createElement('i'); if (results[i]) d.className = results[i]; dots.appendChild(d); }
+    btn.textContent = state === 'ready' ? 'Start' : state === 'aim' ? 'Lock aim' : state === 'power' ? 'Shoot' : state === 'done' ? 'Play again' : '…';
+    btn.disabled = state === 'flight';
+    shareBtn.hidden = state !== 'done';
+  }
+
+  function sample(now) {
+    const s = Math.max(0, (now - t0) / 1000);
+    if (state === 'aim' && now >= t0) aim = Math.sin(s * 2.4 * speed());
+    if (state === 'power') pow = (1 - Math.cos(s * 2.8 * speed())) / 2;
+  }
+  function press() {
+    const now = performance.now();
+    if (state === 'flight') return;
+    sample(now);
+    if (state === 'aim' && now < t0) return;
+    if (state === 'ready' || state === 'done') {
+      if (state === 'done') { shot = 0; score = 0; made = 0; swishes = 0; results = []; }
+      state = 'aim'; t0 = now; msg = ''; msgSub = '';
+    } else if (state === 'aim') { state = 'power'; t0 = now; }
+    else if (state === 'power') { shoot(now); }
+    board();
+  }
+
+  function shoot(now) {
+    const aimErr = Math.abs(aim), powErr = Math.abs(pow - TARGET);
+    let kind;
+    if (aimErr < 0.07 && powErr < 0.035) kind = 'swish';
+    else if (aimErr < 0.18 && powErr < 0.09) kind = 'make';
+    else if (aimErr < 0.26 && powErr < 0.13 && Math.random() < 0.45) kind = 'make';
+    else kind = (powErr / 0.09 > aimErr / 0.18) ? (pow < TARGET ? 'short' : 'long') : (aim < 0 ? 'left' : 'right');
+    const end = { x: RIM.x + aim * 120, y: RIM.y - 6 - (pow - TARGET) * 160 };
+    if (kind === 'swish' || kind === 'make') { end.x = RIM.x + aim * 60; end.y = RIM.y - 4; }
+    const f = flight = { kind, end, t: now, dir: Math.random() < 0.5 ? -1 : 1 };    state = 'flight';
+    // Backup in case animation frames pause (tab hidden mid-shot)
+    setTimeout(() => { if (flight === f) settle(); }, 1550);
+  }
+
+  function settle() {
+    const k = flight.kind, ok = k === 'swish' || k === 'make';
+    results.push(k === 'swish' ? 'swish' : ok ? 'made' : 'miss');
+    if (ok) { made++; score += k === 'swish' ? 2 : 1; }
+    if (k === 'swish') swishes++;
+    msg = k === 'swish' ? 'SWISH +2' : ok ? 'BUCKET +1' : 'MISS';
+    msgSub = pick(LINES[k]);
+    shot++;
+    if (shot >= SHOTS) {
+      state = 'done';
+      msg = score + ' / 20';
+      if (best == null || score > best) {
+        best = score; msgSub = score > 0 ? 'New personal best!' : 'Zero. Even Shaq made some.';
+        try { localStorage.setItem(BEST_KEY, String(best)); } catch (e) {}
+      } else {
+        msgSub = score >= 18 ? 'Free throw merchant. Respect.' : score >= 14 ? 'Starter material' : score >= 10 ? 'Bench minutes, at best' : 'Opponents will hack you all game';
+      }
+    } else { state = 'aim'; t0 = performance.now() + 700; }
+    flight = null;
+    board();
+  }
+
+  // ---------- drawing ----------
+  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function court(col) {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#0d1420'); g.addColorStop(0.55, '#1a2638'); g.addColorStop(0.56, '#b9824e'); g.addColorStop(1, '#8e5c30');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    for (let i = 0; i < 26; i++) { ctx.beginPath(); ctx.arc((i * 97) % W, 30 + ((i * 53) % 190), 2 + (i % 3), 0, 7); ctx.fill(); }
+    ctx.strokeStyle = 'rgba(70,40,15,0.25)'; ctx.lineWidth = 1;
+    for (let x = -300; x < W + 300; x += 38) { ctx.beginPath(); ctx.moveTo(300 + (x - 300) * 0.55, 252); ctx.lineTo(x, H); ctx.stroke(); }
+    ctx.globalAlpha = 0.35; ctx.fillStyle = col;
+    ctx.beginPath(); ctx.moveTo(250, 252); ctx.lineTo(350, 252); ctx.lineTo(420, 400); ctx.lineTo(180, 400); ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = 1; ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(250, 252); ctx.lineTo(180, 400); ctx.lineTo(420, 400); ctx.lineTo(350, 252); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(300, 400, 120, 26, 0, Math.PI, 0, true); ctx.stroke();
+    ctx.fillStyle = '#2b3442'; ctx.fillRect(294, 150, 12, 102);
+  }
+  function backboard() {
+    ctx.fillStyle = 'rgba(240,246,252,0.92)'; rr(200, 52, 200, 118, 6); ctx.fill();
+    ctx.strokeStyle = '#c9d3df'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.strokeStyle = '#e8833a'; ctx.lineWidth = 3; ctx.strokeRect(268, 110, 64, 46);
+  }
+  function rimBack() { ctx.strokeStyle = '#b5521c'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(RIM.x, RIM.y, RIM.rx, RIM.ry, 0, Math.PI, 0); ctx.stroke(); }
+  function rimFront(sway) {
+    ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 1.4;
+    for (let i = 0; i <= 8; i++) {
+      const a = Math.PI * i / 8, x1 = RIM.x - Math.cos(a) * RIM.rx, x2 = RIM.x - Math.cos(a) * 18 + sway;
+      ctx.beginPath(); ctx.moveTo(x1, RIM.y + Math.sin(a) * RIM.ry); ctx.lineTo(x2, RIM.y + 46); ctx.stroke();
+    }
+    for (let j = 1; j <= 3; j++) {
+      const k = j / 3.2; ctx.beginPath(); ctx.ellipse(RIM.x + sway * k, RIM.y + 46 * k, RIM.rx - (RIM.rx - 18) * k, RIM.ry * (1 - k * 0.5), 0, 0, Math.PI); ctx.stroke();
+    }
+    ctx.strokeStyle = '#e8833a'; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.ellipse(RIM.x, RIM.y, RIM.rx, RIM.ry, 0, 0, Math.PI); ctx.stroke();
+  }
+  function ball(x, y, r, spin) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(spin);
+    const g = ctx.createRadialGradient(-r * 0.35, -r * 0.35, r * 0.2, 0, 0, r);
+    g.addColorStop(0, '#f6a560'); g.addColorStop(1, '#c4561a');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(40,18,5,0.85)'; ctx.lineWidth = Math.max(1.2, r / 12);
+    ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r, 0); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, -r); ctx.lineTo(0, r); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(-r * 0.95, 0, r * 0.55, r, 0, -1.2, 1.2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(r * 0.95, 0, r * 0.55, r, 0, Math.PI - 1.2, Math.PI + 1.2); ctx.stroke();
+    ctx.restore();
+  }
+  function shadow(x, r) { ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(x, 398, r * 1.1, r * 0.3, 0, 0, 7); ctx.fill(); }
+  function meters(col) {
+    const ax = 150, aw = 300, ay = 420;
+    ctx.fillStyle = 'rgba(10,16,26,0.75)'; rr(ax - 8, ay - 10, aw + 16, 24, 12); ctx.fill();
+    ctx.fillStyle = 'rgba(95,220,156,0.35)'; ctx.fillRect(ax + aw / 2 - 0.18 * aw / 2, ay - 4, 0.18 * aw, 12);
+    ctx.fillStyle = 'rgba(95,220,156,0.9)'; ctx.fillRect(ax + aw / 2 - 0.07 * aw / 2, ay - 4, 0.07 * aw, 12);
+    const am = ax + aw / 2 + aim * aw / 2;
+    ctx.fillStyle = state === 'aim' ? '#fff' : col; ctx.fillRect(am - 3, ay - 8, 6, 20);
+    ctx.fillStyle = '#aab4c2'; ctx.font = '600 14px Oswald, "Arial Narrow", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('AIM', ax - 32, ay + 7);
+    const px = 548, py = 200, ph = 190;
+    ctx.fillStyle = 'rgba(10,16,26,0.75)'; rr(px - 12, py - 10, 24, ph + 20, 12); ctx.fill();
+    const zy = v => py + ph - v * ph;
+    ctx.fillStyle = 'rgba(95,220,156,0.35)'; ctx.fillRect(px - 6, zy(TARGET + 0.09), 12, 0.18 * ph);
+    ctx.fillStyle = 'rgba(95,220,156,0.9)'; ctx.fillRect(px - 6, zy(TARGET + 0.035), 12, 0.07 * ph);
+    if (state === 'power' || state === 'flight') {
+      ctx.fillStyle = 'rgba(232,131,58,0.55)'; ctx.fillRect(px - 6, zy(pow), 12, pow * ph);
+      ctx.fillStyle = state === 'power' ? '#fff' : col; ctx.fillRect(px - 10, zy(pow) - 3, 20, 6);
+    }
+    ctx.fillStyle = '#aab4c2'; ctx.fillText('POWER', px, py - 18);
+  }
+  function banner() {
+    let big = msg, small = msgSub;
+    if (state === 'ready') { big = 'TAP TO START'; small = '10 shots · swish = 2, make = 1'; }
+    else if (state === 'aim' && !msg) small = 'Stop the aim marker in the middle';
+    else if (state === 'power') { big = ''; small = 'Stop the power bar in the green'; }
+    if (!big && !small) return;
+    ctx.textAlign = 'center';
+    if (big) {
+      ctx.font = '700 46px Oswald, Impact, "Arial Narrow", sans-serif';
+      ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(10,16,26,0.85)'; ctx.strokeText(big, 300, 300);
+      ctx.fillStyle = big === 'MISS' ? '#ff7a6e' : big.startsWith('SWISH') ? '#ffd166' : '#ffffff'; ctx.fillText(big, 300, 300);
+    }
+    if (small) {
+      const y = big ? 332 : 312;
+      ctx.font = '600 19px system-ui, sans-serif';
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(10,16,26,0.85)'; ctx.strokeText(small, 300, y);
+      ctx.fillStyle = '#f3f5f8'; ctx.fillText(small, 300, y);
+    }
+  }
+
+  function frame(now) {
+    if (!running) return;
+    sample(now);
+    if (state === 'aim' && now >= t0 && msg) { msg = ''; msgSub = ''; }
+    const col = team();
+    ctx.clearRect(0, 0, W, H);
+    court(col); backboard(); rimBack();
+    let bx = START.x, by = START.y, br = START.r, spin = 0, sway = 0, inFront = true;
+    if (state === 'flight' && flight) {
+      const T = 900, T2 = 520, e = now - flight.t;
+      const ok = flight.kind === 'swish' || flight.kind === 'make';
+      if (e < T) {
+        const u = e / T;
+        bx = START.x + (flight.end.x - START.x) * u;
+        by = START.y + (flight.end.y - START.y) * u - Math.sin(Math.PI * u) * 230 * (1 - u * 0.15);
+        br = START.r - 9 * u; spin = u * 9; inFront = u < 0.6;
+      } else {
+        const v = Math.min(1, (e - T) / T2);
+        br = START.r - 9; spin = 9 + v * 4;
+        if (ok) {
+          const jig = flight.kind === 'make' ? Math.sin(v * 18) * 8 * (1 - v) : 0;
+          bx = flight.end.x + (RIM.x - flight.end.x) * Math.min(1, v * 2) + jig;
+          by = flight.end.y + v * 80; inFront = false; sway = Math.sin(v * 12) * 6 * (1 - v);
+        } else {
+          const dir = flight.kind === 'left' ? -1 : flight.kind === 'right' ? 1 : flight.dir * 0.6;
+          const up = flight.kind === 'short' ? 0.4 : 1;
+          bx = flight.end.x + dir * v * 140; by = flight.end.y - Math.sin(Math.PI * v) * 60 * up + v * 120;
+        }
+        if (v >= 1) settle();
+      }
+    }
+    shadow(bx, br);
+    if (!inFront) ball(bx, by, br, spin);
+    rimFront(sway);
+    if (inFront) ball(bx, by, br, spin);
+    meters(col); banner();
+    requestAnimationFrame(frame);
+  }
+  function start() { if (running) return; running = true; fit(); requestAnimationFrame(frame); }
+  function stop() { running = false; }
+  function sync(page) { if (page === 'ft') start(); else stop(); }
+
+  btn.addEventListener('click', press);
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); press(); });
+  document.addEventListener('keydown', e => {
+    if (sec.hidden || e.code !== 'Space') return;
+    if (/^(INPUT|SELECT|TEXTAREA|BUTTON|A)$/.test(e.target.tagName)) return;
+    e.preventDefault(); press();
+  });
+  shareBtn.addEventListener('click', async () => {
+    const text = '🎯 I scored ' + score + '/20 (' + made + '/10 made, ' + swishes + ' swish' + (swishes === 1 ? '' : 'es') + ') in the Free Throw Challenge on Courtside ATA. Beat that: https://samusamu3030.github.io/courtside-ata/#ft';
+    try {
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ text }); return; }
+      await navigator.clipboard.writeText(text); shareBtn.textContent = 'Copied!';
+    } catch (e) { if (e && e.name === 'AbortError') return; shareBtn.textContent = 'Copy failed'; }
+    setTimeout(() => { shareBtn.textContent = 'Share my score'; }, 1800);
+  });
+  window.addEventListener('resize', () => { if (running) fit(); });
+  window.addEventListener('sh-page', e => sync(e.detail));
+  board();
+  sync(sec.hidden ? '' : 'ft');
 })();
 </script>
 </body>
