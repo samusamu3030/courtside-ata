@@ -3,13 +3,29 @@
                  {
                      "p":  [
                                "Cade Cunningham",
-                               "Austin Reaves"
+                               "Austin Reaves",
+                               "Damian Lillard",
+                               "LaMelo Ball"
                            ],
-                     "source":  "ESPN injury report (Nov 25)",
-                     "headline":  "Cade (knee) day-to-day; Reaves back at full practice",
+                     "source":  "ESPN injury report (Nov 27)",
+                     "headline":  "Cade (knee) and Lillard (calf) sit out Friday; Reaves cleared; LaMelo still out",
                      "verdict":  "FYI",
-                     "detail":  "Cunningham missed Tuesday with a knee issue and is expected back around Friday. Reaves (heel) practised fully on Wednesday; Friday vs the Spurs is uncertain.",
-                     "take":  "Get both off IR as soon as they\u0027re cleared. Friday\u0027s games lock Sat 28 Nov, 8:00 AM MYT."
+                     "detail":  "Cunningham missed a second game with his knee and is listed to return around Sunday. Lillard has right calf tightness. Reaves is off the injury report. LaMelo Ball (ankle) missed Friday too.",
+                     "take":  "Move healthy players off IR and injured ones onto it. Sunday\u0027s games lock Mon 30 Nov, 4:30 AM MYT."
+                 },
+                 {
+                     "p":  [
+                               "Cade Cunningham",
+                               "Jalen Duren",
+                               "Duncan Robinson",
+                               "Isaiah Joe",
+                               "Daniss Jenkins"
+                           ],
+                     "source":  "Locked On Friday preview (Nov 26)",
+                     "headline":  "Concern about Cade\u0027s knee; Isaiah Joe and Daniss Jenkins are streams",
+                     "verdict":  "Agree",
+                     "detail":  "With Cunningham, Duren and Robinson out, Detroit\u0027s bench gets more work. Daniss Jenkins is the clear category stream if available.",
+                     "take":  "Plan for Cade to miss more time just in case."
                  },
                  {
                      "p":  [
@@ -371,67 +387,77 @@
     "home":  {
                  "nba":  [
                              {
-                                 "headline":  "Avdija scores 33 as Portland beats the Spurs in NBA Cup play",
-                                 "detail":  "Deni Avdija led the Trail Blazers to a 116–111 win, with Damian Lillard adding support.",
-                                 "source":  "ESPN recap, Nov 25",
-                                 "link":  "http://www.espn.com/nba/recap?gameId=401909325"
+                                 "headline":  "Avdija scores 26 as Portland reaches the NBA Cup quarterfinals",
+                                 "detail":  "Toumani Camara added 20 in a 116–94 win over Golden State.",
+                                 "source":  "ESPN recap, Nov 27",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401909336"
                              },
                              {
-                                 "headline":  "LeBron\u0027s first triple-double for the 76ers",
-                                 "detail":  "The soon-to-be 42-year-old had 25 points, 12 assists and 10 rebounds as Philadelphia beat Miami; Tyrese Maxey scored 30.",
-                                 "source":  "ESPN, Nov 25",
-                                 "link":  "https://www.espn.com/nba/story/_/id/50601303/lebron-dusts-cape-save-76ers-triple-double"
+                                 "headline":  "Giannis grabs a career-high 23 rebounds as Miami ends the Knicks\u0027 streak",
+                                 "detail":  "He added 22 points, and Bam Adebayo scored 25 to snap New York\u0027s six-game run.",
+                                 "source":  "ESPN recap, Nov 27",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401909326"
                              },
                              {
-                                 "headline":  "Kevin Durant reaches 33,000 career points",
-                                 "detail":  "He became the fifth player in NBA history to get there, in Houston\u0027s win over Phoenix.",
-                                 "source":  "ESPN recap, Nov 25",
-                                 "link":  "http://www.espn.com/nba/recap?gameId=401909323"
+                                 "headline":  "Spurs rally past the Lakers into the NBA Cup knockout round",
+                                 "detail":  "Stephon Castle scored 26 and Wembanyama had 25 and 16 in a 99–96 win.",
+                                 "source":  "ESPN recap, Nov 27",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401909333"
                              },
                              {
-                                 "headline":  "LaMelo Ball limps off with an ankle injury as Minnesota beats OKC",
-                                 "detail":  "Jaden McDaniels had 32 and 10 as the Timberwolves moved to 3–0 in NBA Cup play; no update yet on Ball.",
-                                 "source":  "ESPN, Nov 25",
-                                 "link":  "https://www.espn.com/nba/story/_/id/50601570/timberwolves-lamelo-ball-limps-hurting-left-ankle"
+                                 "headline":  "Cooper Flagg scores 34 as Dallas finishes 4–0 in Cup group play",
+                                 "detail":  "He led a late charge in a 113–109 win over Phoenix.",
+                                 "source":  "ESPN recap, Nov 27",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401909332"
                              },
                              {
-                                 "headline":  "De\u0027Anthony Melton ties his career high with eight 3s",
-                                 "detail":  "He scored 24 as the Warriors hit 20 threes in a 129–110 win over Sacramento.",
-                                 "source":  "ESPN recap, Nov 25",
-                                 "link":  "http://www.espn.com/nba/recap?gameId=401909324"
+                                 "headline":  "Scottie Barnes drops 34 as Toronto beats Brooklyn",
+                                 "detail":  "The Raptors won 124–100 in the final group-stage game for both teams.",
+                                 "source":  "ESPN recap, Nov 27",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401909329"
                              },
                              {
-                                 "headline":  "Knicks win a sixth straight behind their bench",
-                                 "detail":  "Jose Alvarado scored a season-high 21 and Mikal Bridges a season-best 19 in a 121–102 win over Cleveland.",
-                                 "source":  "ESPN recap, Nov 25",
-                                 "link":  "http://www.espn.com/nba/recap?gameId=401909319"
+                                 "headline":  "Jamal Murray scores 36 to lead Denver past Utah",
+                                 "detail":  "The Nuggets won 120–107 in NBA Cup group play.",
+                                 "source":  "ESPN recap, Nov 27",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401909334"
                              },
                              {
-                                 "headline":  "Randle\u0027s 28 snaps Brooklyn\u0027s five-game skid",
-                                 "detail":  "The Nets beat the Bucks 104–97 in NBA Cup play.",
-                                 "source":  "ESPN recap, Nov 25",
-                                 "link":  "http://www.espn.com/nba/recap?gameId=401909322"
+                                 "headline":  "Zion and Trey Murphy III score 25 each in a one-point win over the Clippers",
+                                 "detail":  "The Pelicans won 105–104 in their NBA Cup group finale.",
+                                 "source":  "ESPN recap, Nov 27",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401909335"
                              },
                              {
-                                 "headline":  "Jaylen Brown leaves with another hamstring problem",
-                                 "detail":  "He exited Philadelphia\u0027s win over Miami with left hamstring tightness and was ruled out.",
-                                 "source":  "ESPN, Nov 25",
-                                 "link":  "https://www.espn.com/nba/story/_/id/50599296/76ers-jaylen-brown-exits-recurrence-hamstring-issue"
+                                 "headline":  "Steph Curry ruled out for three more games",
+                                 "detail":  "His torn oblique keeps him out a little longer.",
+                                 "source":  "ESPN, Nov 27",
+                                 "link":  "https://www.espn.com/nba/story/_/id/50616740/golden-state-warriors-rule-steph-curry-next-3-games"
                              },
                              {
-                                 "headline":  "Austin Reaves returns to full practice",
-                                 "detail":  "His first full practice since the heel bruise; his status for Friday against the Spurs is still uncertain.",
-                                 "source":  "ESPN, Nov 25",
-                                 "link":  "https://www.espn.com/nba/story/_/id/50597465/austin-reaves-rejoins-lakers-full-practice-tbd-face-spurs"
+                                 "headline":  "Embiid, LeBron and Jaylen Brown all out for the 76ers vs Houston",
+                                 "detail":  "Philadelphia will be badly short-handed on Saturday. Brown\u0027s MRI showed no new hamstring injury.",
+                                 "source":  "ESPN, Nov 28",
+                                 "link":  "https://www.espn.com/nba/story/_/id/50619298/source-sixers-joel-embiid-lebron-james-jaylen-brown-all-rockets"
                              },
                              {
-                                 "headline":  "Matas Buzelis scores 24 as the Bulls edge the Hornets",
-                                 "detail":  "Josh Giddey added 12 points, 11 rebounds and 7 assists in a 107–105 win.",
-                                 "source":  "ESPN recap, Nov 25",
-                                 "link":  "http://www.espn.com/nba/recap?gameId=401909318"
+                                 "headline":  "Cedric Coward scores 22 as Memphis wins its NBA Cup group",
+                                 "detail":  "Javon Small added a season-high-tying 19 off the bench in a 114–109 win over Minnesota.",
+                                 "source":  "ESPN recap, Nov 27",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401909331"
                              }
                          ],
                  "fantasy":  [
+                                 {
+                                     "headline":  "Cade\u0027s knee: two missed games and some concern",
+                                     "detail":  "Detroit\u0027s bench (Isaiah Joe, Daniss Jenkins) picks up the slack meanwhile.",
+                                     "source":  "Locked On, Nov 26"
+                                 },
+                                 {
+                                     "headline":  "Lillard (calf) and LaMelo (ankle) sat out Friday",
+                                     "detail":  "Check both before each lock; Dosunmu gains while Ball is out.",
+                                     "source":  "ESPN injury report, Nov 27"
+                                 },
                                  {
                                      "headline":  "LaMelo Ball (ankle) hurt: Ayo Dosunmu gains in Minnesota",
                                      "detail":  "Ball should miss some games. Dosunmu, Terrence Shannon Jr. and Bones Hyland pick up minutes.",
