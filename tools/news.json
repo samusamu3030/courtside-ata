@@ -29,6 +29,33 @@
                  },
                  {
                      "p":  [
+                               "Cade Cunningham",
+                               "Austin Reaves",
+                               "Damian Lillard",
+                               "LaMelo Ball"
+                           ],
+                     "source":  "ESPN injury report (Nov 27)",
+                     "headline":  "Cade (knee) and Lillard (calf) sit out Friday; Reaves cleared; LaMelo still out",
+                     "verdict":  "FYI",
+                     "detail":  "Cunningham missed a second game with his knee and is listed to return around Sunday. Lillard has right calf tightness. Reaves is off the injury report. LaMelo Ball (ankle) missed Friday too.",
+                     "take":  "Move healthy players off IR and injured ones onto it. Sunday\u0027s games lock Mon 30 Nov, 4:30 AM MYT."
+                 },
+                 {
+                     "p":  [
+                               "Cade Cunningham",
+                               "Jalen Duren",
+                               "Duncan Robinson",
+                               "Isaiah Joe",
+                               "Daniss Jenkins"
+                           ],
+                     "source":  "Locked On Friday preview (Nov 26)",
+                     "headline":  "Concern about Cade\u0027s knee; Isaiah Joe and Daniss Jenkins are streams",
+                     "verdict":  "Agree",
+                     "detail":  "With Cunningham, Duren and Robinson out, Detroit\u0027s bench gets more work. Daniss Jenkins is the clear category stream if available.",
+                     "take":  "Plan for Cade to miss more time just in case."
+                 },
+                 {
+                     "p":  [
                                "LaMelo Ball",
                                "Ayo Dosunmu",
                                "Terrence Shannon Jr.",
@@ -328,16 +355,6 @@
                      "verdict":  "FYI",
                      "detail":  "Cleveland will re-evaluate him in 7–10 days. Meleek Thomas and Tyrese Proctor get extra minutes meanwhile.",
                      "take":  "Managers with Mobley should bench him and stream a big for a week."
-                 },
-                 {
-                     "p":  [
-                               "Kawhi Leonard"
-                           ],
-                     "source":  "ESPN injury report (Nov 17)",
-                     "headline":  "Kawhi Leonard (knee) out at least another week",
-                     "verdict":  "FYI",
-                     "detail":  "Leonard has progressed in strength and conditioning but will miss at least one more week.",
-                     "take":  "Hold him on IR if a slot is free; he’s a high-end player when healthy."
                  }
              ],
     "general":  [
