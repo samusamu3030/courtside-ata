@@ -152,7 +152,7 @@ window.GEN = async function (opts = {}) {
   const sgn1 = (v) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1);
   const tradeSearch = (A) => {
     const mine = R[A], base = prod(mine), give = mine.filter(okT), best = [];
-    for (const t of d.teams) { const Bid = t.id; if (Bid === A) continue; const th = R[Bid], tb = prod(th), get = th.filter((x) => okT(x) && !AVOID.has(x.n)); let top = null;
+    for (const t of d.teams) { const Bid = t.id; if (Bid === A) continue; const th = R[Bid], tb = prod(th), get = th.filter((x) => okT(x) && !AVOID.has(x.n)); const tops = [];
       const shapes = []; for (const a of give) for (const b of get) shapes.push([[a], [b]]);
       for (let i = 0; i < give.length; i++) for (let j = i + 1; j < give.length; j++) for (const b of get) shapes.push([[give[i], give[j]], [b]]);
       for (const a of give) for (let i = 0; i < get.length; i++) for (let j = i + 1; j < get.length; j++) shapes.push([[a], [get[i], get[j]]]);
@@ -161,16 +161,24 @@ window.GEN = async function (opts = {}) {
         const ma = after(mine, gv.map((x) => x.n), gt, A); const ours = prod(ma.r) - base; if (ours < 0.03 * Math.abs(base) + 2) continue;
         const ta = after(th, gt.map((x) => x.n), gv, Bid); const theirs = prod(ta.r) - tb; if (theirs < -0.015 * Math.abs(tb)) continue;
         const score = ours / Math.abs(base) + 0.5 * Math.max(0, theirs / Math.abs(tb)) + 0.1 * Math.min(perceived, 0.3);
-        if (!top || score > top.score) top = { Bid, gv, gt, ours, theirs, perceived, score, cutMe: ma.cut, cutThem: ta.cut, addMe: ma.add, addThem: ta.add, mineAfter: ma.r, theirsAfter: ta.r, base, tb };
+        tops.push({ Bid, gv, gt, ours, theirs, perceived, score, cutMe: ma.cut, cutThem: ta.cut, addMe: ma.add, addThem: ta.add, mineAfter: ma.r, theirsAfter: ta.r, base, tb });
       }
-      if (top) best.push(top);
+      // keep the two best ideas per team, and never two that ask for the same player
+      tops.sort((a, b) => b.score - a.score); const seenGet = new Set();
+      for (const tp of tops) { const k = tp.gt.map((x) => x.n).join('+'); if (tp.gt.some((x) => seenGet.has(x.n))) continue; tp.gt.forEach((x) => seenGet.add(x.n)); best.push(tp); if (best.filter((b) => b.Bid === Bid).length >= 2) break; }
     }
     // Confirm with a simulated week vs the whole league (two random opponents' weeks would be noisy; use next week's games vs every other team)
-    const sNext = WEEKS[WEEK + 1] ? SP(WEEK + 1) : null; if (!sNext) return best.sort((a, b) => b.score - a.score).slice(0, 3);
+    // Up to 5 ideas: confirmed ones (2+ points better vs the league) first, then the best of the rest that still don't hurt
+    const sNext0 = WEEKS[WEEK + 1] ? SP(WEEK + 1) : null; const knownNext = sNext0 && sNext0.reduce((s, sp) => s + Object.values(g).reduce((a, t) => a + (t[sp] || 0), 0), 0) > 60;
+    const sNext = knownNext ? sNext0 : SP(WEEK).filter((sp) => sp >= FROM).length >= 3 ? SP(WEEK).filter((sp) => sp >= FROM) : null;
+    if (!sNext) return best.sort((a, b) => b.score - a.score).slice(0, 5);
     const lg = (Rr, swapId, swapR) => { let s = 0, n = 0; for (const t of d.teams) { if (t.id === A) continue; s += sim(Rr, t.id === swapId ? swapR : R[t.id], sNext, 120).win; n++; } return s / n; };
     const baseLg = lg(mine);
-    return best.sort((a, b) => b.score - a.score).slice(0, 6).map((t) => ({ ...t, lgBefore: Math.round(baseLg), lgAfter: Math.round(lg(t.mineAfter, t.Bid, t.theirsAfter)) }))
-      .filter((t) => t.lgAfter >= t.lgBefore + 2).sort((a, b) => (b.lgAfter - b.lgBefore) - (a.lgAfter - a.lgBefore)).slice(0, 3);
+    const scored = best.sort((a, b) => b.score - a.score).slice(0, 12).map((t) => ({ ...t, lgWhen: knownNext ? 'next week' : 'the rest of this week', lgBefore: Math.round(baseLg), lgAfter: Math.round(lg(t.mineAfter, t.Bid, t.theirsAfter)) }));
+    const gainOf = (t) => t.lgAfter - t.lgBefore;
+    const strong = scored.filter((t) => gainOf(t) >= 2).sort((a, b) => gainOf(b) - gainOf(a));
+    const rest = scored.filter((t) => gainOf(t) < 2 && gainOf(t) >= 0).sort((a, b) => b.score - a.score).map((t) => ({ ...t, weak: true }));
+    return [...strong, ...rest].slice(0, 5);
   };
   const descP = (x) => { const s = x.s; const l7 = L7MIN[x.n]; return `${x.n} (${abbr[x.pt]}, ${f1(s[40])} min${l7 != null && Math.abs(l7 - s[40]) >= 3 ? `, ${f1(l7)} lately` : ''}: ${f1(s[0])} pts, ${f1(s[6])} reb, ${f1(s[3])} ast, ${f1(s[2])} stl, ${f1(s[17])} 3pm, ${pct(s[13], s[14])?.toFixed(3).replace(/^0/, '') ?? '—'} FG, ${pct(s[15], s[16])?.toFixed(3).replace(/^0/, '') ?? '—'} FT${x.inj !== 'ACTIVE' ? ', ' + x.inj.replace(/_/g, ' ').toLowerCase() : ''})`; };
   const catDelta = (out, inn, punts) => { const sum = (L, k) => L.reduce((s, x) => s + (x.s[k] || 0), 0); const parts = [];
@@ -233,8 +241,14 @@ window.GEN = async function (opts = {}) {
       moves.push({ kind: 'Lineup', move: `Activate ${x.n} from IR${cut ? ', drop ' + cut.n : ''}`, why: `${x.n} is ${x.inj === 'ACTIVE' ? 'healthy' : x.inj.replace(/_/g, ' ').toLowerCase()} now, so he no longer qualifies for IR and none of his games count while he sits there. ESPN can also block other adds until he's moved.${cut ? ` ${cut.n} is the lowest-value healthy player in this build (${cut.v > 0 ? '+' : ''}${f1(cut.v)}).` : ''}` });
     });
     const irFull = onIR.length >= IR_SLOTS;
-    const deals = tradeSearch(id); const oNext = oppOf(id, WEEK + 1); const sNext = WEEKS[WEEK + 1] ? SP(WEEK + 1) : null;
+    const deals = tradeSearch(id); const oNext = oppOf(id, WEEK + 1); const sNext0 = WEEKS[WEEK + 1] ? SP(WEEK + 1) : null;
+    const sNext = sNext0 && sNext0.reduce((s, sp) => s + Object.values(g).reduce((a, t) => a + (t[sp] || 0), 0), 0) > 60 ? sNext0 : null; // skip until the NBA schedule is set
     const nextBase = sNext ? sim(me, R[oNext], sNext, 800).win : null;
+    // Side-by-side stats for the trade cards: season and last 7 days, per player
+    const pack = (a, gp) => a ? { gp, min: f1(a[40]), pts: f1(a[0]), reb: f1(a[6]), ast: f1(a[3]), stl: f1(a[2]), blk: f1(a[1]), tpm: f1(a[17]), to: f1(a[11]), fgm: f1(a[13]), fga: f1(a[14]), ftm: f1(a[15]), fta: f1(a[16]), value: f1(val(a, punts)) } : null;
+    const statPack = (x, role) => { const p = x.raw; const s = split(p, '00' + SEASON), l7 = split(p, '01' + SEASON);
+      return { player: x.n, pid: p.id, nba: abbr[x.pt], pos: pos(p), role, inj: x.inj === 'ACTIVE' ? '' : (x.inj || '').replace(/_/g, ' ').toLowerCase(), mnote: MINNOTE[p.id] || '', min_exp: f1(EXPMIN[p.id]), season: pack(s && s.gp ? s.a : null, s?.gp || 0), l7: pack(l7 && l7.gp ? l7.a : null, l7?.gp || 0) }; };
+    const byName = (n) => Object.values(R).flat().find((x) => x.n === n) || FAPOOL.find((x) => x.n === n);
     deals.forEach((t) => {
       const other = names[t.Bid], gvN = t.gv.map((x) => x.n), gtN = t.gt.map((x) => x.n);
       const theirAfterForSim = oNext === t.Bid ? t.theirsAfter : R[oNext];
@@ -245,7 +259,7 @@ window.GEN = async function (opts = {}) {
         `You give: ${t.gv.map(descP).join(' and ')}.`,
         `You get: ${t.gt.map(descP).join(' and ')}.`,
         `Per game for you${t.addMe?.length ? ' (including the free-agent pickup)' : ''}: ${catDelta(t.gv, [...t.gt, ...(t.addMe?.length ? [FILL[id]] : [])], punts)}. Only your best 10 play each day, so bench players who rarely start count for little.`,
-        (t.lgBefore != null ? `Simulated next week against every other team: you'd win ${t.lgBefore}% → ${t.lgAfter}% of matchups.` : '') + (nextBase != null ? ` Vs your actual next opponent, ${names[oNext]}: ${nextBase}% → ${nextAfter}%.` : ''),
+        (t.lgBefore != null ? `Simulated ${t.lgWhen || 'next week'} against every other team: you'd win ${t.lgBefore}% → ${t.lgAfter}% of matchups.` : '') + (nextBase != null ? ` Vs your actual next opponent, ${names[oNext]}: ${nextBase}% → ${nextAfter}%.` : ''),
         `Production over the next two weeks (best 10 players each day, in this team's build): ${ourPct >= 0 ? '+' : ''}${ourPct}% for you.`,
         `Why ${other} might say yes: ` + (theirPct >= 0 ? `it helps them too (${theirPct >= 0 ? '+' : ''}${theirPct}% production in their build${PUN[t.Bid].length ? ', which punts ' + PUN[t.Bid].join(' and ') : ''})` : `their production barely changes (${theirPct}%)`) + `, and by draft position and current rank they get the bigger names (about +${Math.round(100 * t.perceived)}% in value). Per game they'd get ${catDelta([...t.gt, ...(t.cutThem.length ? [] : [])], [...t.gv, ...(t.addThem?.length ? [FILL[t.Bid]] : [])], PUN[t.Bid])}.`,
         ...(t.cutMe.length ? [`Roster: you'd drop ${t.cutMe.join(', ')} to make room.`] : []),
@@ -253,7 +267,9 @@ window.GEN = async function (opts = {}) {
         ...(t.cutThem.length ? [`They'd need to drop ${t.cutThem.join(', ')}.`] : []),
         ...(watch.length ? [`Watch: ${watch.join('; ')}.`] : []),
       ];
-      moves.push({ kind: 'Trade', move: `${gvN.join(' + ')} for ${gtN.join(' + ')} (${other})`, why: lines.join(' '), detail: lines, team_with: other, gain_pct: ourPct, their_pct: theirPct, next_before: nextBase, next_after: nextAfter });
+      const cmp = { give: [...t.gv.map((x) => statPack(x, 'trade')), ...t.cutMe.map((n) => byName(n)).filter(Boolean).map((x) => statPack(x, 'drop'))],
+        get: [...t.gt.map((x) => statPack(x, 'trade')), ...(t.addMe || []).map((n) => byName(n)).filter(Boolean).map((x) => statPack(x, 'add'))] };
+      moves.push({ kind: 'Trade', move: `${gvN.join(' + ')} for ${gtN.join(' + ')} (${other})`, why: lines.join(' '), detail: lines, team_with: other, gain_pct: ourPct, their_pct: theirPct, next_before: nextBase, next_after: nextAfter, lg_before: t.lgBefore ?? null, lg_after: t.lgAfter ?? null, lg_when: t.lgWhen || null, weak: !!t.weak, cmp });
     });
     if (!deals.length && punts.length) { const pp = me.filter((x) => x.slot !== 13).map((x) => ({ x, w: punts.reduce((s, c) => s + W[c](x.s), 0) })).sort((a, b) => b.w - a.w)[0];
       if (pp && pp.w >= 1) moves.push({ kind: 'Trade', move: `Sell ${pp.x.n}'s ${punts.join(' and ')}`, why: `About ${pp.w.toFixed(1)} of his value per game comes from ${punts.join(' and ')}, which this build punts. A team that needs ${punts.join('/')} should value him more; ask for help in ${CAT.filter((c) => !punts.includes(c) && rk[CAT.indexOf(c)] >= 7).join(', ') || 'the weakest contested category'}.` }); }
