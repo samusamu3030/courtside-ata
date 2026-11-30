@@ -105,7 +105,7 @@ window.GEN = async function (opts = {}) {
     return [t[0], t[6], t[3], t[2], t[1], t[17], t[11], t[13] / t[14], t[15] / t[16]].map((v) => v < 2 ? +v.toFixed(3) : Math.round(v)); };
   const plan = (w, punt) => punt ? 'Punt' : w >= 65 ? 'Likely' : w <= 35 ? 'Unlikely' : 'Toss-up';
   const PUN = {}, R = {};
-  for (const t of d.teams) { PUN[t.id] = puntsOf(names[t.id]); R[t.id] = t.roster.entries.map((e) => { const p = e.playerPoolEntry.player; const s = line(p); return { n: p.fullName, pt: p.proTeamId, inj: p.injuryStatus, slot: e.lineupSlotId, s, v: val(s, PUN[t.id]), p: e.lineupSlotId === 13 && p.injuryStatus === 'OUT' ? 0 : (play[p.injuryStatus] ?? 0.5), raw: p }; }); }
+  for (const t of d.teams) { PUN[t.id] = puntsOf(names[t.id]); R[t.id] = t.roster.entries.map((e) => { const p = e.playerPoolEntry.player; const s = line(p); return { n: p.fullName, pt: p.proTeamId, inj: p.injuryStatus, slot: e.lineupSlotId, s, v: val(s, PUN[t.id]), p: e.lineupSlotId === 13 ? 0 : (play[p.injuryStatus] ?? 0.5), raw: p }; }); } // players in an IR slot score nothing until activated
   const oppOf = (id, w) => { const m = d.schedule.find((m) => m.matchupPeriodId == w && (m.home.teamId == id || m.away?.teamId == id)); return m.home.teamId == id ? m.away.teamId : m.home.teamId; };
 
   // ---- trade search: production = best 10 per day over the next two weeks in each team's own build;
@@ -170,8 +170,8 @@ window.GEN = async function (opts = {}) {
     const matchup = CAT.map((c, i) => ({ category: c, order: i + 1, plan: plan(w4.cats[i], punts.includes(c)), you_now: nowMe[i], opp_now: nowOpp[i], you_proj: pm[i], opp_proj: po[i], win_pct: w4.cats[i] }));
     // Predicted stats for the rest of the week, per player: expected starts (best 10 each day, weighted by availability) × per-game line
     const predRows = (Rr) => { const tot = {}; for (const x of Rr) tot[x.n] = { g: 0, s: {} };
-      for (const sp of rest) { const on = Rr.filter((x) => g[x.pt]?.[sp] && x.p > 0).sort((a, b) => b.v - a.v).slice(0, 10); for (const x of on) { const t = tot[x.n]; t.g += x.p; for (const k of [0, 6, 3, 2, 1, 17, 11, 13, 14, 15, 16]) t.s[k] = (t.s[k] || 0) + x.s[k] * x.p; } }
-      return Rr.filter((x) => tot[x.n].g > 0).map((x) => { const t = tot[x.n]; return { player: x.n, pid: x.raw.id, nba: abbr[x.pt], games: +t.g.toFixed(1), pts: Math.round(t.s[0]), reb: Math.round(t.s[6]), ast: Math.round(t.s[3]), stl: +t.s[2].toFixed(1), blk: +t.s[1].toFixed(1), tpm: Math.round(t.s[17]), to: Math.round(t.s[11]), fg: t.s[14] ? +(t.s[13] / t.s[14]).toFixed(3) : null, ft: t.s[16] ? +(t.s[15] / t.s[16]).toFixed(3) : null }; })
+      for (const sp of rest) { const on = Rr.filter((x) => g[x.pt]?.[sp] && x.p > 0).sort((a, b) => b.v - a.v).slice(0, 10); for (const x of on) { const t = tot[x.n]; t.g += x.p; for (const k of [0, 6, 3, 2, 1, 17, 11, 13, 14, 15, 16, 40]) t.s[k] = (t.s[k] || 0) + (x.s[k] || 0) * x.p; } }
+      return Rr.filter((x) => tot[x.n].g > 0).map((x) => { const t = tot[x.n]; return { player: x.n, pid: x.raw.id, nba: abbr[x.pt], games: +t.g.toFixed(1), min: Math.round(t.s[40] || 0), mpg: f1(x.s[40]), pts: Math.round(t.s[0]), reb: Math.round(t.s[6]), ast: Math.round(t.s[3]), stl: +t.s[2].toFixed(1), blk: +t.s[1].toFixed(1), tpm: Math.round(t.s[17]), to: Math.round(t.s[11]), fg: t.s[14] ? +(t.s[13] / t.s[14]).toFixed(3) : null, ft: t.s[16] ? +(t.s[15] / t.s[16]).toFixed(3) : null }; })
         .sort((a, b) => b.pts - a.pts).map((r, i) => ({ ...r, order: i + 1 })); };
     const predicted = { you: predRows(me), opp: predRows(om), days_left: rest.length };
     const scoreTxt = (bMe.w + bMe.l + bMe.t) && (bMe[0] || bMe[6] || bMe[3]) ?` Score so far: ${bMe.w}–${bMe.l}–${bMe.t}.` : '';
@@ -203,6 +203,11 @@ window.GEN = async function (opts = {}) {
       const back = backFromIR.shift();
       if (back) moves.push({ kind: 'Lineup', move: `Swap IR: activate ${back.n}, move ${x.n} to IR`, why: `${back.n} is no longer listed out, so he can come off IR and ${x.n} (out) can take his IR slot.` });
       else moves.push({ kind: 'Lineup', move: `Bench ${x.n} while he's out`, why: `${x.n} is listed out, but both IR slots are taken (${onIR.map((y) => y.n).join(', ')}). Keep him on the bench on game days until he's back.` });
+    });
+    // A player sitting in IR who is no longer listed out must come back (ESPN can block other moves until he does)
+    backFromIR.filter((x) => !moves.some((m) => m.move.includes('activate ' + x.n))).forEach((x) => {
+      const cut = me.filter((y) => y.slot !== 13 && y.inj !== 'OUT').sort((a, b) => a.v - b.v)[0];
+      moves.push({ kind: 'Lineup', move: `Activate ${x.n} from IR${cut ? ', drop ' + cut.n : ''}`, why: `${x.n} is ${x.inj === 'ACTIVE' ? 'healthy' : x.inj.replace(/_/g, ' ').toLowerCase()} now, so he no longer qualifies for IR and none of his games count while he sits there. ESPN can also block other adds until he's moved.${cut ? ` ${cut.n} is the lowest-value healthy player in this build (${cut.v > 0 ? '+' : ''}${f1(cut.v)}).` : ''}` });
     });
     const irFull = onIR.length >= IR_SLOTS;
     const deals = tradeSearch(id); const oNext = oppOf(id, WEEK + 1); const sNext = WEEKS[WEEK + 1] ? SP(WEEK + 1) : null;
@@ -296,9 +301,80 @@ window.GEN = async function (opts = {}) {
       nxC((w) => w <= 35).length ? `Should lose ${list(nxC((w) => w <= 35))}.` : '',
       nw.your_games != null ? `${nw.your_games} player-games vs their ${nw.opp_games}.` : '',
       o5Out.length ? `${names[o5]} is missing ${list(o5Out)}.` : ''].filter(Boolean).join(' ');
+    // ---- Scouting report: strengths, weaknesses, who carries, who doesn't, and how to improve
+    const ordN = (n) => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
+    const ri = (c) => rk[CAT.indexOf(c)];
+    const rkTxt = (c) => `${c} (${ordN(ri(c))})`;
+    const catTxt = (c, a) => ({ PTS: f1(a[0]) + ' pts', REB: f1(a[6]) + ' reb', AST: f1(a[3]) + ' ast', STL: f1(a[2]) + ' stl', BLK: f1(a[1]) + ' blk', '3PM': f1(a[17]) + ' 3PM', TO: f1(a[11]) + ' TO', 'FG%': (a[14] ? (a[13] / a[14]).toFixed(3).replace(/^0/, '') : '—') + ' FG% on ' + f1(a[14]) + ' shots', 'FT%': (a[16] ? (a[15] / a[16]).toFixed(3).replace(/^0/, '') : '—') + ' FT% on ' + f1(a[16]) + ' attempts' }[c]);
+    const contested = CAT.filter((c) => !punts.includes(c));
+    const sStrong = contested.filter((c) => ri(c) <= 4).sort((a, b) => ri(a) - ri(b));
+    const sWeak = contested.filter((c) => ri(c) >= 8).sort((a, b) => ri(b) - ri(a));
+    const sMid = contested.filter((c) => ri(c) >= 5 && ri(c) <= 7);
+    const healthyNow = me.filter((x) => x.slot !== 13 && x.inj !== 'OUT' && (x.s[40] || 0) >= 12);
+    const contrib = (x) => contested.map((c) => [c, W[c](x.s)]).sort((a, b) => b[1] - a[1]);
+    const totPos = me.filter((x) => x.slot !== 13).reduce((s, x) => s + Math.max(0, x.v), 0) || 1;
+    const carryRow = (x) => { const top3 = contrib(x).filter((p) => p[1] > 0.3).slice(0, 3).map((p) => p[0]); const sh = Math.round(100 * Math.max(0, x.v) / totPos);
+      return { player: x.n, pid: x.raw.id, nba: abbr[x.pt], value: f1(x.v), share: sh, line: top3.map((c) => catTxt(c, x.s)).join(' · '), why: `${f1(x.s[40])} minutes a night. Gives this team the most in ${list(top3) || 'volume'}, about ${sh}% of the roster's positive value in this build${x.slot === 13 ? ' (on IR right now, so the team is playing without him)' : x.inj !== 'ACTIVE' ? ' (currently ' + x.inj.replace(/_/g, ' ').toLowerCase() + ')' : ''}.` }; };
+    const carry = me.slice().sort((a, b) => b.v - a.v).slice(0, 2).map(carryRow);
+    const dragX = healthyNow.filter((x) => (split(x.raw, '00' + SEASON)?.gp || 0) >= 3).sort((a, b) => a.v - b.v)[0];
+    const restSp = rest, nextSp = WEEKS[WEEK + 1] ? SP(WEEK + 1) : [];
+    const gl = (pt, sps) => sps.filter((sp) => g[pt]?.[sp]).length;
+    const faPool = fa.filter((e) => e.status === 'FREEAGENT' && ['ACTIVE', 'DAY_TO_DAY'].includes(e.player.injuryStatus) && !AVOID.has(e.player.fullName)).map((e) => { const p = e.player; const s = split(p, '00' + SEASON), l7 = split(p, '01' + SEASON); if (!s || s.gp < 3) return null; const m = l7 && l7.gp ? l7.a[40] : s.a[40]; if (!(m >= 21)) return null; const ln = line(p);
+      return { n: p.fullName, pt: p.proTeamId, inj: p.injuryStatus, slot: 0, s: ln, v: val(ln, punts), p: play[p.injuryStatus] ?? 0.5, raw: p, m, gl: gl(p.proTeamId, restSp), gn: gl(p.proTeamId, nextSp) }; }).filter(Boolean);
+    const faTxt = (f, extra) => `${f.n} (${abbr[f.pt]}, ${Math.round(f.m)} min${extra ? ', ' + extra : ''}, ${f.gl} game${f.gl === 1 ? '' : 's'} left)`;
+    const drag = dragX ? (() => { const bad = contrib(dragX).filter((p) => p[1] < -0.2).reverse().slice(0, 2).map((p) => p[0]); const rep = faPool.filter((f) => f.v > dragX.v + 0.5).sort((a, b) => b.v - a.v)[0];
+      return { player: dragX.n, pid: dragX.raw.id, nba: abbr[dragX.pt], value: f1(dragX.v), line: (bad.length ? bad : contrib(dragX).slice(-2).map((p) => p[0])).map((c) => catTxt(c, dragX.s)).join(' · '), why: `${f1(dragX.s[40])} minutes a night but the lowest value of the healthy regulars in this build (${dragX.v > 0 ? '+' : ''}${f1(dragX.v)})${bad.length ? `; he hurts ${list(bad)}` : ''}.${rep ? ` ${rep.n} (${abbr[rep.pt]}) is a free agent rated ${rep.v > 0 ? '+' : ''}${f1(rep.v)}.` : ' No free agent is clearly better, so he can stay as a bench body.'}` }; })() : null;
+    const tips = [];
+    // 1) Schedule streams: NBA teams with the most games left this week (and next week)
+    const teamGames = (sps) => Object.keys(abbr).map((pt) => ({ pt: +pt, n: gl(+pt, sps) })).filter((t) => t.pt > 0);
+    if (restSp.length) { const tg = teamGames(restSp); const mx = Math.max(...tg.map((t) => t.n)), mn = Math.min(...tg.map((t) => t.n));
+      const busy = tg.filter((t) => t.n === mx).map((t) => abbr[t.pt]); const quiet = tg.filter((t) => t.n === mn).map((t) => abbr[t.pt]);
+      const picks = faPool.filter((f) => f.gl === mx).sort((a, b) => b.v - a.v).slice(0, 3);
+      const mineQuiet = me.filter((x) => x.slot !== 13 && x.inj !== 'OUT' && gl(x.pt, restSp) <= Math.max(1, mn) && x.v < 2).map((x) => x.n);
+      if (mx > mn) tips.push({ label: 'Stream by schedule', hot: true, text: `Most games left this week: ${list(busy.slice(0, 8))} (${mx} each)${quiet.length <= 8 ? `; fewest: ${list(quiet)} (${mn})` : ''}. More games means more counted minutes, so stream from the busy teams.${picks.length ? ' Free agents on those teams who fit this build: ' + picks.map((f) => faTxt(f, (f.v > 0 ? '+' : '') + f1(f.v))).join('; ') + '.' : ''}${mineQuiet.length ? ` Your players with few games left: ${list(mineQuiet)}. Swap one of them first.` : ''}` }); }
+    if (nextSp.length) { const tg = teamGames(nextSp); const known = tg.reduce((s, t) => s + t.n, 0) > 60; if (known) { const mx = Math.max(...tg.map((t) => t.n)); const busy = tg.filter((t) => t.n === mx).map((t) => abbr[t.pt]);
+      const picks = faPool.filter((f) => f.gn === mx).sort((a, b) => b.v - a.v).slice(0, 2);
+      tips.push({ label: `Plan for week ${WEEK + 1}`, hot: true, text: `Teams with ${mx} games next week: ${list(busy.slice(0, 10))}. Line up a pickup from them for Monday${picks.length ? ', e.g. ' + picks.map((f) => `${f.n} (${abbr[f.pt]}, ${Math.round(f.m)} min)`).join(' or ') : ''}.` }); } }
+    // 2) Category streams: help the weak or swing categories that aren't punted
+    const KEY = { PTS: 0, REB: 6, AST: 3, STL: 2, BLK: 1, '3PM': 17 };
+    const toss2 = matchup.filter((m) => m.plan === 'Toss-up').map((m) => m.category);
+    const target = [...new Set([...toss2, ...sWeak, ...sMid])].filter((c) => c !== 'TO').slice(0, 3);
+    const catPick = (c) => faPool.filter((f) => f.gl > 0 || !restSp.length).map((f) => ({ f, k: KEY[c] != null ? f.s[KEY[c]] : W[c](f.s) })).sort((a, b) => b.k - a.k).slice(0, 2).map((x) => x.f);
+    target.forEach((c) => { const ps = catPick(c); if (!ps.length) return;
+      const why = toss2.includes(c) ? `a coin flip this week (${matchup.find((m) => m.category === c).win_pct}%)` : `ranked ${ordN(ri(c))} of 12 so far`;
+      tips.push({ label: `Stream for ${c}`, hot: true, text: `${c} is ${why}. Best free agents for it: ${ps.map((f) => faTxt(f, catTxt(c, f.s))).join('; ')}.` }); });
+    // 3) Roster, punts and trades
+    if (drag && dragX) { const rep = faPool.filter((f) => f.v > dragX.v + 0.5).sort((a, b) => (b.v + 3) * Math.max(1, b.gl) - (a.v + 3) * Math.max(1, a.gl))[0];
+      if (rep) tips.push({ label: 'Upgrade the bench', text: `Swap ${dragX.n} (${dragX.v > 0 ? '+' : ''}${f1(dragX.v)}) for ${faTxt(rep, (rep.v > 0 ? '+' : '') + f1(rep.v))}.` }); }
+    tips.push({ label: 'Punts', text: punts.length ? `Punting ${list(punts.map(rkTxt))}. Don't spend adds on them.${punts.some((c) => ri(c) <= 8) ? ` ${punts.filter((c) => ri(c) <= 8).join(' and ')} is still mid-pack, so it can be won in a light week without trying.` : ''}` : `No punt: nothing ranks 10th or worse. ${sWeak.length ? `If one category keeps losing, ${sWeak[0]} is the natural punt.` : 'Keep contesting all nine.'}` });
+    const firstDeal = moves.find((m) => m.kind === 'Trade' && m.gain_pct != null);
+    if (firstDeal) tips.push({ label: 'Trade idea', text: `${firstDeal.move}: about +${firstDeal.gain_pct}% production over the next two weeks. Details on the Trades tab.` });
+    const pos = [...standings].sort((a, b) => (b.W + b.T / 2) - (a.W + a.T / 2) || b.cat_pct - a.cat_pct).findIndex((s) => s.team === tn) + 1;
+    const scout = {
+      summary: [`${tn} is ${rec(id)} (${ordN(pos)} of 12).`,
+        sStrong.length ? `Built on ${list(sStrong.map(rkTxt))}.` : 'No category in the top 4 yet.',
+        sWeak.length ? `Weak spots: ${list(sWeak.map(rkTxt))}.` : '',
+        sMid.length ? `Middle of the pack: ${list(sMid.map(rkTxt))}.` : '',
+        punts.length ? `Punting ${list(punts)}.` : 'Playing all nine categories.',
+        carry[0] ? `${carry[0].player} carries the load.` : ''].filter(Boolean).join(' '),
+      strengths: sStrong.map((c) => ({ cat: c, rank: ri(c) })), weaknesses: sWeak.map((c) => ({ cat: c, rank: ri(c) })), middle: sMid.map((c) => ({ cat: c, rank: ri(c) })), punts: punts.map((c) => ({ cat: c, rank: ri(c) })),
+      carry, drag, tips: tips.map((t, i) => ({ order: i + 1, ...t })) };
+    // ---- Predicted stats "with suggested adds": greedy, up to 2 pickups that each raise this week's win chance by 2+ points
+    const ACTIVE_MAX = 14; let cur = me.filter((x) => x.slot !== 13); const addLog = []; const winBefore = restSp.length ? sim(cur, om, restSp, 1200, bMe, bOpp).win : null; let winNow = winBefore;
+    const left4 = (x) => (x.v + 3) * x.p * gl(x.pt, restSp);
+    if (restSp.length) for (let k = 0; k < Math.min(2, left); k++) {
+      const cands = faPool.filter((f) => f.gl > 0 && !cur.some((x) => x.n === f.n)).sort((a, b) => (b.v + 3) * b.gl - (a.v + 3) * a.gl).slice(0, 5);
+      const dropC = cur.length >= ACTIVE_MAX ? cur.filter((x) => !addLog.some((a) => a.add === x.n) && x.v < 2).sort((a, b) => left4(a) - left4(b))[0] : null;
+      if (cur.length >= ACTIVE_MAX && !dropC) break;
+      let best = null; for (const f of cands) { const r2 = [...cur.filter((x) => x !== dropC), f]; const w = sim(r2, om, restSp, 1200, bMe, bOpp).win; if (!best || w > best.w) best = { f, w, r2 }; }
+      if (!best || best.w < winNow + 2) break;
+      addLog.push({ add: best.f.n, nba: abbr[best.f.pt], drop: dropC ? dropC.n : null, games: best.f.gl, win: best.w }); cur = best.r2; winNow = best.w; }
+    predicted.with_adds = { moves: addLog, win_before: winBefore, win_after: winNow, adds_left: left, you: predRows(cur) };
+    const sumMin = (rows) => rows.reduce((s, r) => s + (r.min || 0), 0);
+    predicted.min_you = sumMin(predicted.you); predicted.min_opp = sumMin(predicted.opp); predicted.min_adds = sumMin(predicted.with_adds.you);
     const logo = d.teams.find((t) => t.id === id).logo || '';
     return { team: tn, slug: slug(tn), logo, why_now, why_next, record: rec(id), punts, nextweek_title: `Forecast: week ${WEEK + 1} vs ${names[o5]} (${DATES[WEEK + 1] || ''}): about ${nw.win_pct ?? '—'}%`, nextweek_note: `Early forecast with the current roster. Likely wins: ${nextweek.filter((x) => x.plan === 'Likely').map((x) => x.category).join(', ') || 'none'}; likely losses: ${nextweek.filter((x) => x.plan === 'Unlikely').map((x) => x.category).join(', ') || 'none'}. Rosters will change; this refreshes each update.`,
-      today, moves, injuries, matchnotes, matchup, predicted, daygrid, lineup, opponent, strategy, outlook, nextweek, roster, waivers: wv, profiles, news };
+      today, moves, injuries, matchnotes, matchup, predicted, scout, daygrid, lineup, opponent, strategy, outlook, nextweek, roster, waivers: wv, profiles, news };
   };
 
   const files = { 'league/ranks': ranks, 'league/teamstats': teamstats, 'league/standings': standings, 'league/txns': txns, 'league/perminute': perminute };
