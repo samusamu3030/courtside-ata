@@ -2,16 +2,16 @@
     "news":  [
                  {
                      "p":  [
-                               "Damian Lillard",
                                "Cade Cunningham",
+                               "Damian Lillard",
                                "Deni Avdija",
                                "Myles Turner"
                            ],
-                     "source":  "ESPN injury report (Nov 30)",
-                     "headline":  "Lillard upgraded to day-to-day; Cade still out; Avdija day-to-day; Turner out",
+                     "source":  "NBA injury report + Basketball Monster (Dec 1)",
+                     "headline":  "Cade doubtful; Lillard and Avdija (quad) questionable; Turner out",
                      "verdict":  "FYI",
-                     "detail":  "Lillard (calf) and Avdija (leg) are expected back around Tue 1 Dec. Cunningham (knee) is still listed out. Myles Turner (knee) is out until at least Wed 2 Dec.",
-                     "take":  "A day-to-day player can\u0027t stay in an IR slot on ESPN, and ESPN may block other adds until he\u0027s moved. Activate Lillard before Portland\u0027s next game."
+                     "detail":  "Basketball Monster lists Cunningham as doubtful after he missed Sunday. Avdija left Sunday\u0027s game with a right quad contusion and is questionable with Lillard (calf) for Portland\u0027s Tuesday game. The official report has Myles Turner out (right knee sprain); Detroit and Portland had not filed yet.",
+                     "take":  "Leave Cade on IR unless Detroit clears him before Tue 1 Dec, 8:00 AM MYT. Lillard still has to come off IR before Wed 2 Dec, 8:00 AM MYT."
                  },
                  {
                      "p":  [
@@ -469,6 +469,11 @@
                          ],
                  "fantasy":  [
                                  {
+                                     "headline":  "Cade doubtful; Lillard and Avdija questionable for Tuesday",
+                                     "detail":  "Official injury report and Basketball Monster, Dec 1.",
+                                     "source":  "NBA injury report, Dec 1"
+                                 },
+                                 {
                                      "headline":  "Nurkic and Caruso are must-adds; Kel\u0027el Ware is a must-roster while Turner is out",
                                      "detail":  "Josh says Nurkic\u0027s assist numbers won\u0027t last.",
                                      "source":  "Locked On, Nov 30"
@@ -482,11 +487,6 @@
                                      "headline":  "Poole and VanVleet\u0027s shooting won\u0027t last",
                                      "detail":  "Don\u0027t trade for them on hot streaks.",
                                      "source":  "Locked On, Nov 30"
-                                 },
-                                 {
-                                     "headline":  "Lillard and Avdija day-to-day; Cade still out; Turner out",
-                                     "detail":  "Check before each lock.",
-                                     "source":  "ESPN injury report, Nov 30"
                                  },
                                  {
                                      "headline":  "Week 7 is a low-volume NBA Cup week",
