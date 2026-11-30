@@ -8,7 +8,7 @@ window.GEN = async function (opts = {}) {
   const F = (u, h) => fetch(u, { credentials: 'include', headers: h || {} }).then((r) => { if (r.status !== 200) throw new Error('HTTP ' + r.status + ' ' + u); return r.json(); });
   const WEEK = opts.week || 4;                       // current matchup week shown on the site
   const WEEKS = opts.weeks || { 4: [21, 27], 5: [28, 34], 6: [35, 41], 7: [42, 48], 8: [49, 55] };
-  const DATES = opts.dates || { 4: 'Nov 9–15', 5: 'Nov 16–22', 6: 'Nov 23–29', 7: 'Nov 30–Dec 6', 8: 'Dec 7–13' };
+  const DATES = opts.dates || { 4: 'Nov 9â€“15', 5: 'Nov 16â€“22', 6: 'Nov 23â€“29', 7: 'Nov 30â€“Dec 6', 8: 'Dec 7â€“13' };
   const DAYS = opts.days || ['Mon Nov 9', 'Tue Nov 10', 'Wed Nov 11', 'Thu Nov 12', 'Fri Nov 13', 'Sat Nov 14', 'Sun Nov 15'];
   const DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   const LOCK = ['Tue ~8 AM', 'Wed ~8 AM', 'Thu ~8 AM', 'Fri ~8 AM', 'Sat ~8 AM', 'Sun, first tip', 'Mon, first tip'];
@@ -22,7 +22,7 @@ window.GEN = async function (opts = {}) {
   // Real lock times: each day's first tip-off, shown in Malaysia time
   const FIRST = {}; for (const t of sch.settings.proTeams) for (const [sp, arr] of Object.entries(t.proGamesByScoringPeriod || {})) for (const gm of arr) if (gm.date && (!FIRST[sp] || gm.date < FIRST[sp])) FIRST[sp] = gm.date;
   const myt = (ms, o) => new Date(ms).toLocaleString('en-GB', { timeZone: 'Asia/Kuala_Lumpur', hour: 'numeric', minute: '2-digit', hour12: true, ...o }).replace(' am', ' AM').replace(' pm', ' PM');
-  const lockTxt = (sp) => FIRST[sp] ? myt(FIRST[sp], { weekday: 'short' }) : '—';
+  const lockTxt = (sp) => FIRST[sp] ? myt(FIRST[sp], { weekday: 'short' }) : 'â€”';
   const nextLockSp = () => Object.keys(FIRST).map(Number).filter((sp) => FIRST[sp] > Date.now()).sort((a, b) => a - b)[0];
   const CUR = (await F(B + '?view=mStatus')).scoringPeriodId;           // today's scoring period (US date)
   const FROM = Math.max(opts.fromSp || CUR, WEEKS[WEEK][0]);              // first day still to be played
@@ -95,13 +95,13 @@ window.GEN = async function (opts = {}) {
       (byTeam[p.proTeamId] = byTeam[p.proTeamId] || []).push({ p, bm, rm, em, l7gp: l7?.gp || 0, pos: (p.eligibleSlots || []).filter((k) => k <= 4), add: 0, from: [] }); }
     for (const list of Object.values(byTeam)) { const maxGp = Math.max(1, ...list.map((x) => x.l7gp));
       const outs = list.filter((x) => !['ACTIVE', 'DAY_TO_DAY'].includes(x.p.injuryStatus) || x.p.injuryStatus === 'DAY_TO_DAY');
-      for (const o of outs) { const share = o.p.injuryStatus === 'DAY_TO_DAY' ? 0.25 : 1; const recent = o.l7gp / maxGp; const freed = (o.rm ?? o.bm) * recent * share; if (freed < 4) continue;
+      for (const o of outs) { const dtd = o.p.injuryStatus === 'DAY_TO_DAY'; const share = dtd ? 0.12 : 1; const tag = o.p.fullName + (dtd ? ' day-to-day' : ' out'); const recent = o.l7gp / maxGp; const freed = (o.rm ?? o.bm) * recent * share; if (freed < 4) continue;
         const mates = list.filter((x) => x !== o && x.p.injuryStatus === 'ACTIVE' && x.em >= 8 && x.pos.some((k) => o.pos.includes(k)));
         const tot = mates.reduce((s, x) => s + x.em, 0); if (!tot) continue;
-        for (const x of mates) { const give = Math.min(8, freed * x.em / tot, Math.max(0, 38 - x.em - x.add)); if (give >= 0.5) { x.add += give; x.from.push(o.p.fullName); } } }
+        for (const x of mates) { const give = Math.min(8, freed * x.em / tot, Math.max(0, 38 - x.em - x.add)); if (give >= 0.5) { x.add += give; x.from.push(tag); } } }
       for (const x of list) { const out = !['ACTIVE', 'DAY_TO_DAY'].includes(x.p.injuryStatus); const em = out ? x.em : x.em + x.add; EXPMIN[x.p.id] = em;
         const base = line0(x.p)[40] || 0; if (base >= 5 && !out) MINF[x.p.id] = Math.max(0.5, Math.min(1.6, em / base));
-        if (x.add >= 2) MINNOTE[x.p.id] = `${Math.round(em)} min expected (+${Math.round(x.add)} with ${x.from.slice(0, 2).join(' and ')} out)`;
+        if (x.add >= 2) MINNOTE[x.p.id] = `${Math.round(em)} min expected (+${Math.round(x.add)}: ${x.from.slice(0, 2).join(', ')})`;
         else if (x.rm != null && x.rm - x.bm >= 3) MINNOTE[x.p.id] = `role growing: ${Math.round(x.rm)} min lately vs ${Math.round(x.bm)} for the season`;
         else if (x.rm != null && x.bm - x.rm >= 3) MINNOTE[x.p.id] = `role shrinking: ${Math.round(x.rm)} min lately vs ${Math.round(x.bm)} for the season`; } } }
   const line = (p) => { const o = line0(p); const f = MINF[p.id]; if (f && Math.abs(f - 1) > 0.02) for (const k of K) o[k] *= f; return o; };
@@ -149,7 +149,7 @@ window.GEN = async function (opts = {}) {
   const AVOID = new Set(opts.avoid || []);        // injury-prone players never suggested as targets
   const NOTRADE = new Set(opts.noTrade || []);   // e.g. streamers a manager doesn't want in trade ideas
   const okT = (x) => x.slot !== 13 && x.inj !== 'OUT' && (x.s[40] || 0) >= 20 && !NOTRADE.has(x.n);
-  const sgn1 = (v) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1);
+  const sgn1 = (v) => (v >= 0 ? '+' : 'âˆ’') + Math.abs(v).toFixed(1);
   const tradeSearch = (A) => {
     const mine = R[A], base = prod(mine), give = mine.filter(okT), best = [];
     for (const t of d.teams) { const Bid = t.id; if (Bid === A) continue; const th = R[Bid], tb = prod(th), get = th.filter((x) => okT(x) && !AVOID.has(x.n)); let top = null;
@@ -172,7 +172,7 @@ window.GEN = async function (opts = {}) {
     return best.sort((a, b) => b.score - a.score).slice(0, 6).map((t) => ({ ...t, lgBefore: Math.round(baseLg), lgAfter: Math.round(lg(t.mineAfter, t.Bid, t.theirsAfter)) }))
       .filter((t) => t.lgAfter >= t.lgBefore + 2).sort((a, b) => (b.lgAfter - b.lgBefore) - (a.lgAfter - a.lgBefore)).slice(0, 3);
   };
-  const descP = (x) => { const s = x.s; const l7 = L7MIN[x.n]; return `${x.n} (${abbr[x.pt]}, ${f1(s[40])} min${l7 != null && Math.abs(l7 - s[40]) >= 3 ? `, ${f1(l7)} lately` : ''}: ${f1(s[0])} pts, ${f1(s[6])} reb, ${f1(s[3])} ast, ${f1(s[2])} stl, ${f1(s[17])} 3pm, ${pct(s[13], s[14])?.toFixed(3).replace(/^0/, '') ?? '—'} FG, ${pct(s[15], s[16])?.toFixed(3).replace(/^0/, '') ?? '—'} FT${x.inj !== 'ACTIVE' ? ', ' + x.inj.replace(/_/g, ' ').toLowerCase() : ''})`; };
+  const descP = (x) => { const s = x.s; const l7 = L7MIN[x.n]; return `${x.n} (${abbr[x.pt]}, ${f1(s[40])} min${l7 != null && Math.abs(l7 - s[40]) >= 3 ? `, ${f1(l7)} lately` : ''}: ${f1(s[0])} pts, ${f1(s[6])} reb, ${f1(s[3])} ast, ${f1(s[2])} stl, ${f1(s[17])} 3pm, ${pct(s[13], s[14])?.toFixed(3).replace(/^0/, '') ?? 'â€”'} FG, ${pct(s[15], s[16])?.toFixed(3).replace(/^0/, '') ?? 'â€”'} FT${x.inj !== 'ACTIVE' ? ', ' + x.inj.replace(/_/g, ' ').toLowerCase() : ''})`; };
   const catDelta = (out, inn, punts) => { const sum = (L, k) => L.reduce((s, x) => s + (x.s[k] || 0), 0); const parts = [];
     for (const [c, k] of [['PTS', 0], ['REB', 6], ['AST', 3], ['STL', 2], ['3PM', 17], ['BLK', 1], ['TO', 11]]) { if (punts.includes(c)) continue; const dlt = sum(inn, k) - sum(out, k); if (Math.abs(dlt) >= (c === 'STL' || c === 'BLK' ? 0.2 : 0.4)) parts.push(`${c} ${sgn1(dlt)}`); }
     for (const c of ['FG%', 'FT%']) { if (punts.includes(c)) continue; const dlt = inn.reduce((s, x) => s + W[c](x.s), 0) - out.reduce((s, x) => s + W[c](x.s), 0); if (Math.abs(dlt) >= 0.3) parts.push(`${c} ${dlt > 0 ? 'better' : 'worse'}`); }
@@ -190,13 +190,13 @@ window.GEN = async function (opts = {}) {
     const w4 = sim(me, om, rest, 3000, bMe, bOpp); const pm = proj(me, rest, bMe), po = proj(om, rest, bOpp);
     const nowMe = fmt9(bMe), nowOpp = fmt9(bOpp);
     const matchup = CAT.map((c, i) => ({ category: c, order: i + 1, plan: plan(w4.cats[i], punts.includes(c)), you_now: nowMe[i], opp_now: nowOpp[i], you_proj: pm[i], opp_proj: po[i], win_pct: w4.cats[i] }));
-    // Predicted stats for the rest of the week, per player: expected starts (best 10 each day, weighted by availability) × per-game line
+    // Predicted stats for the rest of the week, per player: expected starts (best 10 each day, weighted by availability) Ã— per-game line
     const predRows = (Rr) => { const tot = {}; for (const x of Rr) tot[x.n] = { g: 0, s: {} };
       for (const sp of rest) { const on = Rr.filter((x) => g[x.pt]?.[sp] && x.p > 0).sort((a, b) => b.v - a.v).slice(0, 10); for (const x of on) { const t = tot[x.n]; t.g += x.p; for (const k of [0, 6, 3, 2, 1, 17, 11, 13, 14, 15, 16, 40]) t.s[k] = (t.s[k] || 0) + (x.s[k] || 0) * x.p; } }
       return Rr.filter((x) => tot[x.n].g > 0).map((x) => { const t = tot[x.n]; return { player: x.n, pid: x.raw.id, nba: abbr[x.pt], games: +t.g.toFixed(1), min: Math.round(t.s[40] || 0), mpg: f1(x.s[40]), mnote: MINNOTE[x.raw.id] || '', pts: Math.round(t.s[0]), reb: Math.round(t.s[6]), ast: Math.round(t.s[3]), stl: +t.s[2].toFixed(1), blk: +t.s[1].toFixed(1), tpm: Math.round(t.s[17]), to: Math.round(t.s[11]), fg: t.s[14] ? +(t.s[13] / t.s[14]).toFixed(3) : null, ft: t.s[16] ? +(t.s[15] / t.s[16]).toFixed(3) : null }; })
         .sort((a, b) => b.pts - a.pts).map((r, i) => ({ ...r, order: i + 1 })); };
     const predicted = { you: predRows(me), opp: predRows(om), days_left: rest.length };
-    const scoreTxt = (bMe.w + bMe.l + bMe.t) && (bMe[0] || bMe[6] || bMe[3]) ?` Score so far: ${bMe.w}–${bMe.l}–${bMe.t}.` : '';
+    const scoreTxt = (bMe.w + bMe.l + bMe.t) && (bMe[0] || bMe[6] || bMe[3]) ?` Score so far: ${bMe.w}â€“${bMe.l}â€“${bMe.t}.` : '';
     const cnt = s4.map((sp) => me.filter((x) => g[x.pt]?.[sp] && x.p > 0).length), ocnt = s4.map((sp) => om.filter((x) => g[x.pt]?.[sp] && x.p > 0).length);
     const daygrid = s4.map((sp, i) => ({ order: i + 1, day: DAYS[i], lock_myt: sp < FROM ? "Played" : lockTxt(sp), you_games: cnt[i], you_open: Math.max(0, 10 - cnt[i]), opp_games: ocnt[i], opp_open: Math.max(0, 10 - ocnt[i]), edge: Math.min(10, cnt[i]) - Math.min(10, ocnt[i]) }));
     const lineup = s4.map((sp, i) => { const pl = me.filter((x) => g[x.pt]?.[sp] && x.p > 0).sort((a, b) => b.v - a.v); const st = pl.slice(0, 10), bn = pl.slice(10); return { day: DAYS[i], order: i + 1, lock_myt: sp < FROM ? "Played" : lockTxt(sp), open_slots: Math.max(0, 10 - pl.length), lineup: st.map((x) => short(x.n)).join(', ') || 'Nobody plays', sit: bn.length ? 'Bench ' + bn.map((x) => short(x.n)).join(', ') : (pl.length === 10 ? 'Exactly 10' : '') }; });
@@ -245,7 +245,7 @@ window.GEN = async function (opts = {}) {
         `You give: ${t.gv.map(descP).join(' and ')}.`,
         `You get: ${t.gt.map(descP).join(' and ')}.`,
         `Per game for you${t.addMe?.length ? ' (including the free-agent pickup)' : ''}: ${catDelta(t.gv, [...t.gt, ...(t.addMe?.length ? [FILL[id]] : [])], punts)}. Only your best 10 play each day, so bench players who rarely start count for little.`,
-        (t.lgBefore != null ? `Simulated next week against every other team: you'd win ${t.lgBefore}% → ${t.lgAfter}% of matchups.` : '') + (nextBase != null ? ` Vs your actual next opponent, ${names[oNext]}: ${nextBase}% → ${nextAfter}%.` : ''),
+        (t.lgBefore != null ? `Simulated next week against every other team: you'd win ${t.lgBefore}% â†’ ${t.lgAfter}% of matchups.` : '') + (nextBase != null ? ` Vs your actual next opponent, ${names[oNext]}: ${nextBase}% â†’ ${nextAfter}%.` : ''),
         `Production over the next two weeks (best 10 players each day, in this team's build): ${ourPct >= 0 ? '+' : ''}${ourPct}% for you.`,
         `Why ${other} might say yes: ` + (theirPct >= 0 ? `it helps them too (${theirPct >= 0 ? '+' : ''}${theirPct}% production in their build${PUN[t.Bid].length ? ', which punts ' + PUN[t.Bid].join(' and ') : ''})` : `their production barely changes (${theirPct}%)`) + `, and by draft position and current rank they get the bigger names (about +${Math.round(100 * t.perceived)}% in value). Per game they'd get ${catDelta([...t.gt, ...(t.cutThem.length ? [] : [])], [...t.gv, ...(t.addThem?.length ? [FILL[t.Bid]] : [])], PUN[t.Bid])}.`,
         ...(t.cutMe.length ? [`Roster: you'd drop ${t.cutMe.join(', ')} to make room.`] : []),
@@ -272,7 +272,7 @@ window.GEN = async function (opts = {}) {
       { order: 5, label: light.day.slice(0, 3), text: `Lightest day: ${light.you_games} players, ${light.you_open} open slots. Best day for a streamer.` },
       { order: 6, label: 'Every day', text: 'Check injuries and depth charts before the first tip.' }];
     const closest = matchup.filter((m) => m.plan === 'Toss-up').sort((a, b) => Math.abs(50 - a.win_pct) - Math.abs(50 - b.win_pct));
-    const matchnotes = [{ order: 1, label: 'Matchup', text: `Week ${WEEK} (${DATES[WEEK]}) vs ${on} (${rec(opp)}).${scoreTxt}` }, { order: 2, label: 'Win chance', text: `About ${w4.win}% with the current roster.` }, { order: 3, label: 'Games', text: `${tn}: ${cnt.join(', ')} players Mon–Sun. ${on}: ${ocnt.join(', ')}.` }, { order: 4, label: 'Closest', text: closest.length ? closest.map((m) => `${m.category} (${m.win_pct}%)`).join(', ') + `. Need ${need} of these on top of the likely wins.` : 'No coin-flip categories this week.' }];
+    const matchnotes = [{ order: 1, label: 'Matchup', text: `Week ${WEEK} (${DATES[WEEK]}) vs ${on} (${rec(opp)}).${scoreTxt}` }, { order: 2, label: 'Win chance', text: `About ${w4.win}% with the current roster.` }, { order: 3, label: 'Games', text: `${tn}: ${cnt.join(', ')} players Monâ€“Sun. ${on}: ${ocnt.join(', ')}.` }, { order: 4, label: 'Closest', text: closest.length ? closest.map((m) => `${m.category} (${m.win_pct}%)`).join(', ') + `. Need ${need} of these on top of the likely wins.` : 'No coin-flip categories this week.' }];
     const ork = RANKS[on]; const oStrong = CAT.filter((c, i) => ork[i] <= 3), oWeak = CAT.filter((c, i) => ork[i] >= 10);
     const oOpen = daygrid.filter((x) => x.opp_open >= 5).map((x) => x.day.slice(0, 3)); const big = daygrid.filter((x) => x.edge <= -3).map((x) => x.day.slice(0, 3));
     const oInj = om.filter((x) => x.inj !== 'ACTIVE').map((x) => x.n + ' (' + (x.inj === 'OUT' ? 'out' : 'day-to-day') + ')');
@@ -292,14 +292,14 @@ window.GEN = async function (opts = {}) {
       { order: 6, label: 'Lineup', text: lineup.some((l) => l.sit.startsWith('Bench')) ? 'Some days have more than 10 players; see the lineup plan for who sits.' : 'No day has more than 10 players; start everyone who plays.' }];
     const outlook = [WEEK, WEEK + 1, WEEK + 2, WEEK + 3, WEEK + 4].map((w, i) => { const o = oppOf(id, w); const base = { order: i + 1, week: w, dates: DATES[w] || '', opponent: names[o], record: rec(o) };
       const sps = WEEKS[w] ? SP(w) : null; const known = sps && sps.reduce((s, sp) => s + Object.values(g).reduce((a, t) => a + (t[sp] || 0), 0), 0) > 60;
-      if (!known) { const or = RANKS[names[o]]; return { ...base, your_games: null, opp_games: null, win_pct: null, you_win: CAT.filter((c, j) => !punts.includes(c) && rk[j] + 3 <= or[j]).join(', ') || '—', they_win: CAT.filter((c, j) => or[j] + 3 <= rk[j]).join(', ') || '—', note: 'NBA schedule not final yet; forecast later.' }; }
+      if (!known) { const or = RANKS[names[o]]; return { ...base, your_games: null, opp_games: null, win_pct: null, you_win: CAT.filter((c, j) => !punts.includes(c) && rk[j] + 3 <= or[j]).join(', ') || 'â€”', they_win: CAT.filter((c, j) => or[j] + 3 <= rk[j]).join(', ') || 'â€”', note: 'NBA schedule not final yet; forecast later.' }; }
       const r = w === WEEK ? w4 : sim(me, R[o], sps, 2000); const gm = (Rr) => sps.reduce((s, sp) => s + Math.min(10, Rr.filter((x) => g[x.pt]?.[sp] && x.p > 0).length), 0);
-      return { ...base, your_games: gm(me), opp_games: gm(R[o]), win_pct: r.win, you_win: CAT.filter((c, j) => r.cats[j] >= 65).join(', ') || '—', they_win: CAT.filter((c, j) => r.cats[j] <= 35).join(', ') || '—', note: w === WEEK ? 'This week.' : r.win >= 65 ? 'Favored.' : r.win <= 35 ? 'Underdog.' : 'Toss-up.', _cats: w === WEEK + 1 ? r.cats : undefined }; });
+      return { ...base, your_games: gm(me), opp_games: gm(R[o]), win_pct: r.win, you_win: CAT.filter((c, j) => r.cats[j] >= 65).join(', ') || 'â€”', they_win: CAT.filter((c, j) => r.cats[j] <= 35).join(', ') || 'â€”', note: w === WEEK ? 'This week.' : r.win >= 65 ? 'Favored.' : r.win <= 35 ? 'Underdog.' : 'Toss-up.', _cats: w === WEEK + 1 ? r.cats : undefined }; });
     const o5 = oppOf(id, WEEK + 1); const s5 = SP(WEEK + 1); const c5 = outlook[1]._cats || new Array(9).fill(50); const pm5 = proj(me, s5), po5 = proj(R[o5], s5); delete outlook[1]._cats;
     const nextweek = CAT.map((c, i) => ({ category: c, order: i + 1, plan: plan(c5[i], punts.includes(c)), you_proj: pm5[i], opp_proj: po5[i], win_pct: c5[i] }));
     const nw = outlook[1];
     const profiles = d.teams.filter((t) => t.id !== id).map((t) => { const n2 = names[t.id]; const r2 = RANKS[n2]; const theyNeed = CAT.filter((c, i) => rk[i] <= 4 && r2[i] >= 8); const theySpare = CAT.filter((c, i) => !punts.includes(c) && rk[i] >= 7 && r2[i] <= 4);
-      return { team: n2, record: rec(t.id), strong: CAT.filter((c, i) => r2[i] <= 3).join(', ') || '—', weak: CAT.filter((c, i) => r2[i] >= 10).join(', ') || '—', they_need: theyNeed.join(', ') || '—', they_spare: theySpare.join(', ') || '—', fit: theyNeed.length && theySpare.length ? 'Good' : theyNeed.length || theySpare.length ? 'Some' : 'Low' }; })
+      return { team: n2, record: rec(t.id), strong: CAT.filter((c, i) => r2[i] <= 3).join(', ') || 'â€”', weak: CAT.filter((c, i) => r2[i] >= 10).join(', ') || 'â€”', they_need: theyNeed.join(', ') || 'â€”', they_spare: theySpare.join(', ') || 'â€”', fit: theyNeed.length && theySpare.length ? 'Good' : theyNeed.length || theySpare.length ? 'Some' : 'Low' }; })
       .sort((a, b) => ({ Good: 0, Some: 1, Low: 2 }[a.fit] - { Good: 0, Some: 1, Low: 2 }[b.fit])).map((r, i) => ({ order: i + 1, ...r }));
     // News: this team's players first, then league-wide items, 5 to 10 in all
     const onTeam = new Set(me.map((x) => x.n)); const mineN = NEWS.filter((n) => (n.p || []).some((p) => onTeam.has(p)));
@@ -312,7 +312,7 @@ window.GEN = async function (opts = {}) {
     const unlC = unl.filter((c) => !punts.includes(c));
     const outKey = (Rr) => Rr.filter((x) => x.inj === 'OUT').sort((a, b) => b.v - a.v).slice(0, 2).map((x) => x.n);
     const myOut = outKey(me), oppOut = outKey(om);
-    const why_now = [scoreTxt ? `${bMe.w > bMe.l ? 'Leading' : bMe.w < bMe.l ? 'Trailing' : 'Tied'} ${bMe.w}–${bMe.l}${bMe.t ? '–' + bMe.t : ''}.` : '',
+    const why_now = [scoreTxt ? `${bMe.w > bMe.l ? 'Leading' : bMe.w < bMe.l ? 'Trailing' : 'Tied'} ${bMe.w}â€“${bMe.l}${bMe.t ? 'â€“' + bMe.t : ''}.` : '',
       likely.length ? `Likely wins: ${list(likely)}.` : 'No safe categories yet.',
       unlC.length ? `Likely losses: ${list(unlC)}.` : '',
       toss.length ? `Coin flips: ${list(toss)}.` : '',
@@ -328,7 +328,7 @@ window.GEN = async function (opts = {}) {
     const ordN = (n) => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
     const ri = (c) => rk[CAT.indexOf(c)];
     const rkTxt = (c) => `${c} (${ordN(ri(c))})`;
-    const catTxt = (c, a) => ({ PTS: f1(a[0]) + ' pts', REB: f1(a[6]) + ' reb', AST: f1(a[3]) + ' ast', STL: f1(a[2]) + ' stl', BLK: f1(a[1]) + ' blk', '3PM': f1(a[17]) + ' 3PM', TO: f1(a[11]) + ' TO', 'FG%': (a[14] ? (a[13] / a[14]).toFixed(3).replace(/^0/, '') : '—') + ' FG% on ' + f1(a[14]) + ' shots', 'FT%': (a[16] ? (a[15] / a[16]).toFixed(3).replace(/^0/, '') : '—') + ' FT% on ' + f1(a[16]) + ' attempts' }[c]);
+    const catTxt = (c, a) => ({ PTS: f1(a[0]) + ' pts', REB: f1(a[6]) + ' reb', AST: f1(a[3]) + ' ast', STL: f1(a[2]) + ' stl', BLK: f1(a[1]) + ' blk', '3PM': f1(a[17]) + ' 3PM', TO: f1(a[11]) + ' TO', 'FG%': (a[14] ? (a[13] / a[14]).toFixed(3).replace(/^0/, '') : 'â€”') + ' FG% on ' + f1(a[14]) + ' shots', 'FT%': (a[16] ? (a[15] / a[16]).toFixed(3).replace(/^0/, '') : 'â€”') + ' FT% on ' + f1(a[16]) + ' attempts' }[c]);
     const contested = CAT.filter((c) => !punts.includes(c));
     const sStrong = contested.filter((c) => ri(c) <= 4).sort((a, b) => ri(a) - ri(b));
     const sWeak = contested.filter((c) => ri(c) >= 8).sort((a, b) => ri(b) - ri(a));
@@ -337,7 +337,7 @@ window.GEN = async function (opts = {}) {
     const contrib = (x) => contested.map((c) => [c, W[c](x.s)]).sort((a, b) => b[1] - a[1]);
     const totPos = me.filter((x) => x.slot !== 13).reduce((s, x) => s + Math.max(0, x.v), 0) || 1;
     const carryRow = (x) => { const top3 = contrib(x).filter((p) => p[1] > 0.3).slice(0, 3).map((p) => p[0]); const sh = Math.round(100 * Math.max(0, x.v) / totPos);
-      return { player: x.n, pid: x.raw.id, nba: abbr[x.pt], value: f1(x.v), share: sh, line: top3.map((c) => catTxt(c, x.s)).join(' · '), why: `${f1(x.s[40])} minutes a night. Gives this team the most in ${list(top3) || 'volume'}, about ${sh}% of the roster's positive value in this build${x.slot === 13 ? ' (on IR right now, so the team is playing without him)' : x.inj !== 'ACTIVE' ? ' (currently ' + x.inj.replace(/_/g, ' ').toLowerCase() + ')' : ''}.` }; };
+      return { player: x.n, pid: x.raw.id, nba: abbr[x.pt], value: f1(x.v), share: sh, line: top3.map((c) => catTxt(c, x.s)).join(' Â· '), why: `${f1(x.s[40])} minutes a night. Gives this team the most in ${list(top3) || 'volume'}, about ${sh}% of the roster's positive value in this build${x.slot === 13 ? ' (on IR right now, so the team is playing without him)' : x.inj !== 'ACTIVE' ? ' (currently ' + x.inj.replace(/_/g, ' ').toLowerCase() + ')' : ''}.` }; };
     const carry = me.slice().sort((a, b) => b.v - a.v).slice(0, 2).map(carryRow);
     const dragX = healthyNow.filter((x) => (split(x.raw, '00' + SEASON)?.gp || 0) >= 3).sort((a, b) => a.v - b.v)[0];
     const restSp = rest, nextSp = WEEKS[WEEK + 1] ? SP(WEEK + 1) : [];
@@ -345,9 +345,9 @@ window.GEN = async function (opts = {}) {
     const faPool = fa.filter((e) => e.status === 'FREEAGENT' && ['ACTIVE', 'DAY_TO_DAY'].includes(e.player.injuryStatus) && !AVOID.has(e.player.fullName)).map((e) => { const p = e.player; const s = split(p, '00' + SEASON), l7 = split(p, '01' + SEASON); if (!s || s.gp < 3) return null; const m0 = l7 && l7.gp ? l7.a[40] : s.a[40]; const m = EXPMIN[p.id] ?? m0; if (!(m >= 21)) return null; const ln = line(p);
       return { n: p.fullName, pt: p.proTeamId, inj: p.injuryStatus, slot: 0, s: ln, v: val(ln, punts), p: play[p.injuryStatus] ?? 0.5, raw: p, m, gl: gl(p.proTeamId, restSp), gn: gl(p.proTeamId, nextSp) }; }).filter(Boolean);
     const faTxt = (f, extra) => `${f.n} (${abbr[f.pt]}, ${Math.round(f.m)} min${extra ? ', ' + extra : ''}, ${f.gl} game${f.gl === 1 ? '' : 's'} left)`;
-    const vTxt = (v) => { const r = Math.round(v * 10) / 10; return 'value ' + (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r).toFixed(1); };
+    const vTxt = (v) => { const r = Math.round(v * 10) / 10; return 'value ' + (r > 0 ? '+' : r < 0 ? 'âˆ’' : '') + Math.abs(r).toFixed(1); };
     const drag = dragX ? (() => { const bad = contrib(dragX).filter((p) => p[1] < -0.2).reverse().slice(0, 2).map((p) => p[0]); const rep = faPool.filter((f) => f.v > dragX.v + 0.5).sort((a, b) => b.v - a.v)[0];
-      return { player: dragX.n, pid: dragX.raw.id, nba: abbr[dragX.pt], value: f1(dragX.v), line: (bad.length ? bad : contrib(dragX).slice(-2).map((p) => p[0])).map((c) => catTxt(c, dragX.s)).join(' · '), why: `${f1(dragX.s[40])} minutes a night but the lowest value of the healthy regulars in this build (${dragX.v > 0 ? '+' : ''}${f1(dragX.v)})${bad.length ? `; he hurts ${list(bad)}` : ''}.${rep ? ` ${rep.n} (${abbr[rep.pt]}) is a free agent rated ${rep.v > 0 ? '+' : ''}${f1(rep.v)}.` : ' No free agent is clearly better, so he can stay as a bench body.'}` }; })() : null;
+      return { player: dragX.n, pid: dragX.raw.id, nba: abbr[dragX.pt], value: f1(dragX.v), line: (bad.length ? bad : contrib(dragX).slice(-2).map((p) => p[0])).map((c) => catTxt(c, dragX.s)).join(' Â· '), why: `${f1(dragX.s[40])} minutes a night but the lowest value of the healthy regulars in this build (${dragX.v > 0 ? '+' : ''}${f1(dragX.v)})${bad.length ? `; he hurts ${list(bad)}` : ''}.${rep ? ` ${rep.n} (${abbr[rep.pt]}) is a free agent rated ${rep.v > 0 ? '+' : ''}${f1(rep.v)}.` : ' No free agent is clearly better, so he can stay as a bench body.'}` }; })() : null;
     const tips = [];
     // 1) Schedule streams: NBA teams with the most games left this week (and next week)
     const teamGames = (sps) => Object.keys(abbr).map((pt) => ({ pt: +pt, n: gl(+pt, sps) })).filter((t) => t.pt > 0);
@@ -360,8 +360,8 @@ window.GEN = async function (opts = {}) {
       const picks = faPool.filter((f) => f.gn === mx).sort((a, b) => b.v - a.v).slice(0, 2);
       tips.push({ label: `Plan for week ${WEEK + 1}`, hot: true, text: `Teams with ${mx} games next week: ${list(busy.slice(0, 10))}. Line up a pickup from them for Monday${picks.length ? ', e.g. ' + picks.map((f) => `${f.n} (${abbr[f.pt]}, ${Math.round(f.m)} min)`).join(' or ') : ''}.` }); } }
     // 1b) Depth chart: free agents (and your own players) picking up minutes because a teammate is out
-    { const fillIns = faPool.filter((f) => (MINNOTE[f.raw.id] || '').includes(' out)')).sort((a, b) => (b.v + 3) * Math.max(1, b.gl) - (a.v + 3) * Math.max(1, a.gl)).slice(0, 3);
-      const mineUp = me.filter((x) => x.slot !== 13 && (MINNOTE[x.raw.id] || '').includes(' out)')).map((x) => `${x.n} (${MINNOTE[x.raw.id]})`);
+    { const fillIns = faPool.filter((f) => (MINNOTE[f.raw.id] || '').includes('min expected')).sort((a, b) => (b.v + 3) * Math.max(1, b.gl) - (a.v + 3) * Math.max(1, a.gl)).slice(0, 3);
+      const mineUp = me.filter((x) => x.slot !== 13 && (MINNOTE[x.raw.id] || '').includes('min expected')).map((x) => `${x.n} (${MINNOTE[x.raw.id]})`);
       const mineDown = me.filter((x) => x.slot !== 13 && (MINNOTE[x.raw.id] || '').startsWith('role shrinking')).map((x) => `${x.n} (${MINNOTE[x.raw.id].replace('role shrinking: ', '')})`);
       if (fillIns.length || mineUp.length || mineDown.length) tips.push({ label: 'Depth chart', hot: fillIns.length > 0, text: [
         fillIns.length ? `Free agents getting extra minutes because a teammate is out: ${fillIns.map((f) => `${f.n} (${abbr[f.pt]}, ${MINNOTE[f.raw.id]}, ${vTxt(f.v)}, ${f.gl} game${f.gl === 1 ? '' : 's'} left)`).join('; ')}. Their projections already include the extra minutes; drop them when the starter returns.` : '',
@@ -411,7 +411,7 @@ window.GEN = async function (opts = {}) {
     const sumMin = (rows) => rows.reduce((s, r) => s + (r.min || 0), 0);
     predicted.min_you = sumMin(predicted.you); predicted.min_opp = sumMin(predicted.opp); predicted.min_adds = sumMin(predicted.with_adds.you);
     const logo = d.teams.find((t) => t.id === id).logo || '';
-    return { team: tn, slug: slug(tn), logo, why_now, why_next, record: rec(id), punts, nextweek_title: `Forecast: week ${WEEK + 1} vs ${names[o5]} (${DATES[WEEK + 1] || ''}): about ${nw.win_pct ?? '—'}%`, nextweek_note: `Early forecast with the current roster. Likely wins: ${nextweek.filter((x) => x.plan === 'Likely').map((x) => x.category).join(', ') || 'none'}; likely losses: ${nextweek.filter((x) => x.plan === 'Unlikely').map((x) => x.category).join(', ') || 'none'}. Rosters will change; this refreshes each update.`,
+    return { team: tn, slug: slug(tn), logo, why_now, why_next, record: rec(id), punts, nextweek_title: `Forecast: week ${WEEK + 1} vs ${names[o5]} (${DATES[WEEK + 1] || ''}): about ${nw.win_pct ?? 'â€”'}%`, nextweek_note: `Early forecast with the current roster. Likely wins: ${nextweek.filter((x) => x.plan === 'Likely').map((x) => x.category).join(', ') || 'none'}; likely losses: ${nextweek.filter((x) => x.plan === 'Unlikely').map((x) => x.category).join(', ') || 'none'}. Rosters will change; this refreshes each update.`,
       today, moves, injuries, matchnotes, matchup, predicted, scout, daygrid, lineup, opponent, strategy, outlook, nextweek, roster, waivers: wv, profiles, news };
   };
 
@@ -431,12 +431,12 @@ window.GEN = async function (opts = {}) {
   // League info for the front page
   const st = (await F(B + '?view=mSettings')).settings;
   const SLOTN = { 0: 'PG', 1: 'SG', 2: 'SF', 3: 'PF', 4: 'C', 5: 'G', 6: 'F', 11: 'UTIL', 12: 'Bench', 13: 'IR' };
-  const slots = Object.entries(st.rosterSettings?.lineupSlotCounts || {}).filter(([k, n]) => n > 0 && SLOTN[k]).map(([k, n]) => (n > 1 ? n + '× ' : '') + SLOTN[k]);
+  const slots = Object.entries(st.rosterSettings?.lineupSlotCounts || {}).filter(([k, n]) => n > 0 && SLOTN[k]).map(([k, n]) => (n > 1 ? n + 'Ã— ' : '') + SLOTN[k]);
   const STATN = { 0: 'PTS', 6: 'REB', 3: 'AST', 2: 'STL', 1: 'BLK', 17: '3PM', 11: 'TO', 19: 'FG%', 20: 'FT%' };
   files['league/info'] = [{ order: 1, name: st.name, size: st.size, scoring: st.scoringSettings?.scoringType === 'H2H_MOST_CATEGORIES' ? 'Head-to-head, most categories' : st.scoringSettings?.scoringType,
     cats: CAT.filter((c) => (st.scoringSettings?.scoringItems || []).some((i) => STATN[i.statId] === c)), weeks: st.scheduleSettings?.matchupPeriodCount, playoff_teams: st.scheduleSettings?.playoffTeamCount,
     draft: st.draftSettings?.type === 'SNAKE' ? 'Snake draft' : st.draftSettings?.type, draft_date: st.draftSettings?.date ? new Date(st.draftSettings.date + 8 * 3600e3).toISOString().slice(0, 10) : null,
-    slots: slots.join(', '), lock: st.rosterSettings?.lineupLocktimeType === 'INDIVIDUAL_GAME' ? 'Each player locks at his own game’s tip-off' : 'Daily', adds: opts.addsPerWeek || 4,
+    slots: slots.join(', '), lock: st.rosterSettings?.lineupLocktimeType === 'INDIVIDUAL_GAME' ? 'Each player locks at his own gameâ€™s tip-off' : 'Daily', adds: opts.addsPerWeek || 4,
     current_week: WEEK, teams: standings.map((s) => { const t = d.teams.find((x) => names[x.id] === s.team); return { team: s.team, slug: slug(s.team), logo: (t && LOGO[t.id]) || '', record: s.record, rank: s.order }; }) }];
   for (const t of d.teams) files['teams/' + slug(names[t.id])] = team(t.id);
   window.SITEFILES = files;
