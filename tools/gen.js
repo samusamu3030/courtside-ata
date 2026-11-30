@@ -177,7 +177,7 @@ window.GEN = async function (opts = {}) {
     const scored = best.sort((a, b) => b.score - a.score).slice(0, 12).map((t) => ({ ...t, lgWhen: knownNext ? 'next week' : 'the rest of this week', lgBefore: Math.round(baseLg), lgAfter: Math.round(lg(t.mineAfter, t.Bid, t.theirsAfter)) }));
     const gainOf = (t) => t.lgAfter - t.lgBefore;
     const strong = scored.filter((t) => gainOf(t) >= 2).sort((a, b) => gainOf(b) - gainOf(a));
-    const rest = scored.filter((t) => gainOf(t) < 2 && gainOf(t) >= 0).sort((a, b) => b.score - a.score).map((t) => ({ ...t, weak: true }));
+    const rest = scored.filter((t) => gainOf(t) < 2).sort((a, b) => (gainOf(b) >= 0) - (gainOf(a) >= 0) || b.score - a.score).map((t) => ({ ...t, weak: true }));
     return [...strong, ...rest].slice(0, 5);
   };
   const descP = (x) => { const s = x.s; const l7 = L7MIN[x.n]; return `${x.n} (${abbr[x.pt]}, ${f1(s[40])} min${l7 != null && Math.abs(l7 - s[40]) >= 3 ? `, ${f1(l7)} lately` : ''}: ${f1(s[0])} pts, ${f1(s[6])} reb, ${f1(s[3])} ast, ${f1(s[2])} stl, ${f1(s[17])} 3pm, ${pct(s[13], s[14])?.toFixed(3).replace(/^0/, '') ?? '—'} FG, ${pct(s[15], s[16])?.toFixed(3).replace(/^0/, '') ?? '—'} FT${x.inj !== 'ACTIVE' ? ', ' + x.inj.replace(/_/g, ' ').toLowerCase() : ''})`; };
