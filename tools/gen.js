@@ -158,7 +158,7 @@ window.GEN = async function (opts = {}) {
       for (const a of give) for (let i = 0; i < get.length; i++) for (let j = i + 1; j < get.length; j++) shapes.push([[a], [get[i], get[j]]]);
       for (const [gv, gt] of shapes) {
         const perceived = pkg(gv.map((x) => x.n)) / pkg(gt.map((x) => x.n)) - 1; if (perceived < 0.02 || perceived > 0.8) continue;
-        const ma = after(mine, gv.map((x) => x.n), gt, A); const ours = prod(ma.r) - base; if (ours < 0.03 * Math.abs(base) + 2) continue;
+        const ma = after(mine, gv.map((x) => x.n), gt, A); const ours = prod(ma.r) - base; if (ours < 0.01 * Math.abs(base) + 1) continue;
         const ta = after(th, gt.map((x) => x.n), gv, Bid); const theirs = prod(ta.r) - tb; if (theirs < -0.015 * Math.abs(tb)) continue;
         const score = ours / Math.abs(base) + 0.5 * Math.max(0, theirs / Math.abs(tb)) + 0.1 * Math.min(perceived, 0.3);
         tops.push({ Bid, gv, gt, ours, theirs, perceived, score, cutMe: ma.cut, cutThem: ta.cut, addMe: ma.add, addThem: ta.add, mineAfter: ma.r, theirsAfter: ta.r, base, tb });
