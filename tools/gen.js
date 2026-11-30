@@ -82,7 +82,29 @@ window.GEN = async function (opts = {}) {
   const puntsOf = (team) => CAT.map((c, i) => [c, RANKS[team][i]]).filter((x) => x[1] >= 10).sort((a, b) => b[1] - a[1]).slice(0, 2).map((x) => x[0]);
   const K = [0, 6, 3, 2, 1, 17, 11, 13, 14, 15, 16, 40];
   const split = (p, id) => { const s = (p.stats || []).find((s) => s.id == id); return s ? { a: s.averageStats || {}, gp: s.stats?.[42] || 0 } : null; };
-  const line = (p) => { const se = split(p, '00' + SEASON); const pr = (p.stats || []).find((s) => s.statSourceId == 1 && s.seasonId == SEASON && s.statSplitTypeId == 0); const gp = se?.gp || 0; const w = gp / (gp + 8); const o = {}; for (const k of K) { const a = se?.a?.[k] ?? 0, b = pr?.averageStats?.[k] ?? a; o[k] = gp ? w * a + (1 - w) * b : b; } return o; };
+  const line0 = (p) => { const se = split(p, '00' + SEASON); const pr = (p.stats || []).find((s) => s.statSourceId == 1 && s.seasonId == SEASON && s.statSplitTypeId == 0); const gp = se?.gp || 0; const w = gp / (gp + 8); const o = {}; for (const k of K) { const a = se?.a?.[k] ?? 0, b = pr?.averageStats?.[k] ?? a; o[k] = gp ? w * a + (1 - w) * b : b; } return o; };
+  // ---- Depth chart / injury minutes model.
+  // Expected minutes = 60% last 7 days + 40% season (recent role changes already show up in the last 7 days).
+  // When a rotation player is newly out (he still played in the last 7 days), his recent minutes are handed to healthy
+  // teammates at the same positions, in proportion to their minutes (max +8 each, cap 38). Day-to-day frees 25%.
+  // Per-minute production is kept, so counting stats and shot attempts scale with the minutes.
+  const MINF = {}, MINNOTE = {}, EXPMIN = {};
+  { const pool = new Map(); for (const t of d.teams) for (const e of t.roster.entries) pool.set(e.playerPoolEntry.player.id, e.playerPoolEntry.player); for (const e of fa) pool.set(e.player.id, e.player);
+    const byTeam = {}; for (const p of pool.values()) { const s = split(p, '00' + SEASON); if (!s || s.gp < 2 || !p.proTeamId) continue; const l7 = split(p, '01' + SEASON);
+      const bm = s.a[40] || 0, rm = l7 && l7.gp >= 2 ? l7.a[40] : null; const em = rm != null ? 0.6 * rm + 0.4 * bm : bm;
+      (byTeam[p.proTeamId] = byTeam[p.proTeamId] || []).push({ p, bm, rm, em, l7gp: l7?.gp || 0, pos: (p.eligibleSlots || []).filter((k) => k <= 4), add: 0, from: [] }); }
+    for (const list of Object.values(byTeam)) { const maxGp = Math.max(1, ...list.map((x) => x.l7gp));
+      const outs = list.filter((x) => !['ACTIVE', 'DAY_TO_DAY'].includes(x.p.injuryStatus) || x.p.injuryStatus === 'DAY_TO_DAY');
+      for (const o of outs) { const share = o.p.injuryStatus === 'DAY_TO_DAY' ? 0.25 : 1; const recent = o.l7gp / maxGp; const freed = (o.rm ?? o.bm) * recent * share; if (freed < 4) continue;
+        const mates = list.filter((x) => x !== o && x.p.injuryStatus === 'ACTIVE' && x.em >= 8 && x.pos.some((k) => o.pos.includes(k)));
+        const tot = mates.reduce((s, x) => s + x.em, 0); if (!tot) continue;
+        for (const x of mates) { const give = Math.min(8, freed * x.em / tot, Math.max(0, 38 - x.em - x.add)); if (give >= 0.5) { x.add += give; x.from.push(o.p.fullName); } } }
+      for (const x of list) { const out = !['ACTIVE', 'DAY_TO_DAY'].includes(x.p.injuryStatus); const em = out ? x.em : x.em + x.add; EXPMIN[x.p.id] = em;
+        const base = line0(x.p)[40] || 0; if (base >= 5 && !out) MINF[x.p.id] = Math.max(0.5, Math.min(1.6, em / base));
+        if (x.add >= 2) MINNOTE[x.p.id] = `${Math.round(em)} min expected (+${Math.round(x.add)} with ${x.from.slice(0, 2).join(' and ')} out)`;
+        else if (x.rm != null && x.rm - x.bm >= 3) MINNOTE[x.p.id] = `role growing: ${Math.round(x.rm)} min lately vs ${Math.round(x.bm)} for the season`;
+        else if (x.rm != null && x.bm - x.rm >= 3) MINNOTE[x.p.id] = `role shrinking: ${Math.round(x.rm)} min lately vs ${Math.round(x.bm)} for the season`; } } }
+  const line = (p) => { const o = line0(p); const f = MINF[p.id]; if (f && Math.abs(f - 1) > 0.02) for (const k of K) o[k] *= f; return o; };
   const play = { OUT: 0, DAY_TO_DAY: 0.75, ACTIVE: 1 };
   const f1 = (v) => v == null || isNaN(v) ? null : +(+v).toFixed(1);
   const pct = (m, a) => a ? +(m / a).toFixed(3) : null;
@@ -171,7 +193,7 @@ window.GEN = async function (opts = {}) {
     // Predicted stats for the rest of the week, per player: expected starts (best 10 each day, weighted by availability) × per-game line
     const predRows = (Rr) => { const tot = {}; for (const x of Rr) tot[x.n] = { g: 0, s: {} };
       for (const sp of rest) { const on = Rr.filter((x) => g[x.pt]?.[sp] && x.p > 0).sort((a, b) => b.v - a.v).slice(0, 10); for (const x of on) { const t = tot[x.n]; t.g += x.p; for (const k of [0, 6, 3, 2, 1, 17, 11, 13, 14, 15, 16, 40]) t.s[k] = (t.s[k] || 0) + (x.s[k] || 0) * x.p; } }
-      return Rr.filter((x) => tot[x.n].g > 0).map((x) => { const t = tot[x.n]; return { player: x.n, pid: x.raw.id, nba: abbr[x.pt], games: +t.g.toFixed(1), min: Math.round(t.s[40] || 0), mpg: f1(x.s[40]), pts: Math.round(t.s[0]), reb: Math.round(t.s[6]), ast: Math.round(t.s[3]), stl: +t.s[2].toFixed(1), blk: +t.s[1].toFixed(1), tpm: Math.round(t.s[17]), to: Math.round(t.s[11]), fg: t.s[14] ? +(t.s[13] / t.s[14]).toFixed(3) : null, ft: t.s[16] ? +(t.s[15] / t.s[16]).toFixed(3) : null }; })
+      return Rr.filter((x) => tot[x.n].g > 0).map((x) => { const t = tot[x.n]; return { player: x.n, pid: x.raw.id, nba: abbr[x.pt], games: +t.g.toFixed(1), min: Math.round(t.s[40] || 0), mpg: f1(x.s[40]), mnote: MINNOTE[x.raw.id] || '', pts: Math.round(t.s[0]), reb: Math.round(t.s[6]), ast: Math.round(t.s[3]), stl: +t.s[2].toFixed(1), blk: +t.s[1].toFixed(1), tpm: Math.round(t.s[17]), to: Math.round(t.s[11]), fg: t.s[14] ? +(t.s[13] / t.s[14]).toFixed(3) : null, ft: t.s[16] ? +(t.s[15] / t.s[16]).toFixed(3) : null }; })
         .sort((a, b) => b.pts - a.pts).map((r, i) => ({ ...r, order: i + 1 })); };
     const predicted = { you: predRows(me), opp: predRows(om), days_left: rest.length };
     const scoreTxt = (bMe.w + bMe.l + bMe.t) && (bMe[0] || bMe[6] || bMe[3]) ?` Score so far: ${bMe.w}–${bMe.l}–${bMe.t}.` : '';
@@ -180,13 +202,13 @@ window.GEN = async function (opts = {}) {
     const lineup = s4.map((sp, i) => { const pl = me.filter((x) => g[x.pt]?.[sp] && x.p > 0).sort((a, b) => b.v - a.v); const st = pl.slice(0, 10), bn = pl.slice(10); return { day: DAYS[i], order: i + 1, lock_myt: sp < FROM ? "Played" : lockTxt(sp), open_slots: Math.max(0, 10 - pl.length), lineup: st.map((x) => short(x.n)).join(', ') || 'Nobody plays', sit: bn.length ? 'Bench ' + bn.map((x) => short(x.n)).join(', ') : (pl.length === 10 ? 'Exactly 10' : '') }; });
     const row = (x, extra) => { const p = x.raw; const s = split(p, '00' + SEASON), l7 = split(p, '01' + SEASON), l15 = split(p, '02' + SEASON); const a = s?.a || {}; const v = s && s.gp ? val(a, punts) : null, v15 = l15 && l15.gp ? val(l15.a, punts) : null;
       return { player: x.n, nba: abbr[x.pt], pos: pos(p), inj: x.inj === 'ACTIVE' ? '' : x.inj.replace(/_/g, ' ').toLowerCase(), gp: s?.gp || 0, min: f1(a[40]), min_l7: l7 && l7.gp ? f1(l7.a[40]) : null, pts: f1(a[0]), reb: f1(a[6]), ast: f1(a[3]), stl: f1(a[2]), blk: f1(a[1]), tpm: f1(a[17]), to: f1(a[11]), fg: pct(a[13], a[14]), ft: pct(a[15], a[16]), value: f1(v), value_l15: f1(v15), trend: v15 == null || v == null ? '' : (v15 - v >= 1 ? 'up' : v15 - v <= -1 ? 'down' : ''), ...extra }; };
-    const roster = me.map((x) => row(x, { pid: x.raw.id, g_wk4: wkG(x.pt, WEEK), g_wk5: wkG(x.pt, WEEK + 1), g_wk6: wkG(x.pt, WEEK + 2), note: x.slot === 13 ? 'IR' : (x.inj === 'OUT' ? 'Out' : '') })).sort((a, b) => (b.value ?? -99) - (a.value ?? -99)).map((r, i) => ({ ...r, order: i + 1 }));
+    const roster = me.map((x) => row(x, { pid: x.raw.id, min_exp: f1(EXPMIN[x.raw.id]), mnote: MINNOTE[x.raw.id] || '', g_wk4: wkG(x.pt, WEEK), g_wk5: wkG(x.pt, WEEK + 1), g_wk6: wkG(x.pt, WEEK + 2), note: x.slot === 13 ? 'IR' : (x.inj === 'OUT' ? 'Out' : '') })).sort((a, b) => (b.value ?? -99) - (a.value ?? -99)).map((r, i) => ({ ...r, order: i + 1 }));
     // pickups ranked by counted minutes in open slots, weighted by value
     const wv = fa.filter((p) => { const s = split(p.player, '00' + SEASON); const l7 = split(p.player, '01' + SEASON); const m = l7 && l7.gp ? l7.a[40] : s?.a?.[40]; return s && s.gp >= 3 && m >= 21 && ['ACTIVE', 'DAY_TO_DAY'].includes(p.player.injuryStatus); }).map((p) => {
       const x = { n: p.player.fullName, pt: p.player.proTeamId, inj: p.player.injuryStatus, raw: p.player }; const days = []; let open = 0; s4.forEach((sp, i) => { if (sp >= FROM && g[x.pt]?.[sp]) { days.push(DN[i]); if (cnt[i] < 10) open++; } });
-      const r = row(x, { pid: p.player.id, status: p.status === 'FREEAGENT' ? 'Free agent' : 'Waivers', days: days.join(' '), open_games: open }); r.cmin = Math.round(open * (r.min_l7 ?? r.min)); return r; })
+      const r = row(x, { pid: p.player.id, status: p.status === 'FREEAGENT' ? 'Free agent' : 'Waivers', days: days.join(' '), open_games: open }); if (r.value != null) r.value = f1(val(line(p.player), punts)); r.cmin = Math.round(open * (EXPMIN[p.player.id] ?? r.min_l7 ?? r.min)); return r; })
       .filter((r) => r.value != null).sort((a, b) => (b.value + 3) * b.open_games - (a.value + 3) * a.open_games).slice(0, 12)
-      .map((r, i) => ({ order: i + 1, player: r.player, pid: r.pid, nba: r.nba, pos: r.pos, min: r.min, min_l7: r.min_l7, pts: r.pts, reb: r.reb, ast: r.ast, stl: r.stl, tpm: r.tpm, fg: r.fg, ft: r.ft, value: r.value, status: r.status, days: r.days, open_games: r.open_games, note: (r.status === 'Waivers' ? 'Needs a claim. ' : '') + `${r.cmin} counted minutes` }));
+      .map((r, i) => ({ order: i + 1, player: r.player, pid: r.pid, nba: r.nba, pos: r.pos, min: r.min, min_l7: r.min_l7, min_exp: f1(EXPMIN[r.pid]), mnote: MINNOTE[r.pid] || '', pts: r.pts, reb: r.reb, ast: r.ast, stl: r.stl, tpm: r.tpm, fg: r.fg, ft: r.ft, value: r.value, status: r.status, days: r.days, open_games: r.open_games, note: (r.status === 'Waivers' ? 'Needs a claim. ' : '') + `${r.cmin} counted minutes${MINNOTE[r.pid] ? '; ' + MINNOTE[r.pid] : ''}` }));
     const tobj = d.teams.find((t) => t.id === id); const used = tobj.transactionCounter?.matchupAcquisitionTotals?.[String(WEEK)] || 0; const left = Math.max(0, 4 - used);
     const irBackN = me.filter((x) => x.slot === 13 && x.inj !== 'OUT').length; // those returns will cost the lowest players their spots first
     const healthy = roster.filter((r) => !r.inj && r.note !== 'IR' && r.value != null); const worst = healthy.slice().sort((a, b) => a.value - b.value)[irBackN];
@@ -320,7 +342,7 @@ window.GEN = async function (opts = {}) {
     const dragX = healthyNow.filter((x) => (split(x.raw, '00' + SEASON)?.gp || 0) >= 3).sort((a, b) => a.v - b.v)[0];
     const restSp = rest, nextSp = WEEKS[WEEK + 1] ? SP(WEEK + 1) : [];
     const gl = (pt, sps) => sps.filter((sp) => g[pt]?.[sp]).length;
-    const faPool = fa.filter((e) => e.status === 'FREEAGENT' && ['ACTIVE', 'DAY_TO_DAY'].includes(e.player.injuryStatus) && !AVOID.has(e.player.fullName)).map((e) => { const p = e.player; const s = split(p, '00' + SEASON), l7 = split(p, '01' + SEASON); if (!s || s.gp < 3) return null; const m = l7 && l7.gp ? l7.a[40] : s.a[40]; if (!(m >= 21)) return null; const ln = line(p);
+    const faPool = fa.filter((e) => e.status === 'FREEAGENT' && ['ACTIVE', 'DAY_TO_DAY'].includes(e.player.injuryStatus) && !AVOID.has(e.player.fullName)).map((e) => { const p = e.player; const s = split(p, '00' + SEASON), l7 = split(p, '01' + SEASON); if (!s || s.gp < 3) return null; const m0 = l7 && l7.gp ? l7.a[40] : s.a[40]; const m = EXPMIN[p.id] ?? m0; if (!(m >= 21)) return null; const ln = line(p);
       return { n: p.fullName, pt: p.proTeamId, inj: p.injuryStatus, slot: 0, s: ln, v: val(ln, punts), p: play[p.injuryStatus] ?? 0.5, raw: p, m, gl: gl(p.proTeamId, restSp), gn: gl(p.proTeamId, nextSp) }; }).filter(Boolean);
     const faTxt = (f, extra) => `${f.n} (${abbr[f.pt]}, ${Math.round(f.m)} min${extra ? ', ' + extra : ''}, ${f.gl} game${f.gl === 1 ? '' : 's'} left)`;
     const vTxt = (v) => { const r = Math.round(v * 10) / 10; return 'value ' + (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r).toFixed(1); };
@@ -337,6 +359,14 @@ window.GEN = async function (opts = {}) {
     if (nextSp.length) { const tg = teamGames(nextSp); const known = tg.reduce((s, t) => s + t.n, 0) > 60; if (known) { const mx = Math.max(...tg.map((t) => t.n)); const busy = tg.filter((t) => t.n === mx).map((t) => abbr[t.pt]);
       const picks = faPool.filter((f) => f.gn === mx).sort((a, b) => b.v - a.v).slice(0, 2);
       tips.push({ label: `Plan for week ${WEEK + 1}`, hot: true, text: `Teams with ${mx} games next week: ${list(busy.slice(0, 10))}. Line up a pickup from them for Monday${picks.length ? ', e.g. ' + picks.map((f) => `${f.n} (${abbr[f.pt]}, ${Math.round(f.m)} min)`).join(' or ') : ''}.` }); } }
+    // 1b) Depth chart: free agents (and your own players) picking up minutes because a teammate is out
+    { const fillIns = faPool.filter((f) => (MINNOTE[f.raw.id] || '').includes(' out)')).sort((a, b) => (b.v + 3) * Math.max(1, b.gl) - (a.v + 3) * Math.max(1, a.gl)).slice(0, 3);
+      const mineUp = me.filter((x) => x.slot !== 13 && (MINNOTE[x.raw.id] || '').includes(' out)')).map((x) => `${x.n} (${MINNOTE[x.raw.id]})`);
+      const mineDown = me.filter((x) => x.slot !== 13 && (MINNOTE[x.raw.id] || '').startsWith('role shrinking')).map((x) => `${x.n} (${MINNOTE[x.raw.id].replace('role shrinking: ', '')})`);
+      if (fillIns.length || mineUp.length || mineDown.length) tips.push({ label: 'Depth chart', hot: fillIns.length > 0, text: [
+        fillIns.length ? `Free agents getting extra minutes because a teammate is out: ${fillIns.map((f) => `${f.n} (${abbr[f.pt]}, ${MINNOTE[f.raw.id]}, ${vTxt(f.v)}, ${f.gl} game${f.gl === 1 ? '' : 's'} left)`).join('; ')}. Their projections already include the extra minutes; drop them when the starter returns.` : '',
+        mineUp.length ? `Your players gaining from injuries: ${list(mineUp)}. Start them while it lasts.` : '',
+        mineDown.length ? `Minutes falling: ${list(mineDown)}.` : ''].filter(Boolean).join(' ') }); }
     // 2) Category streams: help the weak or swing categories that aren't punted
     const KEY = { PTS: 0, REB: 6, AST: 3, STL: 2, BLK: 1, '3PM': 17 };
     const toss2 = matchup.filter((m) => m.plan === 'Toss-up').map((m) => m.category);
