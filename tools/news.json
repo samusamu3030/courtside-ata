@@ -2,17 +2,64 @@
     "news":  [
                  {
                      "p":  [
-                               "Cade Cunningham",
                                "Damian Lillard",
-                               "Tyler Herro",
-                               "Kyle Kuzma",
-                               "Jaime Jaquez Jr."
+                               "Cade Cunningham",
+                               "Deni Avdija",
+                               "Myles Turner"
                            ],
-                     "source":  "ESPN injury report (Nov 29)",
-                     "headline":  "Cade (knee) and Lillard (calf) still out; Herro, Kuzma and Jaquez day-to-day",
+                     "source":  "ESPN injury report (Nov 30)",
+                     "headline":  "Lillard upgraded to day-to-day; Cade still out; Avdija day-to-day; Turner out",
                      "verdict":  "FYI",
-                     "detail":  "ESPN lists Cunningham to return around Monday and Lillard around Tuesday. Herro (foot), Kuzma (foot) and Jaquez (ankle) are day-to-day.",
-                     "take":  "Check every name before Sunday\u0027s games lock (Mon 30 Nov, 4:30 AM MYT) and again before week 7 starts (Tue 1 Dec, 8:00 AM MYT)."
+                     "detail":  "Lillard (calf) and Avdija (leg) are expected back around Tue 1 Dec. Cunningham (knee) is still listed out. Myles Turner (knee) is out until at least Wed 2 Dec.",
+                     "take":  "A day-to-day player can\u0027t stay in an IR slot on ESPN, and ESPN may block other adds until he\u0027s moved. Activate Lillard before Portland\u0027s next game."
+                 },
+                 {
+                     "p":  [
+                               "Ayo Dosunmu"
+                           ],
+                     "source":  "ESPN recap (Nov 29)",
+                     "headline":  "Dosunmu scores a season-high 34 in Minnesota\u0027s win over Sacramento",
+                     "verdict":  "FYI",
+                     "detail":  "He added 6 rebounds and 6 assists while Anthony Edwards stays out.",
+                     "take":  "Keep starting him every game while Edwards is out."
+                 },
+                 {
+                     "p":  [
+                               "Franz Wagner"
+                           ],
+                     "source":  "ESPN recap (Nov 29)",
+                     "headline":  "Franz Wagner scores 31 as Orlando beats Detroit",
+                     "verdict":  "FYI",
+                     "detail":  "Desmond Bane added 27 in a 108–101 win.",
+                     "take":  "Good sign before a 2-game week for Orlando."
+                 },
+                 {
+                     "p":  [
+                               "Jusuf Nurkic",
+                               "Alex Caruso",
+                               "Daniss Jenkins",
+                               "Charles Bassey",
+                               "Kel\u0027el Ware"
+                           ],
+                     "source":  "Locked On waiver wire (Nov 30)",
+                     "headline":  "Nurkic and Caruso are must-adds; Jenkins and Bassey are must-rosters for now",
+                     "verdict":  "Agree",
+                     "detail":  "Josh warns Nurkic\u0027s assist numbers won\u0027t last. With Turner out, Milwaukee\u0027s Kel\u0027el Ware is a must-roster. Jalen Green, Champagnie, Dillon Brooks and De\u0027Andre Hunter are droppable.",
+                     "take":  "Nurkic and Caruso are already rostered here. Ware fits blocks, which we punt, so he isn\u0027t for us."
+                 },
+                 {
+                     "p":  [
+                               "Quentin Grimes",
+                               "Zaccharie Risacher",
+                               "Collin Sexton",
+                               "Fred VanVleet",
+                               "Jordan Poole"
+                           ],
+                     "source":  "Locked On Monday streaming (Nov 30)",
+                     "headline":  "Monday streams: Grimes (if Reaves sits), Risacher, Sexton; Poole and VanVleet won\u0027t keep shooting like this",
+                     "verdict":  "Mixed",
+                     "detail":  "Interim coaches rarely change rotations, so don\u0027t overreact to the Wizards firing Brian Keefe.",
+                     "take":  "Agree on the shooting regression. Reaves is healthy, so Grimes is only a stream if that changes."
                  },
                  {
                      "p":  [
@@ -311,51 +358,6 @@
                      "verdict":  "Mixed",
                      "detail":  "Their efficiency and minutes have dipped, but the underlying roles look stable. The show expects Boozer to finish as a top 30–40 player and Zubac back in the top 80–95.",
                      "take":  "Good targets if a manager is fed up. Don’t overpay; the bounce-back may take weeks."
-                 },
-                 {
-                     "p":  [
-                               "Jalen Smith",
-                               "Ace Bailey",
-                               "Jeremiah Fears",
-                               "Moussa Diabate"
-                           ],
-                     "source":  "Locked On waiver show (Nov 15)",
-                     "headline":  "Jalen Smith, Ace Bailey, Jeremiah Fears and Moussa Diabate are must-roster",
-                     "verdict":  "Agree",
-                     "detail":  "All four have steady minutes and production that should last. Fears in particular is getting more usage with Dejounte Murray away from the team.",
-                     "take":  "If any is on waivers in this league, he’s worth a claim."
-                 },
-                 {
-                     "p":  [
-                               "Jalen Green",
-                               "Obi Toppin"
-                           ],
-                     "source":  "Locked On recap (Nov 15)",
-                     "headline":  "Jalen Green and Obi Toppin have lost 12-team value",
-                     "verdict":  "Agree",
-                     "detail":  "Both have reduced minutes and poor production. The show says to move on without waiting for a trade or role change.",
-                     "take":  "Fine to drop for a steady free agent."
-                 },
-                 {
-                     "p":  [
-                               "Dylan Harper",
-                               "Julian Champagnie"
-                           ],
-                     "source":  "ESPN (Nov 19) and Locked On",
-                     "headline":  "Dylan Harper out 1–3 weeks with a hip strain; Julian Champagnie gains",
-                     "verdict":  "FYI",
-                     "detail":  "Tests showed a left hip rotator strain, which avoids a major injury. Champagnie moves into a bigger role in San Antonio meanwhile.",
-                     "take":  "Hold Harper. Champagnie is a fair short-term add for threes and steals."
-                 },
-                 {
-                     "p":  [
-                               "Evan Mobley"
-                           ],
-                     "source":  "ESPN injury report (Nov 16)",
-                     "headline":  "Evan Mobley out 7–10 days (toe sprain)",
-                     "verdict":  "FYI",
-                     "detail":  "Cleveland will re-evaluate him in 7–10 days. Meleek Thomas and Tyrese Proctor get extra minutes meanwhile.",
-                     "take":  "Managers with Mobley should bench him and stream a big for a week."
                  }
              ],
     "general":  [
@@ -405,67 +407,87 @@
     "home":  {
                  "nba":  [
                              {
-                                 "headline":  "Rockets rout a short-handed 76ers team 131–93",
-                                 "detail":  "Alperen Sengun scored 21 and Amen Thompson 20. Philadelphia played without Embiid, LeBron and Jaylen Brown.",
-                                 "source":  "ESPN recap, Nov 28",
-                                 "link":  "http://www.espn.com/nba/recap?gameId=401910050"
+                                 "headline":  "Ja Morant returns with 24 and 10 to lead Portland\u0027s comeback",
+                                 "detail":  "His first game in nearly a month ended in a 112–109 win over New Orleans.",
+                                 "source":  "ESPN, Nov 29",
+                                 "link":  "https://www.espn.com/nba/story/_/id/50640607/ja-returns-24-points-10-assists-key-blazers-rally"
                              },
                              {
-                                 "headline":  "Kel\u0027el Ware\u0027s career-high 30 hands the Thunder a fourth straight loss",
-                                 "detail":  "He added 13 rebounds. Ryan Rollins scored 28 and Brayden Burries 20 as Milwaukee won 119–111.",
-                                 "source":  "ESPN recap, Nov 28",
-                                 "link":  "http://www.espn.com/nba/recap?gameId=401910049"
+                                 "headline":  "Scottie Barnes ties his career high with 41 as Toronto beats Denver",
+                                 "detail":  "He added 10 rebounds; Collin Murray-Boyles scored 18.",
+                                 "source":  "ESPN recap, Nov 29",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401910057"
                              },
                              {
-                                 "headline":  "Wizards fire head coach Brian Keefe",
-                                 "detail":  "The move came after a blowout loss to Orlando. Keefe went 50–173 over four seasons.",
-                                 "source":  "ESPN, Nov 28",
-                                 "link":  "https://www.espn.com/nba/story/_/id/50629103/wizards-fire-head-coach-brian-keefe-sources-say"
+                                 "headline":  "Wembanyama posts his fourth 40-10-5 game of the season",
+                                 "detail":  "At least 40 points, 10 rebounds and 5 blocks, again.",
+                                 "source":  "ESPN, Nov 29",
+                                 "link":  "https://www.espn.com/nba/story/_/id/50641144/spurs-victor-wembanyama-consistency-fourth-40-10-5-game"
                              },
                              {
-                                 "headline":  "Matas Buzelis\u0027 late finger-roll beats the Pacers",
-                                 "detail":  "He scored 22 as Chicago won 108–107 for a third straight win.",
-                                 "source":  "ESPN recap, Nov 28",
-                                 "link":  "http://www.espn.com/nba/recap?gameId=401910048"
+                                 "headline":  "Steph Curry targets a Dec 7 or Dec 10 return",
+                                 "detail":  "He has been out with a torn oblique.",
+                                 "source":  "ESPN, Nov 29",
+                                 "link":  "https://www.espn.com/nba/story/_/id/50640635/warriors-stephen-curry-targeting-december-7-return-oblique-injury-vs-pelicans"
                              },
                              {
-                                 "headline":  "Julius Randle scores 28 as Brooklyn holds off Charlotte",
-                                 "detail":  "Michael Porter Jr. added 23. The Nets led by 27 in the first half and won 118–116.",
-                                 "source":  "ESPN recap, Nov 28",
-                                 "link":  "http://www.espn.com/nba/recap?gameId=401910047"
+                                 "headline":  "Dosunmu scores a season-high 34 as Minnesota beats Sacramento",
+                                 "detail":  "He added 6 rebounds and 6 assists in a 116–98 win.",
+                                 "source":  "ESPN recap, Nov 29",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401910060"
                              },
                              {
-                                 "headline":  "Jevon Carter\u0027s perfect first half powers the Magic past Washington",
-                                 "detail":  "He scored a season-high 17, all before halftime, in a 116–91 win.",
-                                 "source":  "ESPN recap, Nov 28",
-                                 "link":  "http://www.espn.com/nba/recap?gameId=401910046"
+                                 "headline":  "Gui Santos\u0027 buzzer-beating layup sinks the Clippers",
+                                 "detail":  "Golden State came back from 16 down to win 105–103.",
+                                 "source":  "ESPN recap, Nov 29",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401910059"
                              },
                              {
-                                 "headline":  "Wembanyama wins the duel with Luka as the Spurs beat the Lakers",
-                                 "detail":  "ESPN called it a playoff-style NBA Cup game and a lesson for Los Angeles.",
-                                 "source":  "ESPN, Nov 28",
-                                 "link":  "https://www.espn.com/nba/story/_/id/50619806/lakers-spurs-luka-wemby-playoff-lesson-mvp"
+                                 "headline":  "Franz Wagner (31) and Desmond Bane (27) lead Orlando past Detroit",
+                                 "detail":  "The Magic won 108–101.",
+                                 "source":  "ESPN recap, Nov 29",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401910055"
                              },
                              {
-                                 "headline":  "Luka Doncic shoved by a fan after the Cup loss",
-                                 "detail":  "Doncic described the brief altercation as a postgame ritual that went wrong.",
-                                 "source":  "ESPN, Nov 28",
-                                 "link":  "https://www.espn.com/nba/story/_/id/50619658/lakers-luka-doncic-altercation-fan-loss-spurs"
+                                 "headline":  "Hawks never trail in a 132–108 rout of the Knicks",
+                                 "detail":  "Jalen Johnson scored 26.",
+                                 "source":  "ESPN recap, Nov 29",
+                                 "link":  "http://www.espn.com/nba/recap?gameId=401910056"
                              },
                              {
-                                 "headline":  "Felix Okpara suspended five G League games",
-                                 "detail":  "The Wizards rookie punched former lottery pick Rob Dillingham.",
-                                 "source":  "ESPN, Nov 28",
-                                 "link":  "https://www.espn.com/nba/story/_/id/50627654/g-league-bans-wizards-rookie-felix-okpara-punching-rob-dillingham"
+                                 "headline":  "Giannis comes off the bench, saying he needed more warm-up time",
+                                 "detail":  "He explained the move after the win.",
+                                 "source":  "ESPN, Nov 29",
+                                 "link":  "https://www.espn.com/nba/story/_/id/50641548/giannis-comes-bench-win-needed-extra-warm"
                              },
                              {
-                                 "headline":  "NBA Cup quarterfinals are set",
-                                 "detail":  "Schedule, scores and matchups for the knockout round.",
-                                 "source":  "ESPN, Nov 28",
-                                 "link":  "https://www.espn.com/nba/story/_/id/49577473/2026-nba-season-tournament-cup-format-highlights-updates"
+                                 "headline":  "The seven biggest surprises of the season so far",
+                                 "detail":  "Memphis\u0027 hot start, the Thunder\u0027s injuries and struggling veterans top ESPN\u0027s list.",
+                                 "source":  "ESPN, Nov 30",
+                                 "link":  "https://www.espn.com/nba/story/_/id/50598400/nba-biggest-surprises-trends-2026-27-season"
                              }
                          ],
                  "fantasy":  [
+                                 {
+                                     "headline":  "Nurkic and Caruso are must-adds; Kel\u0027el Ware is a must-roster while Turner is out",
+                                     "detail":  "Josh says Nurkic\u0027s assist numbers won\u0027t last.",
+                                     "source":  "Locked On, Nov 30"
+                                 },
+                                 {
+                                     "headline":  "Droppable: Jalen Green, Champagnie, Dillon Brooks, De\u0027Andre Hunter",
+                                     "detail":  "Fine to cut even in standard leagues.",
+                                     "source":  "Locked On, Nov 30"
+                                 },
+                                 {
+                                     "headline":  "Poole and VanVleet\u0027s shooting won\u0027t last",
+                                     "detail":  "Don\u0027t trade for them on hot streaks.",
+                                     "source":  "Locked On, Nov 30"
+                                 },
+                                 {
+                                     "headline":  "Lillard and Avdija day-to-day; Cade still out; Turner out",
+                                     "detail":  "Check before each lock.",
+                                     "source":  "ESPN injury report, Nov 30"
+                                 },
                                  {
                                      "headline":  "Week 7 is a low-volume NBA Cup week",
                                      "detail":  "No team plays four games and Golden State plays only once, so empty roster spots cost more than usual.",
@@ -480,11 +502,6 @@
                                      "headline":  "Hachimura\u0027s minutes are climbing; Cam Spencer is a must-roster for now",
                                      "detail":  "Spencer\u0027s value depends on whether he plays closer to 29 or 21 minutes.",
                                      "source":  "Locked On, Nov 29"
-                                 },
-                                 {
-                                     "headline":  "Cade, Lillard still out; Herro, Kuzma and Jaquez day-to-day",
-                                     "detail":  "Check them before each lock.",
-                                     "source":  "ESPN injury report, Nov 29"
                                  },
                                  {
                                      "headline":  "LaMelo Ball (ankle) hurt: Ayo Dosunmu gains in Minnesota",
@@ -572,21 +589,6 @@
                                      "headline":  "Buy low: Brandon Miller, Trae Young, Cameron Boozer, Ivica Zubac, Ajay Mitchell",
                                      "detail":  "All are shooting well below their usual levels. Expect a rebound; target them from frustrated managers.",
                                      "source":  "Locked On, Nov 15–16"
-                                 },
-                                 {
-                                     "headline":  "Hot adds Brice Sensabaugh and Quentin Grimes are short-term streams",
-                                     "detail":  "Both are playing big minutes only because starters are out in Utah and Los Angeles. Expect their roles to shrink.",
-                                     "source":  "Locked On waiver show, Nov 18"
-                                 },
-                                 {
-                                     "headline":  "Dejounte Murray requests a trade",
-                                     "detail":  "Wait for the actual deal before making big moves; for now, Jeremiah Fears is the clear winner.",
-                                     "source":  "Locked On, Nov 13"
-                                 },
-                                 {
-                                     "headline":  "Bridges, Josh Hart and Daniel Gafford are losing minutes",
-                                     "detail":  "Their minutes have dropped without an injury to explain it. Be ready to move on if it continues.",
-                                     "source":  "Locked On recap, Nov 15"
                                  }
                              ]
              }
