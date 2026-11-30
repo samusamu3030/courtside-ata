@@ -800,7 +800,7 @@
         ? 'With ' + WA.moves.map((m) => (m.drop ? 'drop ' + m.drop + ', ' : '') + (m.ir ? 'activate ' + m.add + ' from IR' : 'add ' + m.add) + ' (' + m.nba + ', ' + m.games + ' games left)').join('; then ') + ': win chance ' + WA.win_before + '% → ' + WA.win_after + '%, ' + total.toLocaleString('en') + ' expected minutes (now ' + (PR.min_you || 0).toLocaleString('en') + '). New players are marked +.'
         : 'No pickup raises this week\'s win chance by 2 points or more (' + (WA.adds_left ?? 0) + ' adds left), so the roster stays as is: ' + total.toLocaleString('en') + ' expected minutes.';
       $('pred-adds-note').textContent = note;
-      fill('pred-players', rows.map((p) => { const tr = el('tr'); if (added.has(p.player)) tr.className = 'sh-added'; tr.append(playerCell(p.pid, (added.has(p.player) ? '+ ' : '') + p.player, p.nba + (p.mpg ? ' · ' + p.mpg + ' mpg' : '')), td(p.games), td(blank(p.min) ? '—' : p.min), td(p.pts), td(p.reb), td(p.ast), td(p.stl), td(p.tpm), td(f3(p.fg)), td(f3(p.ft))); return tr; }), 'Nobody left to play this week.');
+      fill('pred-players', rows.map((p) => { const tr = el('tr'); if (added.has(p.player)) tr.className = 'sh-added'; tr.append(playerCell(p.pid, (added.has(p.player) ? '+ ' : '') + p.player, p.nba + (p.mpg ? ' · ' + p.mpg + ' mpg' : '') + (p.mnote ? ' · ' + p.mnote : '')), td(p.games), td(blank(p.min) ? '—' : p.min), td(p.pts), td(p.reb), td(p.ast), td(p.stl), td(p.tpm), td(f3(p.fg)), td(f3(p.ft))); return tr; }), 'Nobody left to play this week.');
     };
     for (const b of document.querySelectorAll('.sh-seg-btn[data-pred]')) b.onclick = () => { predSide = b.dataset.pred; drawPred(); };
     for (const b of document.querySelectorAll('.sh-seg-btn[data-pred-roster]')) b.onclick = () => { predRoster = b.dataset.predRoster; drawPred(); };
@@ -825,7 +825,7 @@
     const roster = sortRows(T.roster);
     fill('roster-body', roster.map((p) => {
       const tr = el('tr'); const v = valueCell(p.value); if (p.trend === 'up') v.textContent += ' ▲'; else if (p.trend === 'down') v.textContent += ' ▼';
-      tr.append(playerCell(p.pid, p.player, [p.nba, p.pos, p.note === 'IR' ? 'IR' : p.inj].filter(Boolean).join(' · ')), td(f1(p.min)), td(f1(p.pts)), td(f1(p.reb)), td(f1(p.ast)), td(f1(p.stl)), td(f1(p.tpm)), td(f3(p.fg)), td(f3(p.ft)), v); return tr;
+      tr.append(playerCell(p.pid, p.player, [p.nba, p.pos, p.note === 'IR' ? 'IR' : p.inj, p.mnote].filter(Boolean).join(' · ')), td(f1(p.min)), td(f1(p.pts)), td(f1(p.reb)), td(f1(p.ast)), td(f1(p.stl)), td(f1(p.tpm)), td(f3(p.fg)), td(f3(p.ft)), v); return tr;
     }));
     dl('injuries', sortRows(T.injuries), 'status', (r) => r.player + ': ' + r.note, true, 'Everyone is healthy.');
     if (now.week) { $('gw0').textContent = 'Wk ' + now.week; $('gw1').textContent = 'Wk ' + (now.week + 1); $('gw2').textContent = 'Wk ' + (now.week + 2); }
@@ -839,7 +839,7 @@
     const pick = (re) => todays.filter((r) => re.test(r.label));
     dl('waiver-summary', [...pick(/^adds?$/i), ...pick(/do now|add|swap|stream/i).filter((r) => !/^adds?$/i.test(r.label))], 'label', (r) => r.text, false, 'No pickup suggested right now.');
     details('moves-due', sortRows(T.moves).filter((m) => m.kind !== 'Trade'), 'kind', 'k-', 'move', (m) => m.why, 'No moves needed right now.');
-    fill('waivers-body', sortRows(T.waivers).slice(0, 5).map((p) => { const tr = el('tr'); tr.append(playerCell(p.pid, p.player, p.nba + (p.status === 'Waivers' ? ' · waivers' : ' · free agent')), td(p.days, 'sh-l'), td(f1(p.min)), td(f1(p.pts)), td(f1(p.reb)), td(f1(p.ast)), td(f1(p.tpm)), valueCell(p.value)); return tr; }));
+    fill('waivers-body', sortRows(T.waivers).slice(0, 5).map((p) => { const tr = el('tr'); tr.append(playerCell(p.pid, p.player, p.nba + (p.status === 'Waivers' ? ' · waivers' : ' · free agent') + (p.mnote ? ' · ' + p.mnote : '')), td(p.days, 'sh-l'), td(f1(p.min_exp ?? p.min)), td(f1(p.pts)), td(f1(p.reb)), td(f1(p.ast)), td(f1(p.tpm)), valueCell(p.value)); return tr; }));
 
     // Trades
     details('moves-trade', sortRows(T.moves).filter((m) => m.kind === 'Trade'), 'kind', 'k-', 'move', (m) => m.detail || m.why, 'No trade that clearly helps both sides this week.');
