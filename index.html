@@ -897,7 +897,7 @@
           const tbl = el('table', undefined, 'sh-table sh-trade-table'); const thead = el('thead'); const hr = el('tr'); hr.append(el('th', 'Player', 'sh-l'));
           for (const [lab, k] of TCOLS) { const th = el('th', lab); if (CATOF[k] && PUNTS.has(CATOF[k])) th.className = 'sh-punt-col'; hr.append(th); } thead.append(hr); tbl.append(thead);
           const tb = el('tbody');
-          const prow = (p) => { const tr = el('tr'); const r = p[tradeSpan]; const sub = [p.nba, p.pos, p.role === 'drop' ? 'you drop' : p.role === 'add' ? 'free-agent pickup' : '', p.inj, tradeSpan === 'season' && p.mnote && !matchMedia('(max-width: 640px)').matches ? p.mnote : ''].filter(Boolean).join(' · ');
+          const prow = (p) => { const tr = el('tr'); const r = p[tradeSpan]; const sub = [p.nba, p.pos, p.draft, p.role === 'drop' ? 'you drop' : p.role === 'add' ? 'free-agent pickup' : '', p.inj, tradeSpan === 'season' && p.mnote && !matchMedia('(max-width: 640px)').matches ? p.mnote : ''].filter(Boolean).join(' · ');
             tr.append(playerCell(p.pid, p.player, sub)); for (const [, k] of TCOLS) { const c = td(cellVal(r, k)); if (CATOF[k] && PUNTS.has(CATOF[k])) c.classList.add('sh-punt-col'); tr.append(c); } return tr; };
           const section = (label, list, cls) => { const tr = el('tr', undefined, 'sh-trade-sec ' + cls); const c = el('td', label); const rest = el('td', ''); rest.textContent = ''; rest.colSpan = TCOLS.length; tr.append(c, rest); tb.append(tr); list.forEach((p) => tb.append(prow(p))); };
           section('You give', C.give, 'give'); section('You get', C.get, 'get');
