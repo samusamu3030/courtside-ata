@@ -323,7 +323,7 @@ window.GEN = async function (opts = {}) {
     const faPool = fa.filter((e) => e.status === 'FREEAGENT' && ['ACTIVE', 'DAY_TO_DAY'].includes(e.player.injuryStatus) && !AVOID.has(e.player.fullName)).map((e) => { const p = e.player; const s = split(p, '00' + SEASON), l7 = split(p, '01' + SEASON); if (!s || s.gp < 3) return null; const m = l7 && l7.gp ? l7.a[40] : s.a[40]; if (!(m >= 21)) return null; const ln = line(p);
       return { n: p.fullName, pt: p.proTeamId, inj: p.injuryStatus, slot: 0, s: ln, v: val(ln, punts), p: play[p.injuryStatus] ?? 0.5, raw: p, m, gl: gl(p.proTeamId, restSp), gn: gl(p.proTeamId, nextSp) }; }).filter(Boolean);
     const faTxt = (f, extra) => `${f.n} (${abbr[f.pt]}, ${Math.round(f.m)} min${extra ? ', ' + extra : ''}, ${f.gl} game${f.gl === 1 ? '' : 's'} left)`;
-    const vTxt = (v) => 'value ' + (v >= 0 ? '+' : '') + (+v).toFixed(1);
+    const vTxt = (v) => { const r = Math.round(v * 10) / 10; return 'value ' + (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r).toFixed(1); };
     const drag = dragX ? (() => { const bad = contrib(dragX).filter((p) => p[1] < -0.2).reverse().slice(0, 2).map((p) => p[0]); const rep = faPool.filter((f) => f.v > dragX.v + 0.5).sort((a, b) => b.v - a.v)[0];
       return { player: dragX.n, pid: dragX.raw.id, nba: abbr[dragX.pt], value: f1(dragX.v), line: (bad.length ? bad : contrib(dragX).slice(-2).map((p) => p[0])).map((c) => catTxt(c, dragX.s)).join(' · '), why: `${f1(dragX.s[40])} minutes a night but the lowest value of the healthy regulars in this build (${dragX.v > 0 ? '+' : ''}${f1(dragX.v)})${bad.length ? `; he hurts ${list(bad)}` : ''}.${rep ? ` ${rep.n} (${abbr[rep.pt]}) is a free agent rated ${rep.v > 0 ? '+' : ''}${f1(rep.v)}.` : ' No free agent is clearly better, so he can stay as a bench body.'}` }; })() : null;
     const tips = [];
@@ -366,12 +366,13 @@ window.GEN = async function (opts = {}) {
     const left4 = (x) => (x.v + 3) * x.p * gl(x.pt, restSp);
     // First, bring back anyone sitting in IR who is no longer listed out (no add needed, just a drop)
     for (const x of me.filter((y) => y.slot === 13 && y.inj !== 'OUT')) {
-      const back = { ...x, slot: 0, p: play[x.inj] ?? 0.5 }; const dropC = cur.length >= ACTIVE_MAX ? cur.filter((y) => y.v < 2).sort((a, b) => left4(a) - left4(b))[0] : null;
+      const back = { ...x, slot: 0, p: play[x.inj] ?? 0.5 }; const dropC = cur.length >= ACTIVE_MAX ? cur.filter((y) => y.inj !== 'OUT').sort((a, b) => a.v - b.v)[0] : null;
       if (cur.length >= ACTIVE_MAX && !dropC) continue; cur = [...cur.filter((y) => y !== dropC), back];
       winNow = restSp.length ? sim(cur, om, restSp, 1200, bMe, bOpp).win : null; addLog.push({ add: x.n, nba: abbr[x.pt], drop: dropC ? dropC.n : null, games: gl(x.pt, restSp), win: winNow, ir: true }); }
     if (restSp.length) for (let k = 0; k < Math.min(2, left); k++) {
       const cands = faPool.filter((f) => f.gl > 0 && !cur.some((x) => x.n === f.n)).sort((a, b) => (b.v + 3) * b.gl - (a.v + 3) * a.gl).slice(0, 5);
-      const dropC = cur.length >= ACTIVE_MAX ? cur.filter((x) => !addLog.some((a) => a.add === x.n) && x.v < 2).sort((a, b) => left4(a) - left4(b))[0] : null;
+      // only fringe players (season value under +0.5 in this build) are dropped for a streamer
+      const dropC = cur.length >= ACTIVE_MAX ? cur.filter((x) => !addLog.some((a) => a.add === x.n) && x.v < 0.5 && x.slot !== 13).sort((a, b) => left4(a) - left4(b))[0] : null;
       if (cur.length >= ACTIVE_MAX && !dropC) break;
       let best = null; for (const f of cands) { const r2 = [...cur.filter((x) => x !== dropC), f]; const w = sim(r2, om, restSp, 1200, bMe, bOpp).win; if (!best || w > best.w) best = { f, w, r2 }; }
       if (!best || best.w < winNow + 1) break;
