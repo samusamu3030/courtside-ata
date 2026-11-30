@@ -372,7 +372,7 @@ window.GEN = async function (opts = {}) {
     if (restSp.length) for (let k = 0; k < Math.min(2, left); k++) {
       const cands = faPool.filter((f) => f.gl > 0 && !cur.some((x) => x.n === f.n)).sort((a, b) => (b.v + 3) * b.gl - (a.v + 3) * a.gl).slice(0, 5);
       // only fringe players (season value under +0.5 in this build) are dropped for a streamer
-      const dropC = cur.length >= ACTIVE_MAX ? cur.filter((x) => !addLog.some((a) => a.add === x.n) && x.v < 0.5 && x.slot !== 13).sort((a, b) => left4(a) - left4(b))[0] : null;
+      const dropC = cur.length >= ACTIVE_MAX ? cur.filter((x) => !addLog.some((a) => a.add === x.n) && x.v < 0.5 && x.slot !== 13 && (ADP[x.n] ?? 170) >= 120 && (CR[x.n] ?? 250) > 120).sort((a, b) => left4(a) - left4(b))[0] : null;
       if (cur.length >= ACTIVE_MAX && !dropC) break;
       let best = null; for (const f of cands) { const r2 = [...cur.filter((x) => x !== dropC), f]; const w = sim(r2, om, restSp, 1200, bMe, bOpp).win; if (!best || w > best.w) best = { f, w, r2 }; }
       if (!best || best.w < winNow + 1) break;
