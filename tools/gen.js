@@ -28,6 +28,10 @@ window.GEN = async function (opts = {}) {
   const FROM = Math.max(opts.fromSp || CUR, WEEKS[WEEK][0]);              // first day still to be played
   const d = await F(B + `?view=mRoster&view=mTeam&view=mMatchup&view=mMatchupScore&scoringPeriodId=${Math.max(CUR, WEEKS[WEEK][0])}`);
   const fa = (await F(B + '?view=kona_player_info', { 'x-fantasy-filter': JSON.stringify({ players: { filterStatus: { value: ['FREEAGENT', 'WAIVERS'] }, limit: 400, sortPercOwned: { sortPriority: 1, sortAsc: false } } }) })).players;
+  // Draft position for each player (shown on trade cards), e.g. "Drafted R3 · #30 of 168"
+  const PICKS = ((await F(B + '?view=mDraftDetail').catch(() => ({}))).draftDetail?.picks || []).filter((k) => k.playerId > 0);
+  const DRAFT = Object.fromEntries(PICKS.map((k) => [k.playerId, k]));
+  const draftNote = (pid) => { const k = DRAFT[pid]; return k ? `Drafted R${k.roundId} · #${k.overallPickNumber} of ${PICKS.length}` : (PICKS.length ? 'Undrafted' : ''); };
   const all = await F(`/apis/v3/games/fba/seasons/${SEASON}/players?view=players_wl`, { 'x-fantasy-filter': JSON.stringify({ filterActive: { value: true } }) });
   const pname = Object.fromEntries(all.map((p) => [p.id, p.fullName]));
   const names = Object.fromEntries(d.teams.map((t) => [t.id, t.name.replace(/\s+/g, ' ').trim()]));
@@ -247,7 +251,7 @@ window.GEN = async function (opts = {}) {
     // Side-by-side stats for the trade cards: season and last 7 days, per player
     const pack = (a, gp) => a ? { gp, min: f1(a[40]), pts: f1(a[0]), reb: f1(a[6]), ast: f1(a[3]), stl: f1(a[2]), blk: f1(a[1]), tpm: f1(a[17]), to: f1(a[11]), fgm: f1(a[13]), fga: f1(a[14]), ftm: f1(a[15]), fta: f1(a[16]), value: f1(val(a, punts)) } : null;
     const statPack = (x, role) => { const p = x.raw; const s = split(p, '00' + SEASON), l7 = split(p, '01' + SEASON);
-      return { player: x.n, pid: p.id, nba: abbr[x.pt], pos: pos(p), role, inj: x.inj === 'ACTIVE' ? '' : (x.inj || '').replace(/_/g, ' ').toLowerCase(), mnote: MINNOTE[p.id] || '', min_exp: f1(EXPMIN[p.id]), season: pack(s && s.gp ? s.a : null, s?.gp || 0), l7: pack(l7 && l7.gp ? l7.a : null, l7?.gp || 0) }; };
+      return { player: x.n, pid: p.id, nba: abbr[x.pt], pos: pos(p), role, inj: x.inj === 'ACTIVE' ? '' : (x.inj || '').replace(/_/g, ' ').toLowerCase(), mnote: MINNOTE[p.id] || '', min_exp: f1(EXPMIN[p.id]), draft: draftNote(p.id), season: pack(s && s.gp ? s.a : null, s?.gp || 0), l7: pack(l7 && l7.gp ? l7.a : null, l7?.gp || 0) }; };
     const byName = (n) => Object.values(R).flat().find((x) => x.n === n) || FAPOOL.find((x) => x.n === n);
     deals.forEach((t) => {
       const other = names[t.Bid], gvN = t.gv.map((x) => x.n), gtN = t.gt.map((x) => x.n);
