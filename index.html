@@ -185,6 +185,26 @@
   .sh-predgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.25rem, 1fr)); gap: 8px; margin-bottom: 14px; }
   .sh-pred { background: var(--panel); border-radius: 12px; padding: 10px 12px; }
   .sh-pred-punt { opacity: 0.6; }
+  .sh-seg-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .sh-table tr.sh-added td { background: color-mix(in srgb, var(--ok) 12%, transparent); }
+  /* Scouting report */
+  .sh-scout-sum { margin: 0 0 10px; line-height: 1.55; }
+  .sh-scout-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .sh-tag { font-size: 0.78rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+  .sh-tag.good { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); background: color-mix(in srgb, var(--ok) 10%, transparent); }
+  .sh-tag.bad { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, transparent); background: color-mix(in srgb, var(--bad) 10%, transparent); }
+  .sh-tag.mid { color: var(--muted); }
+  .sh-tag.punt { color: var(--muted); border-style: dashed; }
+  .sh-scout-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .sh-scout-who { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; border-top: 3px solid var(--ok); display: grid; gap: 10px; align-content: start; }
+  .sh-scout-who.bad { border-top-color: var(--bad); }
+  .sh-scout-k { margin: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .sh-scout-p { display: grid; gap: 4px; }
+  .sh-scout-line { margin: 0; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+  .sh-scout-why { margin: 0; font-size: 0.85rem; color: var(--muted); line-height: 1.45; }
+  .sh-scout-tips { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 8px; }
+  .sh-scout-tips li { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); line-height: 1.5; }
+  .sh-scout-tips li.hot { border-color: color-mix(in srgb, var(--ball) 55%, transparent); background: color-mix(in srgb, var(--ball) 10%, transparent); }
   .sh-pred-top { display: flex; justify-content: space-between; align-items: baseline; }
   .sh-pred-cat { font-weight: 700; font-size: 0.85rem; }
   .sh-pred-win { font-family: var(--display); font-weight: 600; font-size: 1.15rem; }
@@ -476,6 +496,16 @@
   <section class="sh-page" id="p-overview" hidden>
     <div class="sh-hero" id="hero"></div>
     <div class="sh-card"><h2>To do</h2><dl class="sh-today" id="today-list"></dl></div>
+    <div class="sh-card"><h2>Scouting report</h2>
+      <p class="sh-scout-sum" id="scout-sum"></p>
+      <div class="sh-scout-tags" id="scout-tags"></div>
+      <div class="sh-scout-pair">
+        <div class="sh-scout-who good"><p class="sh-scout-k">Carries the team</p><div id="scout-carry"></div></div>
+        <div class="sh-scout-who bad"><p class="sh-scout-k">Not adding value</p><div id="scout-drag"></div></div>
+      </div>
+      <h3 class="sh-h3">How to get better</h3>
+      <ul class="sh-scout-tips" id="scout-tips"></ul>
+      <p class="sh-note">Ranks are season-to-date out of 12. Value is per game in this team's build (punted categories ignored). Streams are free agents with 21+ minutes.</p></div>
     <div class="sh-card"><h2>Standings</h2>
       <div class="sh-box"><table class="sh-table"><thead><tr><th>#</th><th class="sh-l">Team</th><th>W-L-T</th><th>Cat %</th></tr></thead><tbody id="standings"></tbody></table></div>
       <p class="sh-note sh-footnote">W-L-T = weekly matchups won, lost and tied. Cat % = share of single categories won across all completed weeks (each week has 9 categories; ties not counted). It breaks ties in the standings and shows how dominant a team has been.</p></div>
@@ -499,8 +529,12 @@
         <button type="button" class="sh-seg-btn" data-pred="you" aria-selected="true">Your players</button>
         <button type="button" class="sh-seg-btn" data-pred="opp" aria-selected="false">Their players</button>
       </div>
-      <p class="sh-note">Expected stats for the rest of the week: expected starts (G) × this season's per-game line.</p>
-      <div class="sh-box"><table class="sh-table"><thead><tr><th>Player</th><th>G</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>3PM</th><th>FG%</th><th>FT%</th></tr></thead><tbody id="pred-players"></tbody></table></div></div>
+      <div class="sh-seg" role="tablist" aria-label="Roster" id="pred-roster-seg">
+        <button type="button" class="sh-seg-btn" data-pred-roster="now" aria-selected="true">Current roster</button>
+        <button type="button" class="sh-seg-btn" data-pred-roster="adds" aria-selected="false">With suggested adds</button>
+      </div>
+      <p class="sh-note" id="pred-adds-note">Expected stats for the rest of the week: expected starts (G) × this season's per-game line.</p>
+      <div class="sh-box"><table class="sh-table"><thead><tr><th>Player</th><th>G</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>3PM</th><th>FG%</th><th>FT%</th></tr></thead><tbody id="pred-players"></tbody></table></div></div>
     <div class="sh-card"><h2>Lineup by day</h2><p class="sh-note">Each day locks at its first tip-off (Malaysia time).</p>
       <div class="sh-box"><table class="sh-table"><thead><tr><th>Day</th><th class="sh-l">Start</th></tr></thead><tbody id="lineup"></tbody></table></div></div>
     <details class="sh-more">
@@ -753,12 +787,33 @@
     }));
     const PR = T.predicted || { you: [], opp: [] };
     $('pred-note').textContent = 'Where each category should end up by Sunday' + (PR.days_left != null ? ' (' + PR.days_left + ' game days left)' : '') + '. The bar is your share; win % comes from simulating the rest of the week.';
-    const drawPred = (side) => {
-      for (const b of document.querySelectorAll('.sh-seg-btn[data-pred]')) b.setAttribute('aria-selected', String(b.dataset.pred === side));
-      fill('pred-players', (PR[side] || []).map((p) => { const tr = el('tr'); tr.append(playerCell(p.pid, p.player, p.nba), td(p.games), td(p.pts), td(p.reb), td(p.ast), td(p.stl), td(p.tpm), td(f3(p.fg)), td(f3(p.ft))); return tr; }), 'Nobody left to play this week.');
+    const WA = PR.with_adds || null; let predSide = 'you', predRoster = 'now';
+    const drawPred = () => {
+      for (const b of document.querySelectorAll('.sh-seg-btn[data-pred]')) b.setAttribute('aria-selected', String(b.dataset.pred === predSide));
+      for (const b of document.querySelectorAll('.sh-seg-btn[data-pred-roster]')) { b.setAttribute('aria-selected', String(b.dataset.predRoster === predRoster)); b.disabled = predSide === 'opp' || !WA; }
+      const useAdds = predSide === 'you' && predRoster === 'adds' && WA;
+      const rows = useAdds ? WA.you : (PR[predSide] || []);
+      const added = new Set(useAdds ? WA.moves.map((m) => m.add) : []);
+      const total = rows.reduce((s, r) => s + (Number(r.min) || 0), 0);
+      let note = 'Expected rest-of-week stats: expected starts (G) × per-game line. MIN = expected minutes in your starting lineup' + (total ? ' (' + total.toLocaleString('en') + ' in all' + (predSide === 'you' && PR.min_opp ? ' vs their ' + PR.min_opp.toLocaleString('en') : '') + ')' : '') + '.';
+      if (predSide === 'you' && predRoster === 'adds' && WA) note = WA.moves.length
+        ? 'With ' + WA.moves.map((m) => (m.drop ? 'drop ' + m.drop + ', ' : '') + (m.ir ? 'activate ' + m.add + ' from IR' : 'add ' + m.add) + ' (' + m.nba + ', ' + m.games + ' games left)').join('; then ') + ': win chance ' + WA.win_before + '% → ' + WA.win_after + '%, ' + total.toLocaleString('en') + ' expected minutes (now ' + (PR.min_you || 0).toLocaleString('en') + '). New players are marked +.'
+        : 'No pickup raises this week\'s win chance by 2 points or more (' + (WA.adds_left ?? 0) + ' adds left), so the roster stays as is: ' + total.toLocaleString('en') + ' expected minutes.';
+      $('pred-adds-note').textContent = note;
+      fill('pred-players', rows.map((p) => { const tr = el('tr'); if (added.has(p.player)) tr.className = 'sh-added'; tr.append(playerCell(p.pid, (added.has(p.player) ? '+ ' : '') + p.player, p.nba + (p.mpg ? ' · ' + p.mpg + ' mpg' : '')), td(p.games), td(blank(p.min) ? '—' : p.min), td(p.pts), td(p.reb), td(p.ast), td(p.stl), td(p.tpm), td(f3(p.fg)), td(f3(p.ft))); return tr; }), 'Nobody left to play this week.');
     };
-    for (const b of document.querySelectorAll('.sh-seg-btn[data-pred]')) b.onclick = () => drawPred(b.dataset.pred);
-    drawPred('you');
+    for (const b of document.querySelectorAll('.sh-seg-btn[data-pred]')) b.onclick = () => { predSide = b.dataset.pred; drawPred(); };
+    for (const b of document.querySelectorAll('.sh-seg-btn[data-pred-roster]')) b.onclick = () => { predRoster = b.dataset.predRoster; drawPred(); };
+    drawPred();
+    // Scouting report (Overview)
+    const SC = T.scout || null;
+    $('scout-sum').textContent = SC ? SC.summary : 'Scouting report appears after the next update.';
+    const tag = (txt, cls) => el('span', txt, 'sh-tag ' + cls);
+    fill('scout-tags', SC ? [...SC.strengths.map((c) => tag('Strong · ' + c.cat + ' ' + ord(c.rank), 'good')), ...(SC.middle || []).map((c) => tag(c.cat + ' ' + ord(c.rank), 'mid')), ...SC.weaknesses.map((c) => tag('Weak · ' + c.cat + ' ' + ord(c.rank), 'bad')), ...SC.punts.map((c) => tag('Punt · ' + c.cat + ' ' + ord(c.rank), 'punt'))] : []);
+    const whoCard = (p) => { const d = el('div', undefined, 'sh-scout-p'); const top = el('div', undefined, 'sh-player-in'); const t = el('div'); t.append(el('strong', p.player), el('div', p.nba + ' · value ' + (p.value > 0 ? '+' : '') + p.value, 'sh-lock')); top.append(headshot(p.pid), t); d.append(top); if (p.line) d.append(el('p', p.line, 'sh-scout-line')); d.append(el('p', p.why, 'sh-scout-why')); return d; };
+    fill('scout-carry', SC ? SC.carry.map(whoCard) : []);
+    fill('scout-drag', SC && SC.drag ? [whoCard(SC.drag)] : [], 'Every healthy regular adds value.');
+    fill('scout-tips', SC ? sortRows(SC.tips).map((t) => { const li = el('li', undefined, t.hot ? 'hot' : ''); li.append(el('strong', (t.hot ? '🔥 ' : '') + t.label), el('span', ' ' + t.text)); return li; }) : []);
     fill('lineup', sortRows(T.lineup).map((r) => { const tr = el('tr'); const played = r.lock_myt === 'Played'; if (played) tr.className = 'sh-punt'; const dc = td(String(r.day).replace(/^(\w{3}) \w{3} (\d+)$/, '$1 $2')); if (!played) dc.append(el('div', 'locks ' + r.lock_myt, 'sh-lock')); tr.append(dc, td(played ? 'Played' : (r.lineup + (Number(r.open_slots) ? ' · ' + r.open_slots + ' open' : '')), 'sh-l sh-wrap')); return tr; }));
     fill('daygrid', sortRows(T.daygrid).map((r) => { const tr = el('tr'); tr.append(td(r.day), td(r.you_games), td(r.you_open, Number(r.you_open) >= 4 ? 'sh-up' : ''), td(r.opp_games), td(r.opp_open)); return tr; }));
     $('nextweek-title').textContent = T.nextweek_title || 'Next week';
