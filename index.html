@@ -187,6 +187,28 @@
   .sh-pred-punt { opacity: 0.6; }
   .sh-seg-btn:disabled { opacity: 0.45; cursor: not-allowed; }
   .sh-table tr.sh-added td { background: color-mix(in srgb, var(--ok) 12%, transparent); }
+  /* Trade options */
+  .sh-trades { display: grid; gap: 14px; margin-top: 12px; }
+  .sh-trade { border: 1px solid var(--line); border-radius: 14px; padding: 12px; border-left: 5px solid var(--team); display: grid; gap: 10px; min-width: 0; }
+  .sh-trade-head { display: grid; gap: 6px; }
+  .sh-trade-num { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .sh-trade-title { margin: 0; font-size: 1.02rem; line-height: 1.35; }
+  .sh-trade-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sh-trade-table th, .sh-trade-table td { white-space: nowrap; }
+  .sh-trade-table .sh-player { min-width: 11rem; }
+  .sh-trade-table th:first-child, .sh-trade-table td:first-child { position: sticky; left: 0; z-index: 1; background: var(--card); }
+  @media (max-width: 640px) {
+    .sh-trade-table .sh-player, .sh-trade-table td:first-child, .sh-trade-table th:first-child { min-width: 0; width: 8.2rem; max-width: 8.2rem; white-space: normal; }
+    .sh-trade-table .sh-player .sh-face { display: none; }
+    .sh-trade-table .sh-player .sh-lock { font-size: 0.68rem; line-height: 1.3; }
+  }
+  .sh-trade-sec td { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-top: 10px; text-align: left; }
+  .sh-trade-sec.give td { color: var(--bad); } .sh-trade-sec.get td { color: var(--ok); }
+  .sh-trade-tot td { font-weight: 600; border-top: 1px solid var(--line); }
+  .sh-trade-net td { font-weight: 700; border-top: 2px solid var(--fg); }
+  .sh-punt-col { opacity: 0.45; }
+  .sh-trade-more summary { cursor: pointer; font-weight: 600; }
+  .sh-trade-more ul { margin: 8px 0 0; padding-left: 1.1rem; display: grid; gap: 4px; color: var(--muted); font-size: 0.9rem; }
   /* Scouting report */
   .sh-scout-sum { margin: 0 0 10px; line-height: 1.55; }
   .sh-scout-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
@@ -566,7 +588,14 @@
   </section>
 
   <section class="sh-page" id="p-trades" hidden>
-    <div class="sh-card"><h2>Trade ideas</h2><p class="sh-note">Ideas from the numbers. Tap for details.</p><div class="sh-moves" id="moves-trade"></div></div>
+    <div class="sh-card"><h2>Trade ideas</h2>
+      <p class="sh-note">Up to 5 options, best first. Each table puts what you give next to what you get, per game, with the net change at the bottom. Green helps you, red hurts; punted categories are greyed out.</p>
+      <div class="sh-seg" role="tablist" aria-label="Stats period">
+        <button type="button" class="sh-seg-btn" data-trade-span="season" aria-selected="true">Season</button>
+        <button type="button" class="sh-seg-btn" data-trade-span="l7" aria-selected="false">Last 7 days</button>
+      </div>
+      <div class="sh-trades" id="trade-cards"></div>
+    </div>
     <details class="sh-more">
       <summary>Trade fit with each team</summary>
       <div class="sh-page">
@@ -842,7 +871,55 @@
     fill('waivers-body', sortRows(T.waivers).slice(0, 5).map((p) => { const tr = el('tr'); tr.append(playerCell(p.pid, p.player, p.nba + (p.status === 'Waivers' ? ' · waivers' : ' · free agent') + (p.mnote ? ' · ' + p.mnote : '')), td(p.days, 'sh-l'), td(f1(p.min_exp ?? p.min)), td(f1(p.pts)), td(f1(p.reb)), td(f1(p.ast)), td(f1(p.tpm)), valueCell(p.value)); return tr; }));
 
     // Trades
-    details('moves-trade', sortRows(T.moves).filter((m) => m.kind === 'Trade'), 'kind', 'k-', 'move', (m) => m.detail || m.why, 'No trade that clearly helps both sides this week.');
+    // Trade options: side-by-side per-game comparison, season or last 7 days
+    const TR = sortRows(T.moves).filter((m) => m.kind === 'Trade').slice(0, 5);
+    const PUNTS = new Set(T.punts || []);
+    const TCOLS = [['GP', 'gp'], ['MIN', 'min'], ['PTS', 'pts'], ['REB', 'reb'], ['AST', 'ast'], ['STL', 'stl'], ['BLK', 'blk'], ['3PM', 'tpm'], ['TO', 'to'], ['FG%', 'fg'], ['FT%', 'ft'], ['Value', 'value']];
+    const CATOF = { pts: 'PTS', reb: 'REB', ast: 'AST', stl: 'STL', blk: 'BLK', tpm: '3PM', to: 'TO', fg: 'FG%', ft: 'FT%' };
+    let tradeSpan = 'season';
+    const sumSide = (rows) => { const o = {}; const ok = rows.filter(Boolean); if (!ok.length) return null; for (const k of ['min', 'pts', 'reb', 'ast', 'stl', 'blk', 'tpm', 'to', 'fgm', 'fga', 'ftm', 'fta', 'value']) o[k] = ok.reduce((s, r) => s + (Number(r[k]) || 0), 0); o.fg = o.fga ? o.fgm / o.fga : null; o.ft = o.fta ? o.ftm / o.fta : null; return o; };
+    const cellVal = (r, k) => { if (!r) return '—'; if (k === 'fg' || k === 'ft') { const v = r[k] != null ? r[k] : (r[k + 'a'] ? r[k + 'm'] / r[k + 'a'] : null); return v == null ? '—' : f3(v); } if (k === 'gp') return r.gp ?? '—'; const v = r[k]; return blank(v) ? '—' : (Math.round(Number(v) * 10) / 10).toString(); };
+    const drawTrades = () => {
+      for (const b of document.querySelectorAll('.sh-seg-btn[data-trade-span]')) b.setAttribute('aria-selected', String(b.dataset.tradeSpan === tradeSpan));
+      fill('trade-cards', TR.map((m, i) => {
+        const card = el('article', undefined, 'sh-trade');
+        const head = el('div', undefined, 'sh-trade-head');
+        head.append(el('span', 'Option ' + (i + 1), 'sh-trade-num'), el('h3', m.move, 'sh-trade-title'));
+        const badges = el('div', undefined, 'sh-trade-badges');
+        if (m.gain_pct != null) badges.append(el('span', (m.gain_pct >= 0 ? '+' : '') + m.gain_pct + '% production (2 weeks)', 'sh-tag good'));
+        if (m.lg_before != null) badges.append(el('span', 'Wins vs league ' + (m.lg_when === 'next week' ? 'next week' : 'this week') + ': ' + m.lg_before + '% → ' + m.lg_after + '%', 'sh-tag ' + (m.lg_after - m.lg_before >= 2 ? 'good' : 'mid')));
+        if (m.next_before != null) badges.append(el('span', 'Next opponent: ' + m.next_before + '% → ' + m.next_after + '%', 'sh-tag mid'));
+        if (m.their_pct != null) badges.append(el('span', 'For them: ' + (m.their_pct >= 0 ? '+' : '') + m.their_pct + '%', 'sh-tag mid'));
+        if (m.weak) badges.append(el('span', m.lg_after != null && m.lg_after < m.lg_before ? 'Helps later, not this week' : 'Marginal', 'sh-tag punt'));
+        head.append(badges); card.append(head);
+        const C = m.cmp;
+        if (C) {
+          const tbl = el('table', undefined, 'sh-table sh-trade-table'); const thead = el('thead'); const hr = el('tr'); hr.append(el('th', 'Player', 'sh-l'));
+          for (const [lab, k] of TCOLS) { const th = el('th', lab); if (CATOF[k] && PUNTS.has(CATOF[k])) th.className = 'sh-punt-col'; hr.append(th); } thead.append(hr); tbl.append(thead);
+          const tb = el('tbody');
+          const prow = (p) => { const tr = el('tr'); const r = p[tradeSpan]; const sub = [p.nba, p.pos, p.role === 'drop' ? 'you drop' : p.role === 'add' ? 'free-agent pickup' : '', p.inj, tradeSpan === 'season' && p.mnote && !matchMedia('(max-width: 640px)').matches ? p.mnote : ''].filter(Boolean).join(' · ');
+            tr.append(playerCell(p.pid, p.player, sub)); for (const [, k] of TCOLS) { const c = td(cellVal(r, k)); if (CATOF[k] && PUNTS.has(CATOF[k])) c.classList.add('sh-punt-col'); tr.append(c); } return tr; };
+          const section = (label, list, cls) => { const tr = el('tr', undefined, 'sh-trade-sec ' + cls); const c = el('td', label); const rest = el('td', ''); rest.textContent = ''; rest.colSpan = TCOLS.length; tr.append(c, rest); tb.append(tr); list.forEach((p) => tb.append(prow(p))); };
+          section('You give', C.give, 'give'); section('You get', C.get, 'get');
+          const sg = sumSide(C.give.map((p) => p[tradeSpan])), sa = sumSide(C.get.map((p) => p[tradeSpan]));
+          const tot = (label, r, cls) => { const tr = el('tr', undefined, 'sh-trade-tot ' + cls); tr.append(el('td', label, 'sh-l')); for (const [, k] of TCOLS) { const c = td(k === 'gp' ? '' : cellVal(r, k)); if (CATOF[k] && PUNTS.has(CATOF[k])) c.classList.add('sh-punt-col'); tr.append(c); } tb.append(tr); };
+          tot('Total given', sg, 'give'); tot('Total received', sa, 'get');
+          if (sg && sa) { const tr = el('tr', undefined, 'sh-trade-net'); tr.append(el('td', 'Net for you', 'sh-l'));
+            for (const [, k] of TCOLS) { if (k === 'gp') { tr.append(td('')); continue; }
+              let dlt = k === 'fg' || k === 'ft' ? (sa[k] != null && sg[k] != null ? sa[k] - sg[k] : null) : (sa[k] - sg[k]);
+              const c = td(dlt == null ? '—' : (k === 'fg' || k === 'ft' ? (dlt >= 0 ? '+' : '−') + Math.abs(dlt).toFixed(3).replace(/^0/, '') : (dlt >= 0 ? '+' : '−') + Math.abs(Math.round(dlt * 10) / 10)));
+              const better = dlt == null || Math.abs(dlt) < (k === 'fg' || k === 'ft' ? 0.003 : 0.15) ? 0 : (k === 'to' ? -Math.sign(dlt) : Math.sign(dlt));
+              if (CATOF[k] && PUNTS.has(CATOF[k])) c.classList.add('sh-punt-col'); else if (k !== 'min' && better) c.classList.add(better > 0 ? 'sh-up' : 'sh-down');
+              tr.append(c); } tb.append(tr); }
+          tbl.append(tb); const box = el('div', undefined, 'sh-box'); box.append(tbl); card.append(box);
+          if (tradeSpan === 'l7' && [...C.give, ...C.get].some((p) => !p.l7)) card.append(el('p', 'Players with no games in the last 7 days show a dash.', 'sh-note'));
+        }
+        const more = el('details', undefined, 'sh-trade-more'); more.append(el('summary', 'Full breakdown')); const ul = el('ul'); (m.detail || [m.why]).forEach((x) => ul.append(el('li', x))); more.append(ul); card.append(more);
+        return card;
+      }), 'No trade that clearly helps both sides this week.');
+    };
+    for (const b of document.querySelectorAll('.sh-seg-btn[data-trade-span]')) b.onclick = () => { tradeSpan = b.dataset.tradeSpan; drawTrades(); };
+    drawTrades();
     fill('profiles', sortRows(T.profiles).map((r) => { const tr = el('tr'); tr.append(td(r.team), pill(r.fit), td(r.they_need, 'sh-l'), td(r.they_spare, 'sh-l')); return tr; }));
   };
 
