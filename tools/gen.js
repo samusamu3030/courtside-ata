@@ -349,9 +349,9 @@ window.GEN = async function (opts = {}) {
     tips.push({ label: 'Punts', text: punts.length ? `Punting ${list(punts.map(rkTxt))}. Don't spend adds on them.${punts.some((c) => ri(c) <= 8) ? ` ${punts.filter((c) => ri(c) <= 8).join(' and ')} is still mid-pack, so it can be won in a light week without trying.` : ''}` : `No punt: nothing ranks 10th or worse. ${sWeak.length ? `If one category keeps losing, ${sWeak[0]} is the natural punt.` : 'Keep contesting all nine.'}` });
     const firstDeal = moves.find((m) => m.kind === 'Trade' && m.gain_pct != null);
     if (firstDeal) tips.push({ label: 'Trade idea', text: `${firstDeal.move}: about +${firstDeal.gain_pct}% production over the next two weeks. Details on the Trades tab.` });
-    const pos = [...standings].sort((a, b) => (b.W + b.T / 2) - (a.W + a.T / 2) || b.cat_pct - a.cat_pct).findIndex((s) => s.team === tn) + 1;
+    const place = [...standings].sort((a, b) => (b.W + b.T / 2) - (a.W + a.T / 2) || b.cat_pct - a.cat_pct).findIndex((s) => s.team === tn) + 1;
     const scout = {
-      summary: [`${tn} is ${rec(id)} (${ordN(pos)} of 12).`,
+      summary: [`${tn} is ${rec(id)} (${ordN(place)} of 12).`,
         sStrong.length ? `Built on ${list(sStrong.map(rkTxt))}.` : 'No category in the top 4 yet.',
         sWeak.length ? `Weak spots: ${list(sWeak.map(rkTxt))}.` : '',
         sMid.length ? `Middle of the pack: ${list(sMid.map(rkTxt))}.` : '',
