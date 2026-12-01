@@ -2,16 +2,69 @@
     "news":  [
                  {
                      "p":  [
-                               "Cade Cunningham",
                                "Damian Lillard",
                                "Deni Avdija",
-                               "Myles Turner"
+                               "Cade Cunningham",
+                               "Jaime Jaquez Jr."
                            ],
-                     "source":  "NBA injury report + Basketball Monster (Dec 1)",
-                     "headline":  "Cade doubtful; Lillard and Avdija (quad) questionable; Turner out",
+                     "source":  "NBA injury report, 9:00 AM ET (Dec 1)",
+                     "headline":  "Lillard OUT Tuesday; Avdija questionable (quad); Jaquez sat Monday",
                      "verdict":  "FYI",
-                     "detail":  "Basketball Monster lists Cunningham as doubtful after he missed Sunday. Avdija left Sunday\u0027s game with a right quad contusion and is questionable with Lillard (calf) for Portland\u0027s Tuesday game. The official report has Myles Turner out (right knee sprain); Detroit and Portland had not filed yet.",
-                     "take":  "Leave Cade on IR unless Detroit clears him before Tue 1 Dec, 8:00 AM MYT. Lillard still has to come off IR before Wed 2 Dec, 8:00 AM MYT."
+                     "detail":  "Portland lists Lillard out (right calf) and Avdija questionable (right quad contusion) for Tuesday vs Minnesota. Jaquez missed Monday\u0027s game. Detroit\u0027s report for Wednesday isn\u0027t in yet.",
+                     "take":  "Lillard can stay on IR for now. Check Avdija before Wed 2 Dec, 8:00 AM MYT."
+                 },
+                 {
+                     "p":  [
+                               "Austin Reaves",
+                               "Jaime Jaquez Jr.",
+                               "Ryan Rollins",
+                               "Ousmane Dieng"
+                           ],
+                     "source":  "Locked On Monday recap (Dec 1)",
+                     "headline":  "Reaves is a buy-low; Rollins an add; Dieng only a flyer while Turner and Jaquez sit",
+                     "verdict":  "Agree",
+                     "detail":  "Reaves\u0027 cold stretch hides a secure role. Ryan Rollins has his big minutes back. Isaiah Joe and John Collins spot starts are streams, not holds.",
+                     "take":  "Hold Reaves. For us, Jaquez\u0027s absence means fewer counted games this week."
+                 },
+                 {
+                     "p":  [
+                               "Andrew Nembhard",
+                               "Aaron Nesmith",
+                               "Tyrese Haliburton",
+                               "Luguentz Dort",
+                               "Scoot Henderson",
+                               "Taylor Hendricks"
+                           ],
+                     "source":  "Locked On Tuesday streaming (Dec 1)",
+                     "headline":  "Haliburton\u0027s return may trim Nembhard\u0027s usage; Dort, Scoot, Hendricks play 3 in 5 nights",
+                     "verdict":  "Mixed",
+                     "detail":  "Haliburton is probable for Tuesday. Nesmith\u0027s FG% should rise; Nembhard and Ben Sheppard may lose usage. Andrew Wiggins, Max Strus and Draymond Green are streamers, not holds.",
+                     "take":  "Watch Nembhard\u0027s minutes this week before deciding anything. Dort fits our empty Friday."
+                 },
+                 {
+                     "p":  [
+                               "Brandon Ingram",
+                               "Derrick White",
+                               "Jayson Tatum",
+                               "Kyrie Irving",
+                               "Nickeil Alexander-Walker"
+                           ],
+                     "source":  "Locked On buy-low show (Dec 1)",
+                     "headline":  "Buy low: Derrick White, Ingram (carefully), Kyrie, Nickeil Alexander-Walker",
+                     "verdict":  "Mixed",
+                     "detail":  "Josh expects White\u0027s and Ingram\u0027s shooting to bounce back; Tatum ranks lower in 9-cat because of FT% and turnovers.",
+                     "take":  "Ingram was our Zero of the week at 34% shooting; the bounce-back case is real, but we\u0027d still want a discount."
+                 },
+                 {
+                     "p":  [
+                               "Kel\u0027el Ware",
+                               "Jusuf Nurkic"
+                           ],
+                     "source":  "Old Man Squad (Dec 1)",
+                     "headline":  "23 must-adds: injury replacements ranked for week 7",
+                     "verdict":  "FYI",
+                     "detail":  "Dan Besbris ranks the best fill-ins while starters are out; Nurkic and Ware lead the run.",
+                     "take":  "Both are already rostered here. Our own Depth chart tips list the fill-ins still on waivers."
                  },
                  {
                      "p":  [
@@ -309,55 +362,6 @@
                      "verdict":  "Agree",
                      "detail":  "Black’s minutes, usage and steals have jumped while Orlando is short-handed. The show expects them to drop once the roster is healthy and suggests selling for any top-70 player.",
                      "take":  "His steals rate is unlikely to last. Sell if a fair offer comes."
-                 },
-                 {
-                     "p":  [
-                               "Pascal Siakam",
-                               "Norman Powell",
-                               "Kevin Huerter",
-                               "Saddiq Bey"
-                           ],
-                     "source":  "Locked On sell list (Nov 17)",
-                     "headline":  "Sell high: Siakam, Norman Powell, Huerter and Saddiq Bey",
-                     "verdict":  "Mixed",
-                     "detail":  "Siakam’s usage should fall when Haliburton returns; Powell’s surge comes from injuries around him and hot two-point shooting; Huerter and Bey are riding unusual block and shooting numbers.",
-                     "take":  "Siakam and Powell are still useful starters, so only sell for clear value. Huerter and Bey are fine to move."
-                 },
-                 {
-                     "p":  [
-                               "Brandon Miller",
-                               "Trae Young"
-                           ],
-                     "source":  "Locked On recap (Nov 15)",
-                     "headline":  "Brandon Miller and Trae Young: slow starts, buy low",
-                     "verdict":  "Mixed",
-                     "detail":  "Both are shooting far below their career levels. The show expects the percentages to recover and lists them as buy-low targets from frustrated managers.",
-                     "take":  "Reasonable, but Miller is still ramping up after injury. Buy only at a real discount."
-                 },
-                 {
-                     "p":  [
-                               "Miles Bridges",
-                               "Josh Hart",
-                               "Daniel Gafford"
-                           ],
-                     "source":  "Locked On recap (Nov 15)",
-                     "headline":  "Bridges, Josh Hart and Gafford are losing minutes",
-                     "verdict":  "Agree",
-                     "detail":  "All three have seen their minutes drop without an injury to explain it. The show says to act decisively when minutes and production fall together.",
-                     "take":  "Bridges is down to about 21 minutes over the last week. Don’t trade a lot for him until his role steadies."
-                 },
-                 {
-                     "p":  [
-                               "Ivica Zubac",
-                               "Cameron Boozer",
-                               "Ajay Mitchell",
-                               "Rudy Gobert"
-                           ],
-                     "source":  "Locked On buy-low (Nov 16)",
-                     "headline":  "Buy low: Zubac, Boozer, Ajay Mitchell and Gobert",
-                     "verdict":  "Mixed",
-                     "detail":  "Their efficiency and minutes have dipped, but the underlying roles look stable. The show expects Boozer to finish as a top 30–40 player and Zubac back in the top 80–95.",
-                     "take":  "Good targets if a manager is fed up. Don’t overpay; the bounce-back may take weeks."
                  }
              ],
     "general":  [
@@ -469,9 +473,14 @@
                          ],
                  "fantasy":  [
                                  {
-                                     "headline":  "Cade doubtful; Lillard and Avdija questionable for Tuesday",
-                                     "detail":  "Official injury report and Basketball Monster, Dec 1.",
+                                     "headline":  "Lillard out Tuesday; Avdija questionable",
+                                     "detail":  "Official injury report, Dec 1.",
                                      "source":  "NBA injury report, Dec 1"
+                                 },
+                                 {
+                                     "headline":  "Buy low: Derrick White, Ingram, Kyrie; Reaves\u0027 slump is a window",
+                                     "detail":  "Locked On\u0027s buy-low and Monday shows.",
+                                     "source":  "Locked On, Dec 1"
                                  },
                                  {
                                      "headline":  "Nurkic and Caruso are must-adds; Kel\u0027el Ware is a must-roster while Turner is out",
@@ -584,11 +593,6 @@
                                      "headline":  "Sell high: Anthony Black, Pascal Siakam, Norman Powell, Kevin Huerter, Saddiq Bey",
                                      "detail":  "Their numbers are boosted by injuries around them or unusual shooting. Locked On suggests cashing in before they fall back.",
                                      "source":  "Locked On sell list, Nov 17"
-                                 },
-                                 {
-                                     "headline":  "Buy low: Brandon Miller, Trae Young, Cameron Boozer, Ivica Zubac, Ajay Mitchell",
-                                     "detail":  "All are shooting well below their usual levels. Expect a rebound; target them from frustrated managers.",
-                                     "source":  "Locked On, Nov 15–16"
                                  }
                              ]
              }
