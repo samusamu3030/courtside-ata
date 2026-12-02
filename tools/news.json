@@ -2,16 +2,72 @@
     "news":  [
                  {
                      "p":  [
-                               "Damian Lillard",
-                               "Deni Avdija",
                                "Cade Cunningham",
-                               "Jaime Jaquez Jr."
+                               "Jaime Jaquez Jr.",
+                               "Isaiah Joe",
+                               "Kevin Huerter"
                            ],
-                     "source":  "NBA injury report, 9:00 AM ET (Dec 1)",
-                     "headline":  "Lillard OUT Tuesday; Avdija questionable (quad); Jaquez sat Monday",
+                     "source":  "NBA injury report, 11:00 AM ET (Dec 2)",
+                     "headline":  "Cade upgraded to questionable for Wednesday; Jaquez questionable",
                      "verdict":  "FYI",
-                     "detail":  "Portland lists Lillard out (right calf) and Avdija questionable (right quad contusion) for Tuesday vs Minnesota. Jaquez missed Monday\u0027s game. Detroit\u0027s report for Wednesday isn\u0027t in yet.",
-                     "take":  "Lillard can stay on IR for now. Check Avdija before Wed 2 Dec, 8:00 AM MYT."
+                     "detail":  "Detroit lists Cunningham questionable (right knee tendinopathy) vs Memphis; Huerter is also questionable and Duren out. Milwaukee lists Jaquez questionable (right ankle impingement).",
+                     "take":  "If Cade is cleared, activate him before Thu 3 Dec, 8:00 AM MYT and drop Luke Kornet. Isaiah Joe\u0027s minutes shrink once Cade is back."
+                 },
+                 {
+                     "p":  [
+                               "Tyler Herro",
+                               "Ayo Dosunmu",
+                               "Rui Hachimura",
+                               "Alex Caruso",
+                               "Devin Vassell",
+                               "Moussa Diabate"
+                           ],
+                     "source":  "Locked On sell-high show (Dec 2)",
+                     "headline":  "Sell high: Herro, Hachimura, Dosunmu, Vassell, Diabate",
+                     "verdict":  "Agree",
+                     "detail":  "Josh says Herro\u0027s output rests on elite shooting, more minutes and inflated steals; Dosunmu\u0027s run should fade when Anthony Edwards returns; Hachimura\u0027s three-point heater won\u0027t last.",
+                     "take":  "Agree on Herro and Dosunmu: both are ours and both are playing above their season level. Shop Herro for a steady top-50 player before the regression; keep Dosunmu until Edwards\u0027 return date is known."
+                 },
+                 {
+                     "p":  [
+                               "Kris Dunn",
+                               "Sidy Cissoko",
+                               "Jaylen Wells",
+                               "Ayo Dosunmu",
+                               "Onyeka Okongwu"
+                           ],
+                     "source":  "Locked On Tuesday recap (Dec 2)",
+                     "headline":  "Dunn and Cissoko are short-lived pickups; Wells has no case to hold",
+                     "verdict":  "Mixed",
+                     "detail":  "Josh lists Okongwu as a buy-low and Dosunmu\u0027s spike as unsustainable.",
+                     "take":  "Fair for 12-team value, but Dunn still matters for our steals. Cissoko was only ever a two-game stream for empty days."
+                 },
+                 {
+                     "p":  [
+                               "Isaiah Joe",
+                               "Taylor Hendricks",
+                               "Bones Hyland",
+                               "Goga Bitadze"
+                           ],
+                     "source":  "Locked On Wednesday streaming (Dec 2)",
+                     "headline":  "No back-to-backs for the rest of the week; streaming only helps with an open slot",
+                     "verdict":  "Agree",
+                     "detail":  "The schedule flattens after Wednesday, so chunk-streaming is less useful. Hendricks is a 12-team stream while injuries open usage.",
+                     "take":  "This week is lost for us; spend expiring adds on players for week 8 once the NBA fills in the Cup-week schedule."
+                 },
+                 {
+                     "p":  [
+                               "Zach Edey",
+                               "Dejounte Murray",
+                               "Yves Missi",
+                               "Daniss Jenkins",
+                               "Derrick White"
+                           ],
+                     "source":  "Old Man Squad (Dec 2)",
+                     "headline":  "Panic list: Edey, Dejounte Murray, Missi, Daniss Jenkins, Derrick White",
+                     "verdict":  "FYI",
+                     "detail":  "Dan Besbris sorts ten struggling players into drop, hold or sell.",
+                     "take":  "None are on our roster; Derrick White is a buy-low we agree with."
                  },
                  {
                      "p":  [
@@ -319,49 +375,6 @@
                      "verdict":  "Mixed",
                      "detail":  "Zubac has fallen outside the top 150 but his role should recover. Embiid\u0027s shooting hasn\u0027t been elite; a top-25 return would be a win, though unlikely right now.",
                      "take":  "Fair on both. Zubac is a patience play; Embiid\u0027s injury history makes selling sensible."
-                 },
-                 {
-                     "p":  [
-                               "Alperen Sengun"
-                           ],
-                     "source":  "ESPN injury report (Nov 19)",
-                     "headline":  "Alperen Sengun (eye) questionable Friday",
-                     "verdict":  "FYI",
-                     "detail":  "He was hurt in Wednesday\u0027s win over Indiana and is questionable against Denver.",
-                     "take":  "Check before the Sat 8:00 AM MYT lock."
-                 },
-                 {
-                     "p":  [
-                               "Rui Hachimura",
-                               "Isaiah Jackson"
-                           ],
-                     "source":  "Locked On recap (Nov 15)",
-                     "headline":  "Rui Hachimura and Isaiah Jackson are trending out of favor",
-                     "verdict":  "Mixed",
-                     "detail":  "Josh Lloyd says neither needs to be held in standard leagues: Hachimura is shooting poorly from the field and Jackson has lost minutes.",
-                     "take":  "Fair for deep benches. Hachimura still plays about 27 minutes, so he works as a short-term fill-in, not a long hold."
-                 },
-                 {
-                     "p":  [
-                               "Wendell Carter Jr.",
-                               "Jalen Smith",
-                               "Coby White"
-                           ],
-                     "source":  "Locked On waiver show (Nov 18)",
-                     "headline":  "Wendell Carter Jr., Jalen Smith and Coby White are must-roster players",
-                     "verdict":  "Mixed",
-                     "detail":  "All three are still unowned in too many leagues according to the show. Carter brings rebounds and efficient shooting; Jalen Smith has a steady role; White adds scoring and threes.",
-                     "take":  "Agree on the roles, but Carter has cooled over the last week. Hold, don’t chase at a premium."
-                 },
-                 {
-                     "p":  [
-                               "Anthony Black"
-                           ],
-                     "source":  "Locked On sell list (Nov 17)",
-                     "headline":  "Sell Anthony Black before his minutes fade",
-                     "verdict":  "Agree",
-                     "detail":  "Black’s minutes, usage and steals have jumped while Orlando is short-handed. The show expects them to drop once the roster is healthy and suggests selling for any top-70 player.",
-                     "take":  "His steals rate is unlikely to last. Sell if a fair offer comes."
                  }
              ],
     "general":  [
@@ -473,9 +486,14 @@
                          ],
                  "fantasy":  [
                                  {
-                                     "headline":  "Lillard out Tuesday; Avdija questionable",
-                                     "detail":  "Official injury report, Dec 1.",
-                                     "source":  "NBA injury report, Dec 1"
+                                     "headline":  "Sell high: Herro, Hachimura, Dosunmu, Vassell, Diabate",
+                                     "detail":  "Locked On\u0027s sell-high show, Dec 2.",
+                                     "source":  "Locked On, Dec 2"
+                                 },
+                                 {
+                                     "headline":  "Cade questionable; Jaquez questionable",
+                                     "detail":  "Official injury report, Dec 2.",
+                                     "source":  "NBA injury report, Dec 2"
                                  },
                                  {
                                      "headline":  "Buy low: Derrick White, Ingram, Kyrie; Reaves\u0027 slump is a window",
@@ -588,11 +606,6 @@
                                      "headline":  "Must-roster: Jalen Smith, Ace Bailey, Jeremiah Fears, Moussa Diabate, Wendell Carter Jr.",
                                      "detail":  "Locked On says these players have steady roles and are still unowned in too many leagues. Fears gains most while Dejounte Murray is away from the Pelicans.",
                                      "source":  "Locked On waiver shows, Nov 15 and 18"
-                                 },
-                                 {
-                                     "headline":  "Sell high: Anthony Black, Pascal Siakam, Norman Powell, Kevin Huerter, Saddiq Bey",
-                                     "detail":  "Their numbers are boosted by injuries around them or unusual shooting. Locked On suggests cashing in before they fall back.",
-                                     "source":  "Locked On sell list, Nov 17"
                                  }
                              ]
              }
