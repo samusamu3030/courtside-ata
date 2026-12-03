@@ -3,15 +3,44 @@
                  {
                      "p":  [
                                "Cade Cunningham",
+                               "Rui Hachimura",
                                "Jaime Jaquez Jr.",
-                               "Isaiah Joe",
-                               "Kevin Huerter"
+                               "Tyrese Haliburton",
+                               "Andrew Nembhard"
                            ],
-                     "source":  "NBA injury report, 11:00 AM ET (Dec 2)",
-                     "headline":  "Cade upgraded to questionable for Wednesday; Jaquez questionable",
+                     "source":  "NBA injury report, 7:00 PM ET (Dec 2)",
+                     "headline":  "Cade ruled out again; Hachimura (hamstring) and Jaquez questionable; Haliburton sits",
                      "verdict":  "FYI",
-                     "detail":  "Detroit lists Cunningham questionable (right knee tendinopathy) vs Memphis; Huerter is also questionable and Duren out. Milwaukee lists Jaquez questionable (right ankle impingement).",
-                     "take":  "If Cade is cleared, activate him before Thu 3 Dec, 8:00 AM MYT and drop Luke Kornet. Isaiah Joe\u0027s minutes shrink once Cade is back."
+                     "detail":  "Detroit downgraded Cunningham to out for Wednesday. The Clippers list Hachimura questionable with right hamstring tightness. Indiana held Haliburton out (hamstring management), so Nembhard keeps his role for now.",
+                     "take":  "Cade stays on IR. Week 7 is decided; keep lineups full for Cat %, the standings tiebreak."
+                 },
+                 {
+                     "p":  [
+                               "Brice Sensabaugh",
+                               "Jaylon Tyson",
+                               "Meleek Thomas",
+                               "Isaac Okoro",
+                               "Scoot Henderson"
+                           ],
+                     "source":  "Locked On Thursday streaming (Dec 2)",
+                     "headline":  "Thin three-game Thursday: Sensabaugh, Tyson, Okoro; Meleek if Harden sits",
+                     "verdict":  "Agree",
+                     "detail":  "Lillard\u0027s status affects Scoot Henderson\u0027s value Thursday. No back-to-back edges remain through Monday.",
+                     "take":  "Not worth an add for us this week; keep the expiring adds for week 8."
+                 },
+                 {
+                     "p":  [
+                               "Alex Caruso",
+                               "Jordan Poole",
+                               "Tristan da Silva",
+                               "Isaiah Joe",
+                               "Ousmane Dieng"
+                           ],
+                     "source":  "Locked On waiver show (Dec 2)",
+                     "headline":  "No must-adds under 70% rostered; Poole and da Silva are droppable",
+                     "verdict":  "Agree",
+                     "detail":  "Hot adds like Dieng, Achiuwa and Isaiah Joe are riding unsustainable shooting. Use benches for schedule edges instead.",
+                     "take":  "Matches our plan: spend this week\u0027s expiring adds on week-8 schedule once the NBA posts the Cup-week games."
                  },
                  {
                      "p":  [
@@ -354,27 +383,6 @@
                      "verdict":  "FYI",
                      "detail":  "He tore the MCL in his right knee in late October. The expected return is mid-December at the earliest.",
                      "take":  "IR stash only. Don\u0027t count on him before the new year."
-                 },
-                 {
-                     "p":  [
-                               "Anthony Edwards"
-                           ],
-                     "source":  "ESPN, Nov 19",
-                     "headline":  "Anthony Edwards has \u0027no clue\u0027 when he\u0027ll return from knee surgery",
-                     "verdict":  "FYI",
-                     "detail":  "Edwards says he\u0027s optimistic about the long term but has no timeline after knee surgery a few weeks ago.",
-                     "take":  "Keep him on IR. Insurance Agent should plan as if he\u0027s out for weeks."
-                 },
-                 {
-                     "p":  [
-                               "Ivica Zubac",
-                               "Joel Embiid"
-                           ],
-                     "source":  "Locked On Wednesday recap (Nov 19)",
-                     "headline":  "Zubac is a hold, not a drop; sell Embiid for a top-25 player if you can",
-                     "verdict":  "Mixed",
-                     "detail":  "Zubac has fallen outside the top 150 but his role should recover. Embiid\u0027s shooting hasn\u0027t been elite; a top-25 return would be a win, though unlikely right now.",
-                     "take":  "Fair on both. Zubac is a patience play; Embiid\u0027s injury history makes selling sensible."
                  }
              ],
     "general":  [
@@ -486,14 +494,19 @@
                          ],
                  "fantasy":  [
                                  {
-                                     "headline":  "Sell high: Herro, Hachimura, Dosunmu, Vassell, Diabate",
-                                     "detail":  "Locked On\u0027s sell-high show, Dec 2.",
+                                     "headline":  "No must-adds this week; Poole and da Silva droppable",
+                                     "detail":  "Locked On waiver show, Dec 2.",
                                      "source":  "Locked On, Dec 2"
                                  },
                                  {
-                                     "headline":  "Cade questionable; Jaquez questionable",
-                                     "detail":  "Official injury report, Dec 2.",
+                                     "headline":  "Cade out again Wednesday; Haliburton rests",
+                                     "detail":  "Official injury report, 7:00 PM ET Dec 2.",
                                      "source":  "NBA injury report, Dec 2"
+                                 },
+                                 {
+                                     "headline":  "Sell high: Herro, Hachimura, Dosunmu, Vassell, Diabate",
+                                     "detail":  "Locked On\u0027s sell-high show, Dec 2.",
+                                     "source":  "Locked On, Dec 2"
                                  },
                                  {
                                      "headline":  "Buy low: Derrick White, Ingram, Kyrie; Reaves\u0027 slump is a window",
@@ -601,11 +614,6 @@
                                      "headline":  "Kawhi Leonard (knee) out at least another week",
                                      "detail":  "He has progressed in strength and conditioning but won\u0027t return before late November.",
                                      "source":  "ESPN injury report, Nov 17"
-                                 },
-                                 {
-                                     "headline":  "Must-roster: Jalen Smith, Ace Bailey, Jeremiah Fears, Moussa Diabate, Wendell Carter Jr.",
-                                     "detail":  "Locked On says these players have steady roles and are still unowned in too many leagues. Fears gains most while Dejounte Murray is away from the Pelicans.",
-                                     "source":  "Locked On waiver shows, Nov 15 and 18"
                                  }
                              ]
              }
