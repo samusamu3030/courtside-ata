@@ -2,17 +2,31 @@
     "news":  [
                  {
                      "p":  [
+                               "Damian Lillard",
+                               "Deni Avdija",
                                "Cade Cunningham",
-                               "Rui Hachimura",
-                               "Jaime Jaquez Jr.",
-                               "Tyrese Haliburton",
-                               "Andrew Nembhard"
+                               "Rui Hachimura"
                            ],
-                     "source":  "NBA injury report, 7:00 PM ET (Dec 2)",
-                     "headline":  "Cade ruled out again; Hachimura (hamstring) and Jaquez questionable; Haliburton sits",
+                     "source":  "NBA injury report, 7:30 AM ET (Dec 3)",
+                     "headline":  "Lillard out again Thursday; Avdija cleared; Hachimura day-to-day",
                      "verdict":  "FYI",
-                     "detail":  "Detroit downgraded Cunningham to out for Wednesday. The Clippers list Hachimura questionable with right hamstring tightness. Indiana held Haliburton out (hamstring management), so Nembhard keeps his role for now.",
-                     "take":  "Cade stays on IR. Week 7 is decided; keep lineups full for Cat %, the standings tiebreak."
+                     "detail":  "Portland lists Lillard out (right calf, injury management); Avdija is off the report. Cade sat Wednesday and Detroit plays again Saturday.",
+                     "take":  "Both stay on IR. Next lock: Fri 4 Dec, 8:30 AM MYT (Bam and Avdija play)."
+                 },
+                 {
+                     "p":  [
+                               "Franz Wagner",
+                               "Brandon Miller",
+                               "Kel\u0027el Ware",
+                               "Isaiah Joe",
+                               "Jalen Green",
+                               "Dejounte Murray"
+                           ],
+                     "source":  "Locked On Wednesday recap (Dec 3)",
+                     "headline":  "Sell high on Franz Wagner while Banchero is out; Jalen Green traded for Dejounte Murray",
+                     "verdict":  "Mixed",
+                     "detail":  "Josh sees Wagner\u0027s numbers falling back once Paolo Banchero returns from his high ankle sprain. He\u0027d hold Brandon Miller as a buy-low and drop Cam Johnson, Aaron Gordon and (in shallow leagues) Zach Edey.",
+                     "take":  "Fair on Wagner\u0027s usage, but he\u0027s a top-25 player in our build even with Banchero; only sell for a clear upgrade. Herro is the cleaner sell-high."
                  },
                  {
                      "p":  [
@@ -373,16 +387,6 @@
                      "verdict":  "Agree",
                      "detail":  "Josh Lloyd warns against chasing hot shooting nights from Bucks and Pacers players: their minutes depend on absences and odd coaching decisions.",
                      "take":  "Our data agrees: Herro and Jaquez are down to about 23 minutes over the last week. Hold, but don\u0027t add more Bucks."
-                 },
-                 {
-                     "p":  [
-                               "Jaren Jackson Jr."
-                           ],
-                     "source":  "ESPN injury report",
-                     "headline":  "Jaren Jackson Jr. has a torn MCL, out 6–8 weeks",
-                     "verdict":  "FYI",
-                     "detail":  "He tore the MCL in his right knee in late October. The expected return is mid-December at the earliest.",
-                     "take":  "IR stash only. Don\u0027t count on him before the new year."
                  }
              ],
     "general":  [
@@ -494,14 +498,19 @@
                          ],
                  "fantasy":  [
                                  {
+                                     "headline":  "Sell high on Franz Wagner while Banchero is out",
+                                     "detail":  "Locked On recap, Dec 3. Jalen Green traded to New Orleans for Dejounte Murray.",
+                                     "source":  "Locked On, Dec 3"
+                                 },
+                                 {
+                                     "headline":  "Lillard out again Thursday; Avdija cleared",
+                                     "detail":  "Official injury report, Dec 3.",
+                                     "source":  "NBA injury report, Dec 3"
+                                 },
+                                 {
                                      "headline":  "No must-adds this week; Poole and da Silva droppable",
                                      "detail":  "Locked On waiver show, Dec 2.",
                                      "source":  "Locked On, Dec 2"
-                                 },
-                                 {
-                                     "headline":  "Cade out again Wednesday; Haliburton rests",
-                                     "detail":  "Official injury report, 7:00 PM ET Dec 2.",
-                                     "source":  "NBA injury report, Dec 2"
                                  },
                                  {
                                      "headline":  "Sell high: Herro, Hachimura, Dosunmu, Vassell, Diabate",
@@ -609,11 +618,6 @@
                                      "headline":  "Evan Mobley out 7–10 days (toe sprain)",
                                      "detail":  "Cleveland will re-evaluate him around Nov 26–29. Meleek Thomas and Tyrese Proctor get extra minutes meanwhile.",
                                      "source":  "ESPN injury report, Nov 16"
-                                 },
-                                 {
-                                     "headline":  "Kawhi Leonard (knee) out at least another week",
-                                     "detail":  "He has progressed in strength and conditioning but won\u0027t return before late November.",
-                                     "source":  "ESPN injury report, Nov 17"
                                  }
                              ]
              }
