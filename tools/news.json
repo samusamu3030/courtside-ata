@@ -2,6 +2,33 @@
     "news":  [
                  {
                      "p":  [
+                               "Luguentz Dort",
+                               "Zaccharie Risacher",
+                               "Naji Marshall",
+                               "P.J. Washington",
+                               "De\u0027Aaron Fox"
+                           ],
+                     "source":  "Locked On Thursday preview (Dec 3)",
+                     "headline":  "NBA Cup quarterfinals: a two-game Thursday; Dort the top stream",
+                     "verdict":  "FYI",
+                     "detail":  "Only four teams play Thursday. Josh favors Dort, then Kingston Flemings and Risacher; P.J. Washington\u0027s and Naji Marshall\u0027s minutes are too unpredictable to trust.",
+                     "take":  "Dort is already on BobbyLee. Nothing to do for us; week 7 is decided."
+                 },
+                 {
+                     "p":  [
+                               "Dejounte Murray",
+                               "Jalen Green",
+                               "Khaman Maluach",
+                               "Kel\u0027el Ware"
+                           ],
+                     "source":  "Old Man Squad (Dec 3)",
+                     "headline":  "Dejounte Murray traded to Phoenix; Khaman Maluach starting",
+                     "verdict":  "FYI",
+                     "detail":  "Dan Besbris covers the Murray-for-Jalen Green deal, Maluach\u0027s promotion and Ware\u0027s run.",
+                     "take":  "Mobley-Wan Kenobi already grabbed Maluach. None of these affect our roster."
+                 },
+                 {
+                     "p":  [
                                "Damian Lillard",
                                "Deni Avdija",
                                "Cade Cunningham",
@@ -363,30 +390,6 @@
                      "verdict":  "Agree",
                      "detail":  "Murphy\u0027s return should squeeze Bey\u0027s minutes and usage.",
                      "take":  "Sell or drop Bey before it happens; Murphy is a must-start when back."
-                 },
-                 {
-                     "p":  [
-                               "Domantas Sabonis"
-                           ],
-                     "source":  "Locked On (Nov 20)",
-                     "headline":  "Sabonis\u0027 minutes swing wildly with coaching decisions",
-                     "verdict":  "Mixed",
-                     "detail":  "His usage changes night to night, which makes him hard to project.",
-                     "take":  "Still a strong rebounds and FG% source; hold, but don\u0027t pay full price in trades."
-                 },
-                 {
-                     "p":  [
-                               "Tyler Herro",
-                               "Jaime Jaquez Jr.",
-                               "Andrew Nembhard",
-                               "Myles Turner",
-                               "Kyle Kuzma"
-                           ],
-                     "source":  "Locked On Wednesday recap (Nov 19)",
-                     "headline":  "Milwaukee and Indiana rotations are unpredictable",
-                     "verdict":  "Agree",
-                     "detail":  "Josh Lloyd warns against chasing hot shooting nights from Bucks and Pacers players: their minutes depend on absences and odd coaching decisions.",
-                     "take":  "Our data agrees: Herro and Jaquez are down to about 23 minutes over the last week. Hold, but don\u0027t add more Bucks."
                  }
              ],
     "general":  [
@@ -497,6 +500,11 @@
                              }
                          ],
                  "fantasy":  [
+                                 {
+                                     "headline":  "Cup quarterfinals leave a two-game Thursday",
+                                     "detail":  "Locked On, Dec 3.",
+                                     "source":  "Locked On, Dec 3"
+                                 },
                                  {
                                      "headline":  "Sell high on Franz Wagner while Banchero is out",
                                      "detail":  "Locked On recap, Dec 3. Jalen Green traded to New Orleans for Dejounte Murray.",
@@ -613,11 +621,6 @@
                                      "headline":  "Don\u0027t chase Bucks and Pacers hot nights: their rotations are a mess",
                                      "detail":  "Locked On warns that Milwaukee and Indiana minutes swing with absences and odd coaching calls. Herro and Jaquez are down to about 23 minutes lately.",
                                      "source":  "Locked On Wednesday recap, Nov 19"
-                                 },
-                                 {
-                                     "headline":  "Evan Mobley out 7–10 days (toe sprain)",
-                                     "detail":  "Cleveland will re-evaluate him around Nov 26–29. Meleek Thomas and Tyrese Proctor get extra minutes meanwhile.",
-                                     "source":  "ESPN injury report, Nov 16"
                                  }
                              ]
              }
