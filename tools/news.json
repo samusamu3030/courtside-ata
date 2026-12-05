@@ -2,6 +2,45 @@
     "news":  [
                  {
                      "p":  [
+                               "Cade Cunningham",
+                               "Damian Lillard",
+                               "Jrue Holiday"
+                           ],
+                     "source":  "NBA injury report, 10:15 AM ET (Dec 5)",
+                     "headline":  "Cade and Lillard both out again Saturday",
+                     "verdict":  "FYI",
+                     "detail":  "Detroit lists Cunningham out (right knee tendinopathy) vs Boston; Portland lists Lillard out (calf management) vs Memphis, with Jrue Holiday questionable.",
+                     "take":  "Both stay on IR through week 7. Each has one game in week 8."
+                 },
+                 {
+                     "p":  [
+                               "Aaron Nesmith",
+                               "De\u0027Anthony Melton",
+                               "Pelle Larsson",
+                               "Jamal Shead"
+                           ],
+                     "source":  "Our week 8 schedule check (Dec 5)",
+                     "headline":  "Week 8 has games only on Mon, Thu, Sat and Sun; 8 teams play three times",
+                     "verdict":  "FYI",
+                     "detail":  "New Orleans, Chicago, Golden State, Indiana, Miami, Brooklyn, Toronto and Charlotte play three times, including Monday when most teams sit.",
+                     "take":  "Use expiring week-7 adds on three-game players: Aaron Nesmith (IND, about 37 min with Haliburton out) and De\u0027Anthony Melton (GS)."
+                 },
+                 {
+                     "p":  [
+                               "Scoot Henderson",
+                               "Isaiah Joe",
+                               "Khaman Maluach",
+                               "Jaylon Tyson",
+                               "Matas Buzelis"
+                           ],
+                     "source":  "Locked On (Dec 4–5)",
+                     "headline":  "Scoot is hot while Lillard sits; Maluach a must-grab; Isaiah Joe fades when Cade returns",
+                     "verdict":  "Agree",
+                     "detail":  "Josh expects Scoot\u0027s run to cool when Lillard is back, and Tyson\u0027s minutes to shrink when Evan Mobley returns.",
+                     "take":  "Consistent with our depth-chart model. No change to our roster plan."
+                 },
+                 {
+                     "p":  [
                                "Luguentz Dort",
                                "Zaccharie Risacher",
                                "Naji Marshall",
@@ -26,19 +65,6 @@
                      "verdict":  "FYI",
                      "detail":  "Dan Besbris covers the Murray-for-Jalen Green deal, Maluach\u0027s promotion and Ware\u0027s run.",
                      "take":  "Mobley-Wan Kenobi already grabbed Maluach. None of these affect our roster."
-                 },
-                 {
-                     "p":  [
-                               "Damian Lillard",
-                               "Deni Avdija",
-                               "Cade Cunningham",
-                               "Rui Hachimura"
-                           ],
-                     "source":  "NBA injury report, 7:30 AM ET (Dec 3)",
-                     "headline":  "Lillard out again Thursday; Avdija cleared; Hachimura day-to-day",
-                     "verdict":  "FYI",
-                     "detail":  "Portland lists Lillard out (right calf, injury management); Avdija is off the report. Cade sat Wednesday and Detroit plays again Saturday.",
-                     "take":  "Both stay on IR. Next lock: Fri 4 Dec, 8:30 AM MYT (Bam and Avdija play)."
                  },
                  {
                      "p":  [
@@ -368,28 +394,6 @@
                      "verdict":  "FYI",
                      "detail":  "Brown left the 76ers\u0027 win over Miami with hamstring tightness. Embiid sat again with an illness.",
                      "take":  "Expect more missed time from Brown; check Embiid daily."
-                 },
-                 {
-                     "p":  [
-                               "Tyrese Haliburton",
-                               "Kawhi Leonard"
-                           ],
-                     "source":  "Locked On (Nov 20)",
-                     "headline":  "Haliburton out a few more weeks; Kawhi\u0027s return still weeks away",
-                     "verdict":  "Agree",
-                     "detail":  "Neither has a firm return date. Josh Lloyd says he\u0027s glad he avoided both in drafts.",
-                     "take":  "Keep both on IR and stream their roster spots."
-                 },
-                 {
-                     "p":  [
-                               "Trey Murphy III",
-                               "Saddiq Bey"
-                           ],
-                     "source":  "Locked On (Nov 20)",
-                     "headline":  "Trey Murphy III is close to returning; Saddiq Bey\u0027s role gets shaky",
-                     "verdict":  "Agree",
-                     "detail":  "Murphy\u0027s return should squeeze Bey\u0027s minutes and usage.",
-                     "take":  "Sell or drop Bey before it happens; Murphy is a must-start when back."
                  }
              ],
     "general":  [
@@ -501,6 +505,16 @@
                          ],
                  "fantasy":  [
                                  {
+                                     "headline":  "Week 8: only Mon, Thu, Sat and Sun have games",
+                                     "detail":  "Eight teams play three times; most play twice.",
+                                     "source":  "ESPN schedule, Dec 5"
+                                 },
+                                 {
+                                     "headline":  "Cade and Lillard out again Saturday",
+                                     "detail":  "Official injury report, Dec 5.",
+                                     "source":  "NBA injury report, Dec 5"
+                                 },
+                                 {
                                      "headline":  "Cup quarterfinals leave a two-game Thursday",
                                      "detail":  "Locked On, Dec 3.",
                                      "source":  "Locked On, Dec 3"
@@ -509,11 +523,6 @@
                                      "headline":  "Sell high on Franz Wagner while Banchero is out",
                                      "detail":  "Locked On recap, Dec 3. Jalen Green traded to New Orleans for Dejounte Murray.",
                                      "source":  "Locked On, Dec 3"
-                                 },
-                                 {
-                                     "headline":  "Lillard out again Thursday; Avdija cleared",
-                                     "detail":  "Official injury report, Dec 3.",
-                                     "source":  "NBA injury report, Dec 3"
                                  },
                                  {
                                      "headline":  "No must-adds this week; Poole and da Silva droppable",
@@ -616,11 +625,6 @@
                                      "detail":  "Tests avoided a major injury. Champagnie moves into a bigger role and is a 12-team add for threes and steals.",
                                      "source":  "ESPN, Nov 19",
                                      "link":  "https://www.espn.com/nba/story/_/id/50533303/sources-spurs-dylan-harper-1-3-weeks-hip-strain"
-                                 },
-                                 {
-                                     "headline":  "Don\u0027t chase Bucks and Pacers hot nights: their rotations are a mess",
-                                     "detail":  "Locked On warns that Milwaukee and Indiana minutes swing with absences and odd coaching calls. Herro and Jaquez are down to about 23 minutes lately.",
-                                     "source":  "Locked On Wednesday recap, Nov 19"
                                  }
                              ]
              }
