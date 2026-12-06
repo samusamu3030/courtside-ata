@@ -2,6 +2,33 @@
     "news":  [
                  {
                      "p":  [
+                               "Aaron Nesmith",
+                               "De\u0027Anthony Melton",
+                               "Stephen Curry",
+                               "Austin Reaves",
+                               "Draymond Green",
+                               "Allen Graves"
+                           ],
+                     "source":  "Locked On week 8 preview (Dec 6)",
+                     "headline":  "Cup week: eight teams play three times; Nesmith, Draymond, Graves are volume adds; Curry returns",
+                     "verdict":  "Agree",
+                     "detail":  "Brooklyn, Charlotte, Chicago, Golden State, Indiana, Miami, New Orleans and Toronto play three times; no back-to-backs anywhere. Josh would bench one-game players like Reaves in weekly leagues. Curry, Cade, Lillard, Jaylen Brown and LaMelo could all return.",
+                     "take":  "Agree on targeting three-game teams: our plan is Nesmith (IND) and Melton (GS). Benching Reaves doesn\u0027t apply here: ESPN daily lineups start him on his one game day."
+                 },
+                 {
+                     "p":  [
+                               "Kyle Kuzma",
+                               "Thomas Bryant",
+                               "Jaxson Hayes"
+                           ],
+                     "source":  "Locked On Sunday streaming (Dec 6)",
+                     "headline":  "Sunday streams: Thomas Bryant if Jarrett Allen sits; Kuzma a points-league one-day stream",
+                     "verdict":  "FYI",
+                     "detail":  "Seven games Sunday; no back-to-backs left this week.",
+                     "take":  "Keep Kuzma for his Sunday game, then swap him for a week-8 three-game player."
+                 },
+                 {
+                     "p":  [
                                "Cade Cunningham",
                                "Damian Lillard",
                                "Jrue Holiday"
@@ -372,28 +399,6 @@
                      "verdict":  "Agree",
                      "detail":  "Their roles or production don\u0027t measure up in standard leagues.",
                      "take":  "Use these spots for players with minutes."
-                 },
-                 {
-                     "p":  [
-                               "Mikel Brown Jr.",
-                               "Danny Wolf"
-                           ],
-                     "source":  "Locked On streaming (Nov 23–24)",
-                     "headline":  "Mikel Brown Jr. is a priority add; Danny Wolf is a hot streamer",
-                     "verdict":  "Mixed",
-                     "detail":  "Brown is starting for Brooklyn with Nolan Traore hurt. Wolf\u0027s minutes are up for now.",
-                     "take":  "Brown looks like a real add; Wolf is a short-term stream only."
-                 },
-                 {
-                     "p":  [
-                               "Jaylen Brown",
-                               "Joel Embiid"
-                           ],
-                     "source":  "ESPN (Nov 25)",
-                     "headline":  "Jaylen Brown\u0027s hamstring flares up again; Embiid misses a second game (illness)",
-                     "verdict":  "FYI",
-                     "detail":  "Brown left the 76ers\u0027 win over Miami with hamstring tightness. Embiid sat again with an illness.",
-                     "take":  "Expect more missed time from Brown; check Embiid daily."
                  }
              ],
     "general":  [
@@ -504,6 +509,11 @@
                              }
                          ],
                  "fantasy":  [
+                                 {
+                                     "headline":  "Week 8: eight three-game teams (BKN, CHA, CHI, GS, IND, MIA, NO, TOR)",
+                                     "detail":  "Locked On week 8 preview, Dec 6. Curry is back.",
+                                     "source":  "Locked On, Dec 6"
+                                 },
                                  {
                                      "headline":  "Week 8: only Mon, Thu, Sat and Sun have games",
                                      "detail":  "Eight teams play three times; most play twice.",
@@ -619,12 +629,6 @@
                                      "headline":  "Haliburton and Kawhi are still weeks away",
                                      "detail":  "No firm dates for either. Keep them on IR and stream their roster spots.",
                                      "source":  "Locked On, Nov 20"
-                                 },
-                                 {
-                                     "headline":  "Dylan Harper out 1–3 weeks (hip strain); Julian Champagnie gains",
-                                     "detail":  "Tests avoided a major injury. Champagnie moves into a bigger role and is a 12-team add for threes and steals.",
-                                     "source":  "ESPN, Nov 19",
-                                     "link":  "https://www.espn.com/nba/story/_/id/50533303/sources-spurs-dylan-harper-1-3-weeks-hip-strain"
                                  }
                              ]
              }
