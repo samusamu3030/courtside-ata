@@ -2,6 +2,52 @@
     "news":  [
                  {
                      "p":  [
+                               "Franz Wagner",
+                               "Anthony Black",
+                               "Tristan da Silva",
+                               "Kevin Porter Jr."
+                           ],
+                     "source":  "Basketball Monster injuries (Dec 14) + Locked On waiver wire (Dec 14)",
+                     "headline":  "Franz Wagner out 7–10 days with an ankle sprain",
+                     "verdict":  "Agree",
+                     "detail":  "Orlando says Wagner misses 7–10 days, so most or all of week 9. Josh names Anthony Black and Tristan da Silva as streamers and Kevin Porter Jr. for deeper leagues, but doubts Porter reaches 30 minutes.",
+                     "take":  "Keep Wagner on IR (Kuzma\u0027s old slot). Da Silva was just dropped by Rentap; Black and da Silva are short-term minutes plays."
+                 },
+                 {
+                     "p":  [
+                               "Isaiah Hartenstein"
+                           ],
+                     "source":  "Basketball Monster injuries (Dec 14)",
+                     "headline":  "Hartenstein ruled out Sunday vs Toronto",
+                     "verdict":  "Watch",
+                     "detail":  "Listed questionable, then out for Dec 13. No timeline given.",
+                     "take":  "Check his status before Tue 15 Dec, 8:00 AM MYT. If he is out again, bench him."
+                 },
+                 {
+                     "p":  [
+                               "Trey Murphy III",
+                               "Michael Porter Jr."
+                           ],
+                     "source":  "Locked On recap (Dec 12)",
+                     "headline":  "Trade: Trey Murphy III to Brooklyn, Michael Porter Jr. to New Orleans",
+                     "verdict":  "FYI",
+                     "detail":  "Both change teams; schedules and roles change with them.",
+                     "take":  "Neither is on your roster. Hopeless Loser has Murphy."
+                 },
+                 {
+                     "p":  [
+                               "Jalen Johnson",
+                               "Kingston Flemings",
+                               "Aaron Wiggins"
+                           ],
+                     "source":  "Locked On waiver wire (Dec 14)",
+                     "headline":  "Jalen Johnson likely out; Flemings and Aaron Wiggins gain",
+                     "verdict":  "Agree",
+                     "detail":  "Josh likes Kingston Flemings for assists and Aaron Wiggins as a 12-team add on more minutes.",
+                     "take":  "Corn Dog already added Aaron Wiggins. Flemings is worth a look if free."
+                 },
+                 {
+                     "p":  [
                                "Aaron Nesmith",
                                "De\u0027Anthony Melton",
                                "Stephen Curry",
