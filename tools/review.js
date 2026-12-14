@@ -27,7 +27,7 @@ window.REVIEW = async function (opts = {}) {
   const sch = await F(`/apis/v3/games/fba/seasons/${SEASON}?view=proTeamSchedules_wl`);
   const g = {}, abbr = {}, FIRST = {};
   for (const t of sch.settings.proTeams) { abbr[t.id] = t.abbrev; g[t.id] = {}; for (const [sp, arr] of Object.entries(t.proGamesByScoringPeriod || {})) { g[t.id][sp] = arr.length; for (const gm of arr) if (gm.date && (!FIRST[sp] || gm.date < FIRST[sp])) FIRST[sp] = gm.date; } }
-  const d = await F(B + '?view=mTeam&view=mMatchupScore&view=mRoster');
+  const d = await F(B + '?view=mTeam&view=mMatchupScore&view=mLiveScoring&view=mRoster&scoringPeriodId=' + CUR);
   const names = Object.fromEntries(d.teams.map((t) => [t.id, t.name.replace(/\s+/g, ' ').trim()]));
   const all = await F(`/apis/v3/games/fba/seasons/${SEASON}/players?view=players_wl`, { 'x-fantasy-filter': JSON.stringify({ filterActive: { value: true } }) });
   const pname = Object.fromEntries(all.map((p) => [p.id, p.fullName])), ppro = Object.fromEntries(all.map((p) => [p.id, p.proTeamId]));
@@ -71,7 +71,7 @@ window.REVIEW = async function (opts = {}) {
   const effSp = (ms) => { for (let s = 1; s <= CUR + 30; s++) if (FIRST[s] && FIRST[s] > ms) return s; return CUR + 1; };
   const moves = txs.filter((x) => ['FREEAGENT', 'WAIVER'].includes(x.type)).map((x) => ({ team: x.teamId, at: when(x), sp: effSp(when(x)), add: x.items.find((i) => i.type === 'ADD')?.playerId, drop: x.items.find((i) => i.type === 'DROP')?.playerId })).filter((m) => m.add || m.drop);
   const lone = txs.filter((x) => x.type === 'ROSTER' && x.items.some((i) => i.type === 'DROP')).map((x) => ({ team: x.teamId, at: when(x), sp: effSp(when(x)), add: null, drop: x.items.find((i) => i.type === 'DROP').playerId }));
-  const trades = txs.filter((x) => x.type === 'TRADE_ACCEPT' && x.items.some((i) => i.type === 'TRADE')).map((x) => ({ at: when(x), sp: effSp(when(x)), items: x.items.filter((i) => i.type === 'TRADE') }));
+  const trades = txs.filter((x) => /^TRADE/.test(x.type) && x.items.some((i) => i.type === 'TRADE')).map((x) => ({ at: when(x), sp: effSp(when(x)), items: x.items.filter((i) => i.type === 'TRADE') }));
 
   // ---- game logs for dropped and traded players
   say('game logs');
@@ -116,14 +116,17 @@ window.REVIEW = async function (opts = {}) {
         if (lk) { leaked += lk; leakList.push(DN(sp) + ': ' + benchPlayed.slice(0, lk).join(', ')); }
         const cmp = (a, b, c) => { const v = (o) => c === 'FG%' ? (o[14] ? o[13] / o[14] : 0) : c === 'FT%' ? (o[16] ? o[15] / o[16] : 0) : o[ESPNID[c]]; const x = v(a), y = v(b); return x === y ? 0 : (c === 'TO' ? (x < y ? 1 : -1) : (x > y ? 1 : -1)); };
         let a = 0, b = 0, c0 = 0; for (const c of CAT) { const r = cmp(tot.me, tot.op, c); if (r > 0) a++; else if (r < 0) b++; else c0++; }
-        track.push({ day: DN(sp), w: a, l: b, t: c0 });
+        if (FIRST[sp]) track.push({ day: DN(sp), w: a, l: b, t: c0 });
       }
-      // Final category score from ESPN
-      const sb = me?.cumulativeScore?.scoreByStat || {}, ob = them?.cumulativeScore?.scoreByStat || {};
-      const cats = CAT.map((c) => { const k = ESPNID[c]; const x = sb[k]?.score ?? 0, y = ob[k]?.score ?? 0; const res = sb[k]?.result || (x === y ? 'TIE' : ''); const mg = c === 'TO' ? y - x : x - y;
-        return { c, me: c.endsWith('%') ? +(+x).toFixed(3) : x, them: c.endsWith('%') ? +(+y).toFixed(3) : y, res: res === 'WIN' ? 'W' : res === 'LOSS' ? 'L' : 'T', margin: c.endsWith('%') ? +mg.toFixed(3) : mg, swing: Math.abs(mg) <= SWING[c] && res !== 'TIE', punt: punts.includes(c) }; });
-      const wins = me?.cumulativeScore?.wins || 0, losses = me?.cumulativeScore?.losses || 0, ties = me?.cumulativeScore?.ties || 0;
+      // Category score: ESPN's numbers (live ones while the week is still going), else our box-score totals
       const final = m.winner !== 'UNDECIDED';
+      const cs = (s) => final ? s?.cumulativeScore : (s?.cumulativeScoreLive || s?.cumulativeScore);
+      const sb = cs(me)?.scoreByStat || {}, ob = cs(them)?.scoreByStat || {};
+      const own = (o, c) => c === 'FG%' ? (o[14] ? o[13] / o[14] : 0) : c === 'FT%' ? (o[16] ? o[15] / o[16] : 0) : o[ESPNID[c]];
+      const cats = CAT.map((c) => { const k = ESPNID[c]; const x = +(sb[k]?.score ?? own(tot.me, c)), y = +(ob[k]?.score ?? own(tot.op, c)); const mg = c === 'TO' ? y - x : x - y;
+        const r0 = sb[k]?.result; const res = r0 === 'WIN' ? 'W' : r0 === 'LOSS' ? 'L' : r0 === 'TIE' ? 'T' : Math.abs(mg) < 1e-9 ? 'T' : mg > 0 ? 'W' : 'L';
+        return { c, me: c.endsWith('%') ? +x.toFixed(3) : x, them: c.endsWith('%') ? +y.toFixed(3) : y, res, margin: c.endsWith('%') ? +mg.toFixed(3) : mg, swing: Math.abs(mg) <= SWING[c] && res !== 'T', punt: punts.includes(c) }; });
+      const wins = cats.filter((c) => c.res === 'W').length, losses = cats.filter((c) => c.res === 'L').length, ties = cats.filter((c) => c.res === 'T').length;
       // People
       const plist = Object.values(P).filter((x) => x.gms > 0);
       const lineTxt = (x) => { const l = x.line; return `${l[0]} pts, ${l[6]} reb, ${l[3]} ast, ${l[2]} stl, ${l[17]} threes in ${x.gms} game${x.gms === 1 ? '' : 's'}${l[14] ? `, ${f3(l[13] / l[14])} FG` : ''}${l[16] ? `, ${f3(l[15] / l[16])} FT` : ''}`; };
@@ -145,7 +148,7 @@ window.REVIEW = async function (opts = {}) {
         const gotG = got ? got.G : 0, gotN = got ? got.gms : 0;
         const lost = mv.drop ? logSum(mv.drop, mv.sp, end, punts) : { gms: 0, G: 0 };
         const prev = mv.sp - 1; const late = mv.add && pr != null && g[pr]?.[prev] && FIRST[prev] && mv.at > FIRST[prev] && mv.at < FIRST[prev] + 14 * 3600e3 && weekOf(prev) === w ? 1 : 0;
-        const grade = mv.add ? clamp(Math.round(50 + 6 * (gotG - lost.G) - 6 * late), 0, 100) : null;
+        const grade = mv.add ? clamp(Math.round(50 + 3.5 * (gotG - lost.G) - 6 * late), 0, 100) : null;
         const verdict = grade == null ? 'Drop only' : grade >= 70 ? 'Strong move' : grade >= 55 ? 'Good move' : grade >= 45 ? 'About even' : grade >= 30 ? 'Weak move' : 'Backfired';
         const notes = [];
         if (mv.add) notes.push(`${pname[mv.add] || mv.add} played ${gotN} game${gotN === 1 ? '' : 's'} for you after the move.`);
@@ -158,11 +161,11 @@ window.REVIEW = async function (opts = {}) {
       const ghostArr = Object.entries(ghosts).map(([n, k]) => ({ n, days: k })).sort((a, b) => b.days - a.days);
       const ghostDays = ghostArr.reduce((s, x) => s + x.days, 0);
       // Manager score, 0–100
-      const sResult = 40 * (wins + ties / 2) / 9;
-      const sLineup = 25 * (started + leaked ? started / (started + leaked) : 1);
+      const sResult = 50 * (wins + ties / 2) / 9;
+      const sLineup = 20 * (started + leaked ? started / (started + leaked) : 1);
       const qual = graded.filter((x) => x.grade != null); const avgQ = qual.length ? qual.reduce((s, x) => s + x.grade, 0) / qual.length : 50;
       const sMoves = 20 * (0.5 * Math.min(1, usedAdds / ADDS) + 0.5 * avgQ / 100);
-      const sHealth = 15 * Math.max(0, 1 - ghostDays / 12);
+      const sHealth = 10 * Math.max(0, 1 - ghostDays / 12);
       const score = Math.round(sResult + sLineup + sMoves + sHealth);
       // Lessons
       const L = [];
@@ -192,7 +195,7 @@ window.REVIEW = async function (opts = {}) {
       const tag = !final ? 'In progress' : result === 'W' ? (rb.pct + 0.25 < rbo.pct ? 'Upset win' : wins - losses >= 5 ? 'Statement win' : wins - losses <= 1 ? 'Squeaked by' : 'Solid win') : result === 'L' ? (rb.pct > rbo.pct + 0.25 ? 'Upset loss' : losses - wins >= 5 ? 'Blown out' : losses - wins <= 1 ? 'Narrow loss' : 'Clear loss') : 'Tie';
       const leadLost = result === 'L' && track.some((x) => x.w >= 5);
       wk.push({ week: w, label: wkLabel(w), final, team: names[id], slug: slug(names[id]), opp: names[oid], opp_slug: slug(names[oid]), result, score_line: `${wins}–${losses}–${ties}`, wins, losses, ties, tag: leadLost ? 'Lead slipped away' : tag, roast,
-        score, parts: [{ k: 'Result', v: +sResult.toFixed(1), max: 40 }, { k: 'Lineup', v: +sLineup.toFixed(1), max: 25 }, { k: 'Moves', v: +sMoves.toFixed(1), max: 20 }, { k: 'Health', v: +sHealth.toFixed(1), max: 15 }],
+        score, parts: [{ k: 'Result', v: +sResult.toFixed(1), max: 50 }, { k: 'Lineup', v: +sLineup.toFixed(1), max: 20 }, { k: 'Moves', v: +sMoves.toFixed(1), max: 20 }, { k: 'Health', v: +sHealth.toFixed(1), max: 10 }],
         punts, cats, track, mvp, lvp, unsung, moves: graded, adds_used: usedAdds, adds_max: ADDS, unused, leaked, leak_list: leakList, started, ghosts: ghostArr.slice(0, 4), lessons,
         _mvpG: byM[0] ? byM[0].G : 0, _rb: rb, _rbo: rbo });
     }
