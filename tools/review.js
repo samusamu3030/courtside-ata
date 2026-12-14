@@ -27,7 +27,7 @@ window.REVIEW = async function (opts = {}) {
   const sch = await F(`/apis/v3/games/fba/seasons/${SEASON}?view=proTeamSchedules_wl`);
   const g = {}, abbr = {}, FIRST = {};
   for (const t of sch.settings.proTeams) { abbr[t.id] = t.abbrev; g[t.id] = {}; for (const [sp, arr] of Object.entries(t.proGamesByScoringPeriod || {})) { g[t.id][sp] = arr.length; for (const gm of arr) if (gm.date && (!FIRST[sp] || gm.date < FIRST[sp])) FIRST[sp] = gm.date; } }
-  const d = await F(B + '?view=mTeam&view=mMatchupScore&view=mLiveScoring&view=mRoster&scoringPeriodId=' + CUR);
+  const d = await F(B + '?view=mTeam&view=mMatchup&view=mMatchupScore&view=mLiveScoring&view=mRoster&scoringPeriodId=' + CUR);
   const names = Object.fromEntries(d.teams.map((t) => [t.id, t.name.replace(/\s+/g, ' ').trim()]));
   const all = await F(`/apis/v3/games/fba/seasons/${SEASON}/players?view=players_wl`, { 'x-fantasy-filter': JSON.stringify({ filterActive: { value: true } }) });
   const pname = Object.fromEntries(all.map((p) => [p.id, p.fullName])), ppro = Object.fromEntries(all.map((p) => [p.id, p.proTeamId]));
@@ -223,7 +223,7 @@ window.REVIEW = async function (opts = {}) {
       const bs = [...wk].sort((a, b) => b.leaked - a.leaked)[0];
       if (bs && bs.leaked >= 2) awards.push({ icon: '🪑', title: 'Bench of Shame', team: bs.team, slug: bs.slug, text: `${bs.leaked} games played on the bench while a starting spot was empty.` });
       const cl = [...fin].filter((x) => x.result !== 'L').sort((a, b) => Math.abs(a.wins - a.losses) - Math.abs(b.wins - b.losses) || b.cats.filter((c) => c.swing).length - a.cats.filter((c) => c.swing).length)[0];
-      if (cl) awards.push({ icon: '🔥', title: 'Closest Matchup', team: cl.team, slug: cl.slug, text: `${cl.team} vs ${cl.opp}, ${cl.score_line}, with ${cl.cats.filter((c) => c.swing).length} categories decided by a hair.` });
+      if (cl) awards.push({ icon: '🔥', title: 'Closest Matchup', team: cl.team, slug: cl.slug, text: `${cl.team} vs ${cl.opp}, ${cl.score_line}, ${(() => { const n = cl.cats.filter((c) => c.swing).length; return n ? `with ${n} categor${n === 1 ? "y" : "ies"} decided by a hair` : "the tightest result of the week"; })()}.` });
       recap.push({ order: 0, week: w, label: wkLabel(w), final: fin.length === wk.length, awards });
     }
     for (const x of wk) { delete x._mvpG; delete x._rb; delete x._rbo; reviews.push(x); }
@@ -236,7 +236,7 @@ window.REVIEW = async function (opts = {}) {
       const sum = (ids) => ids.reduce((s, p) => { const r = logSum(p, t.sp, CUR, punts); return { gms: s.gms + r.gms, G: s.G + r.G }; }, { gms: 0, G: 0 });
       const a = sum(got), b = sum(gave); return { team: names[tid], slug: slug(names[tid]), got: got.map((p) => pname[p] || p), gave: gave.map((p) => pname[p] || p), got_gms: a.gms, gave_gms: b.gms, net: +(a.G - b.G).toFixed(1), grade: clamp(Math.round(50 + 2.5 * (a.G - b.G)), 0, 100) }; });
     const lead = [...sides].sort((a, b) => b.net - a.net)[0];
-    return { order: i + 1, date: new Date(t.at).toLocaleDateString('en-GB', { timeZone: 'Asia/Kuala_Lumpur', day: 'numeric', month: 'short' }), week: weekOf(t.sp), sides, verdict: Math.abs(lead.net) < 4 ? 'Too close to call' : lead.team + ' winning so far' };
+    return { order: i + 1, date: new Date(t.at || FIRST[t.sp] || FIRST[t.sp + 1] || Date.now()).toLocaleDateString('en-GB', { timeZone: 'Asia/Kuala_Lumpur', day: 'numeric', month: 'short' }), week: weekOf(t.sp), sides, verdict: Math.abs(lead.net) < 4 ? 'Too close to call' : lead.team + ' winning so far' };
   });
   recap.sort((a, b) => b.week - a.week).forEach((r, i) => { r.order = i + 1; });
   reviews.sort((a, b) => b.week - a.week || a.team.localeCompare(b.team)).forEach((r, i) => { r.order = i + 1; });
