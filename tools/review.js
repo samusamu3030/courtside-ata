@@ -136,7 +136,7 @@ window.REVIEW = async function (opts = {}) {
       const wins = cats.filter((c) => c.res === 'W').length, losses = cats.filter((c) => c.res === 'L').length, ties = cats.filter((c) => c.res === 'T').length;
       // People
       const plist = Object.values(P).filter((x) => x.gms > 0);
-      const lineTxt = (x) => { const l = x.line; return `${l[0]} pts, ${l[6]} reb, ${l[3]} ast, ${l[2]} stl, ${l[17]} threes in ${x.gms} game${x.gms === 1 ? '' : 's'}${l[14] ? `, ${f3(l[13] / l[14])} FG` : ''}${l[16] ? `, ${f3(l[15] / l[16])} FT` : ''}`; };
+      const lineTxt = (x) => { const l = x.line; return `${l[0]} pts, ${l[6]} reb, ${l[3]} ast, ${l[2]} stl, ${l[17]} three${l[17] === 1 ? "" : "s"} in ${x.gms} game${x.gms === 1 ? '' : 's'}${l[14] ? `, ${f3(l[13] / l[14])} FG` : ''}${l[16] ? `, ${f3(l[15] / l[16])} FT` : ''}`; };
       const best = (x) => CAT.filter((c) => !punts.includes(c)).sort((a, b) => x.catz[b] - x.catz[a]).slice(0, 2);
       const worst = (x) => CAT.filter((c) => !punts.includes(c)).sort((a, b) => x.catz[a] - x.catz[b])[0];
       const won = new Set(cats.filter((c) => c.res === 'W').map((c) => c.c));
