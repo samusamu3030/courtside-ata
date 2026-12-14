@@ -71,7 +71,14 @@ window.REVIEW = async function (opts = {}) {
   const effSp = (ms) => { for (let s = 1; s <= CUR + 30; s++) if (FIRST[s] && FIRST[s] > ms) return s; return CUR + 1; };
   const moves = txs.filter((x) => ['FREEAGENT', 'WAIVER'].includes(x.type)).map((x) => ({ team: x.teamId, at: when(x), sp: effSp(when(x)), add: x.items.find((i) => i.type === 'ADD')?.playerId, drop: x.items.find((i) => i.type === 'DROP')?.playerId })).filter((m) => m.add || m.drop);
   const lone = txs.filter((x) => x.type === 'ROSTER' && x.items.some((i) => i.type === 'DROP')).map((x) => ({ team: x.teamId, at: when(x), sp: effSp(when(x)), add: null, drop: x.items.find((i) => i.type === 'DROP').playerId }));
-  const trades = txs.filter((x) => /^TRADE/.test(x.type) && x.items.some((i) => i.type === 'TRADE')).map((x) => ({ at: when(x), sp: effSp(when(x)), items: x.items.filter((i) => i.type === 'TRADE') }));
+  // Trades: ESPN hides accepted-trade details here, so find players who changed teams overnight without a pickup
+  const owner = {}; for (const sp of spList) { const o = owner[sp] = {}; for (const mm of BOX[sp]?.schedule || []) for (const s of [mm.home, mm.away]) for (const e of s?.rosterForCurrentScoringPeriod?.entries || []) o[e.playerId] = s.teamId; }
+  const tradeMap = {}; let prevSp = null;
+  for (const sp of spList) { if (!Object.keys(owner[sp]).length) continue; if (prevSp != null) for (const [pid, to] of Object.entries(owner[sp])) { const from = owner[prevSp][pid];
+      if (from == null || from === to || moves.some((m) => m.team === to && m.add == pid && m.sp > prevSp - 1 && m.sp <= sp)) continue;
+      const key = sp + ':' + [from, to].sort().join('-'); (tradeMap[key] ??= { at: FIRST[sp], sp, items: [] }).items.push({ playerId: +pid, fromTeamId: from, toTeamId: to }); }
+    prevSp = sp; }
+  const trades = Object.values(tradeMap);
 
   // ---- game logs for dropped and traded players
   say('game logs');
